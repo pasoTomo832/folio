@@ -2,8 +2,7 @@
 
 一次情報を読み、検証し、自分の知識ベースへ蓄積するための **ゼロ依存・オフラインファースト PWA ニュース＆リサーチ・デスク** です。
 
-> **Live Demo (GitHub Pages):** `https://<username>.github.io/<repo>/`
-> （GitHub Pages 有効化後、ご自身の公開 URL に差し替えてご利用ください）
+> **Live Demo (GitHub Pages):** https://pasoTomo832.github.io/folio/
 
 ---
 
