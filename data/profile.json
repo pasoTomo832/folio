@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-03T00:00:00.000Z",
+  "topic_weights": {
+    "tech": 1,
+    "economy": 1,
+    "world": 1
+  },
+  "subfield_weights": {
+    "エージェント": 2,
+    "ハードウェア": 1,
+    "物価統計": 1,
+    "対外投資規制": 1
+  },
+  "tag_weights": {
+    "エージェント": 2,
+    "半導体": 2,
+    "経済安保": 1,
+    "規制": 1
+  },
+  "source_weights": {
+    "NVIDIA": 1,
+    "OpenAI": 1,
+    "Eurostat": 1
+  },
+  "blocked_sources": []
+}

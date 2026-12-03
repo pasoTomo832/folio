@@ -1,0 +1,18 @@
+# Dependencies & OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment & private configs
+.env
+.env.*
+AGENTS.local.md
+*.local.json
+*.local.md
+.openai/
+dist/.openai/
+
+# Logs & temporary files
+*.log
+tmp/

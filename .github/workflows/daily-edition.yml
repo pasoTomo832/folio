@@ -1,0 +1,62 @@
+name: Daily Folio Edition
+
+on:
+  schedule:
+    # 毎日 06:30 JST (21:30 UTC)
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-folio-edition
+  cancel-in-progress: false
+
+jobs:
+  build-edition:
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.commit.outputs.updated }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build daily 30-story edition
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/build-edition.mjs
+
+      - name: Run tests
+        run: node --test
+
+      - name: Commit and push updated edition
+        id: commit
+        run: |
+          if git diff --quiet dist/data/edition.json dist/fallback.mjs; then
+            echo "No changes to edition files."
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/data/edition.json dist/fallback.mjs
+          git commit -m "chore(edition): daily update $(TZ=Asia/Tokyo date +%Y-%m-%d)"
+          git push
+          echo "updated=true" >> "$GITHUB_OUTPUT"
+
+  deploy-pages:
+    needs: build-edition
+    if: ${{ needs.build-edition.outputs.updated == 'true' || github.event_name == 'workflow_dispatch' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml
