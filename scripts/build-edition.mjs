@@ -325,13 +325,70 @@ export async function translateTextToJa(text, fetchImpl = fetch) {
   return clean;
 }
 
+export const MAX_NEWS_TITLE_LEN = 38;
+export const MAX_PAPER_TITLE_LEN = 46;
+export const MAX_CLAIM_LEN = 110;
+
+export function truncateClean(text, maxLen) {
+  const s = String(text || "").replace(/\s+/g, " ").trim();
+  if (s.length <= maxLen) return s;
+  const slice = s.slice(0, maxLen - 1);
+  const breakAt = Math.max(slice.lastIndexOf("。"), slice.lastIndexOf("、"), slice.lastIndexOf("："), slice.lastIndexOf(" "), slice.lastIndexOf("・"));
+  const cut = breakAt >= Math.floor(maxLen * 0.6) ? slice.slice(0, breakAt) : slice;
+  return cut.replace(/[、：:・\-\s]+$/, "") + "…";
+}
+
+export function formatHeadline(rawTitle, doc = {}) {
+  let t = String(rawTitle || "").replace(/\s+/g, " ").trim();
+  const isPaper = doc.kind === "research";
+  // Fix common machine-translation artifacts
+  t = t
+    .replace(/議会と議会/g, "EU理事会と欧州議会")
+    .replace(/市議会と議会/g, "EU理事会と欧州議会")
+    .replace(/連邦準備制度理事会は、/g, "米FRB、")
+    .replace(/連邦準備制度理事会、/g, "米FRB、")
+    .replace(/米国証券取引委員会（SEC）/g, "米SEC")
+    .replace(/証券取引委員会は本日、/g, "米SEC、")
+    .replace(/メディア勧告\s*[-–—:]\s*/g, "EU日程：")
+    .replace(/メディアアドバイザリー\s*[-–—:]\s*/g, "EU日程：");
+
+  if (!isPaper) {
+    t = t
+      .replace(/を発表しました。?$/g, "を発表")
+      .replace(/を最終決定しました。?$/g, "を最終決定")
+      .replace(/を採択しました。?$/g, "を採択")
+      .replace(/に合意しました。?$/g, "に合意")
+      .replace(/を提案しました。?$/g, "を提案")
+      .replace(/を進化させます。?$/g, "へ拡大")
+      .replace(/。$/g, "");
+  }
+  const limit = isPaper ? MAX_PAPER_TITLE_LEN : MAX_NEWS_TITLE_LEN;
+  return truncateClean(t, limit);
+}
+
+export function formatClaim(rawClaim, title = "", doc = {}) {
+  let c = String(rawClaim || "").replace(/\s+/g, " ").trim()
+    .replace(/議会と議会|市議会と議会/g, "EU理事会と欧州議会")
+    .replace(/モデル\s*トレイ/g, "モデル学習");
+  if (!c) return `${doc.publisher || "一次機関"}による公式発表。詳細は原文リンクで確認できます。`;
+  return truncateClean(c, MAX_CLAIM_LEN);
+}
+
 export async function translateWithGemini(docs, fetchImpl = fetch) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
-  const targets = docs.map((d, idx) => ({ idx, title: d.title, claim: d.claim })).filter(t => !isJapaneseText(t.title) || !isJapaneseText(t.claim));
+  const targets = docs.map((d, idx) => ({ idx, kind: d.kind, publisher: d.publisher, title: d.title, claim: d.claim })).filter(t => !isJapaneseText(t.title) || !isJapaneseText(t.claim));
   if (!targets.length) return docs;
   try {
-    const prompt = `以下のニュース一覧の title と claim を、簡潔で正確な日本語ニュース見出し・1〜2文の要点に翻訳してください。出力は JSON 配列 [{"idx":0,"title":"...","claim":"..."}] のみとしてください。\n${JSON.stringify(targets)}`;
+    const prompt = [
+      "以下の一次情報ニュース一覧の title と claim を日本語に編集してください。",
+      "ルール:",
+      `- kind === "research"（論文）: 正確な論文内容が伝わる簡潔な日本語タイトル（${MAX_PAPER_TITLE_LEN}文字以内）。`,
+      `- kind !== "research"（ニュース・公式発表）: 原文タイトルの直訳は禁止。読者が一目で「何が変わるのか・なぜ注目すべきか」を掴み興味を持てるキレのある日本語見出し（24〜${MAX_NEWS_TITLE_LEN}文字以内）に書き換えること。`,
+      `- claim: 見出しの単なる繰り返しを避け、具体的な事実・背景・影響が完結した1〜2文（60〜${MAX_CLAIM_LEN}文字以内）にまとめること。`,
+      '出力は JSON 配列 [{"idx":0,"title":"...","claim":"..."}] のみとしてください。',
+      JSON.stringify(targets),
+    ].join("\n");
     const res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -349,12 +406,14 @@ export async function translateWithGemini(docs, fetchImpl = fetch) {
     const byIdx = new Map(parsed.map(item => [item.idx, item]));
     return docs.map((doc, idx) => {
       const tr = byIdx.get(idx);
-      if (!tr) return doc;
+      if (!tr) return { ...doc, title: formatHeadline(doc.title, doc), claim: formatClaim(doc.claim, doc.title, doc) };
+      const title = formatHeadline(typeof tr.title === "string" && tr.title.trim() ? tr.title.trim() : doc.title, doc);
+      const claim = formatClaim(typeof tr.claim === "string" && tr.claim.trim() ? tr.claim.trim() : doc.claim, title, doc);
       return {
         ...doc,
         original_title: !isJapaneseText(doc.title) ? doc.title : doc.original_title,
-        title: typeof tr.title === "string" && tr.title.trim() ? tr.title.trim() : doc.title,
-        claim: typeof tr.claim === "string" && tr.claim.trim() ? tr.claim.trim() : doc.claim,
+        title,
+        claim,
       };
     });
   } catch {
@@ -376,15 +435,18 @@ export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
       const isFallbackClaim = doc.claim === fallbackClaim;
       const needsTitle = !isJapaneseText(doc.title);
       const needsClaim = !isFallbackClaim && !isJapaneseText(doc.claim);
-      if (!needsTitle && !needsClaim) return doc;
+      if (!needsTitle && !needsClaim) {
+        return { ...doc, title: formatHeadline(doc.title, doc), claim: formatClaim(doc.claim, doc.title, doc) };
+      }
       const [jaTitle, jaClaim] = await Promise.all([
         needsTitle ? translateTextToJa(doc.title, fetchImpl) : Promise.resolve(doc.title),
         needsClaim ? translateTextToJa(doc.claim, fetchImpl) : Promise.resolve(doc.claim),
       ]);
-      const finalTitle = jaTitle || doc.title;
-      const finalClaim = isFallbackClaim
-        ? `${doc.publisher}による一次発表・公開資料：「${finalTitle}」。`
+      const finalTitle = formatHeadline(jaTitle || doc.title, doc);
+      const rawFinalClaim = isFallbackClaim
+        ? `${doc.publisher}の公式公開資料。背景と詳細は原文リンクから一次確認できます。`
         : (jaClaim || doc.claim);
+      const finalClaim = formatClaim(rawFinalClaim, finalTitle, doc);
       return {
         ...doc,
         ...(needsTitle && finalTitle !== origTitle ? { original_title: origTitle } : {}),

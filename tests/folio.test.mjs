@@ -9,7 +9,7 @@ import { initial, runSample, emptyInterestWeights, applyFeedback, rankStories, b
 import { discover, classify, selectCandidates } from "../dist/discovery.mjs";
 import { courses, readingProgress, paperUrlKey, resolvePaperUrl, setPaperUrlOverride } from "../dist/papers.mjs";
 import { buildVerificationPrompt, formatObsidianMarkdown, obsidianFilename, normalizeURL, OBSIDIAN_INBOX_PATH, getObsidianInboxPath, setObsidianInboxPath } from "../dist/notebook.mjs";
-import { parseFeedXml, dedupeCandidates, selectEditionStories, toEditionDocument, buildEdition, isJapaneseText, localizeDocuments } from "../scripts/build-edition.mjs";
+import { parseFeedXml, dedupeCandidates, selectEditionStories, toEditionDocument, buildEdition, isJapaneseText, localizeDocuments, formatHeadline, MAX_NEWS_TITLE_LEN, MAX_PAPER_TITLE_LEN, MAX_CLAIM_LEN } from "../scripts/build-edition.mjs";
 import { syncNotesToObsidian, resolveObsidianOutDir } from "../scripts/sync-obsidian.mjs";
 
 function memoryStorage() {
@@ -473,14 +473,18 @@ test("build-edition.mjs parses RSS/Atom XML, deduplicates, and selects 30 storie
   });
   assert.equal(localized[0].title, "OpenAIが新しいエージェントSDKを公開");
   assert.equal(localized[0].original_title, "OpenAI Releases New Agent SDK");
-  assert.match(localized[0].claim, /OpenAIが新しいエージェントSDKを公開/);
+  assert.match(localized[0].claim, /公式公開資料/);
   assert.equal(localized[1].title, "日銀当座預金増減要因");
   assert.equal(localized[1].original_title, undefined);
+
+  const compressed = formatHeadline("連邦準備制度理事会は、米国の銀行と信用組合が仲介業者を利用して連邦準備制度の即時決済インフラである FedNow を通じて資金を送金することを許可する規則を最終決定しました。", { kind: "government" });
+  assert.ok(compressed.startsWith("米FRB、"));
+  assert.ok(compressed.length <= MAX_NEWS_TITLE_LEN);
 });
 
 test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy checks pass", async () => {
   const sw = await readFile(new URL("../dist/sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const cacheName = "folio-shell-pwa-v4";/);
+  assert.match(sw, /const cacheName = "folio-shell-pwa-v5";/);
   assert.match(sw, /self\.registration\.scope/);
   assert.match(sw, /\.\/manifest\.webmanifest/);
   assert.match(sw, /\.\/icon-192\.png/);
@@ -515,12 +519,19 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
   for (const t of Object.keys(topics)) {
     const docs = rawEdition.documents.filter(d => d.topics[0] === t);
     const counts = { S: 0, A: 0, B: 0, C: 0 };
-    for (const d of docs) counts[d.grade] = (counts[d.grade] || 0) + 1;
+    for (const d of docs) {
+      counts[d.grade] = (counts[d.grade] || 0) + 1;
+      const limit = d.kind === "research" ? MAX_PAPER_TITLE_LEN : MAX_NEWS_TITLE_LEN;
+      assert.ok(d.title.length <= limit, `Title too long in ${d.id}: ${d.title.length} > ${limit}`);
+      assert.ok(d.claim.length <= MAX_CLAIM_LEN, `Claim too long in ${d.id}: ${d.claim.length} > ${MAX_CLAIM_LEN}`);
+    }
     assert.equal(counts.S, 2, `Expected 2 S-grade stories in ${t}`);
     assert.equal(counts.A, 3, `Expected 3 A-grade stories in ${t}`);
     assert.equal(counts.B, 3, `Expected 3 B-grade stories in ${t}`);
     assert.equal(counts.C, 2, `Expected 2 C-grade stories in ${t}`);
   }
+  const css = await readFile(new URL("../dist/style.css", import.meta.url), "utf8");
+  assert.match(css, /\.news-list \.news-card h2 button\{[^}]*-webkit-line-clamp:2/);
 
   const agents = await readFile(new URL("../AGENTS.md", import.meta.url), "utf8");
   assert.match(agents, /OBSIDIAN_INBOX_DIR/);
