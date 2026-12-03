@@ -1,4 +1,4 @@
-const cacheName = "folio-shell-pwa-v6";
+const cacheName = "folio-shell-pwa-v7";
 const paths = ["./","./index.html","./manifest.webmanifest","./style.css","./icon.svg","./icon-192.png","./icon-512.png","./app.mjs","./offline.mjs","./edition.mjs","./papers.mjs","./model.mjs","./discovery.mjs","./notebook.mjs","./data/edition.json"];
 const urls = paths.map(path => new URL(path, self.registration.scope).href);
 const indexUrl = new URL("./index.html", self.registration.scope).href;

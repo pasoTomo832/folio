@@ -484,7 +484,7 @@ test("build-edition.mjs parses RSS/Atom XML, deduplicates, and selects 30 storie
 
 test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy checks pass", async () => {
   const sw = await readFile(new URL("../dist/sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const cacheName = "folio-shell-pwa-v6";/);
+  assert.match(sw, /const cacheName = "folio-shell-pwa-v7";/);
   assert.match(sw, /SKIP_WAITING/);
   assert.match(sw, /self\.registration\.scope/);
   assert.match(sw, /\.\/manifest\.webmanifest/);

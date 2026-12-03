@@ -249,6 +249,7 @@ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
   grid-template-areas: "kicker" "title" "byline" "claim" "terms" "footer";
   grid-template-rows: auto auto auto 1fr auto auto;
   row-gap: .5rem;
+  min-width: 0;
   height: 22.5rem;
   padding: 1.1rem 1.3rem .95rem;
   border: 1px solid #ddd8e5;
@@ -419,13 +420,15 @@ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .45rem;
+  min-width: 0;
+  max-width: 100%;
   background: #fff;
   border: 1px solid #ddd8e5;
   border-radius: .65rem;
   padding: .45rem .65rem;
 }
 .pager button:disabled { opacity: .45; cursor: default; }
-.news-list .page-dots { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .24rem; }
+.news-list .page-dots { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .24rem; min-width: 0; max-width: 100%; }
 .news-list .pager .page-dot { min-width: 1.9rem; min-height: 2rem; padding: .22rem .42rem; font-size: .8rem; font-variant-numeric: tabular-nums; }
 .news-list .pager .page-dot.active { background: #604278; color: #fff; border-color: #604278; font-weight: 750; }
 
@@ -757,12 +760,13 @@ tbody th { font-weight: 640; }
   .card-footer-primary button, .card-ext-link { min-height: 2.2rem; font-size: .8rem; padding: .2rem .14rem; }
   .card-feedback { gap: .32rem; }
   .news-card footer .fb-btn { min-height: 2.2rem; padding: .2rem .5rem; }
-  /* 2-row pager grid on mobile: Prev/Next on row 1, numbered dots on row 2 */
+  /* 2-row pager grid on mobile: Prev/Next on row 1, numbered dots 1..10 fit cleanly on row 2 */
   .news-list .pager { display: grid; grid-template-columns: auto 1fr auto; gap: .45rem; padding: .45rem .5rem; }
   .news-list .pager > [data-page="-1"] { grid-column: 1; grid-row: 1; }
   .news-list .pager > [data-page="1"] { grid-column: 3; grid-row: 1; }
-  .news-list .pager .page-dots { grid-column: 1 / -1; grid-row: 2; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 2px; }
-  .news-list .pager .page-dot { min-width: 1.85rem; flex-shrink: 0; }
+  .news-list .pager .page-dots { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: nowrap; overflow-x: auto; justify-content: space-between; gap: .18rem; min-width: 0; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+  .news-list .pager .page-dots::-webkit-scrollbar { display: none; }
+  .news-list .pager .page-dot { min-width: 1.7rem; padding: .2rem .28rem; font-size: .76rem; flex-shrink: 0; }
   .dialog-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form-row { grid-template-columns: 1fr; }
   .papers-index li { flex-direction: column; align-items: flex-start; }
