@@ -442,3 +442,17 @@ tbody th { font-weight: 620; }
 .ops-grow{flex:1 1 20rem;min-width:0}
 .ops-inline-form{display:flex;align-items:center;gap:.45rem;margin-top:.35rem;flex-wrap:wrap}
 .ops-inline-form input{flex:1 1 16rem;min-width:0;min-height:2.42rem;padding:.35rem .55rem;border:1px solid #cbd5e4;border-radius:.4rem;background:#fff;font-size:.84rem}
+
+/* Single-card stable layout: keep pager and card action buttons fixed in position */
+.news-list .pager{justify-content:space-between;flex-wrap:wrap;gap:.45rem;background:#fff;border:1px solid #ddd8e5;border-radius:.65rem;padding:.45rem .65rem}
+.news-list .page-dots{flex-wrap:wrap;justify-content:center;gap:.24rem}
+.news-list .pager .page-dot{min-width:1.85rem;padding:.22rem .4rem;font-size:.8rem}
+.news-list .news-card{display:flex;flex-direction:column;min-height:16.5rem;padding:1.05rem 1.2rem}
+.news-list .news-card h2{font-size:clamp(1.12rem,1.5vw,1.38rem);line-height:1.45;margin:.45rem 0 .25rem}
+.news-list .news-card p{-webkit-line-clamp:4;margin:.55rem 0}
+.news-list .news-card footer{margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line-soft)}
+@media(max-width:700px){
+  .news-list .news-card{min-height:14.5rem;padding:.8rem .9rem}
+  .news-list .pager{padding:.38rem .45rem}
+  .news-list .pager .page-dot{min-width:1.6rem;padding:.18rem .32rem;font-size:.75rem}
+}

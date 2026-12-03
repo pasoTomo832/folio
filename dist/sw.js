@@ -1,4 +1,4 @@
-const cacheName = "folio-shell-pwa-v1";
+const cacheName = "folio-shell-pwa-v3";
 const paths = ["./","./index.html","./manifest.webmanifest","./style.css","./icon.svg","./icon-192.png","./icon-512.png","./app.mjs","./offline.mjs","./edition.mjs","./fallback.mjs","./papers.mjs","./model.mjs","./discovery.mjs","./notebook.mjs","./data/edition.json"];
 const urls = paths.map(path => new URL(path,self.registration.scope).href);
 const indexUrl = new URL("./index.html",self.registration.scope).href;
@@ -29,12 +29,16 @@ self.addEventListener("fetch",event=>{
   const isNav = event.request.mode==="navigate" && reqUrl.href.startsWith(self.registration.scope);
   const matchUrl = urls.includes(event.request.url) ? event.request.url : urls.includes(normalizedUrl) ? normalizedUrl : (isNav ? indexUrl : "");
   if(!matchUrl)return;
-  const cache=caches.open(cacheName);
-  const cached=cache.then(store=>store.match(matchUrl));
-  const updated=fetch(event.request).then(async response=>{
-    if(response.ok && !response.redirected)await (await cache).put(matchUrl,response.clone());
-    return response;
-  });
-  event.waitUntil(updated.catch(()=>{}));
-  event.respondWith(cached.then(response=>response || updated));
+  event.respondWith((async()=>{
+    const cache=await caches.open(cacheName);
+    try{
+      const response=await fetch(event.request,{cache:"no-cache"});
+      if(response.ok && !response.redirected)await cache.put(matchUrl,response.clone());
+      return response;
+    }catch{
+      const cached=await cache.match(matchUrl);
+      if(cached)return cached;
+      throw Error("Offline and uncached");
+    }
+  })());
 });

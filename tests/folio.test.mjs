@@ -480,7 +480,7 @@ test("build-edition.mjs parses RSS/Atom XML, deduplicates, and selects 30 storie
 
 test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy checks pass", async () => {
   const sw = await readFile(new URL("../dist/sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const cacheName = "folio-shell-pwa-v1";/);
+  assert.match(sw, /const cacheName = "folio-shell-pwa-v3";/);
   assert.match(sw, /self\.registration\.scope/);
   assert.match(sw, /\.\/manifest\.webmanifest/);
   assert.match(sw, /\.\/icon-192\.png/);
@@ -541,7 +541,7 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
   assert.match(pagesYml, /deploy-pages/);
 
   const app = await readFile(new URL("../dist/app.mjs", import.meta.url), "utf8");
-  assert.match(app, /function pageSize\(\) \{ return narrow\.matches \|\| short\.matches \? 1 : 3; \}/);
+  assert.match(app, /function pageSize\(\) \{ return 1; \}/);
   assert.match(app, /ArrowRight/);
   assert.equal(normalizeURL("https://example.com/a"), "https://example.com/a");
   assert.throws(() => normalizeURL("javascript:alert(1)"));

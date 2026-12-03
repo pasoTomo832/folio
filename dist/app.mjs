@@ -299,7 +299,7 @@ function saveWatchChecks(docId, indices) {
 
 const narrow = matchMedia("(max-width: 700px)");
 const short = matchMedia("(max-height: 710px)");
-function pageSize() { return narrow.matches || short.matches ? 1 : 3; }
+function pageSize() { return 1; }
 function storyReview(r) { return notebookVerdicts.get(reviewKey(r.source_url)); }
 function readerRecords(proposal) {
   const { shown, records } = runSample(proposal);
@@ -332,18 +332,16 @@ function previewView(proposal) {
       <div class="card-feedback" role="group" aria-label="関心フィードバック"><button type="button" class="fb-btn${fb === "useful" ? " active" : ""}" data-feedback="useful" data-feedback-doc="${html(r.record_id)}" aria-pressed="${fb === "useful"}">有益</button><button type="button" class="fb-btn${fb === "dismiss" ? " active" : ""}" data-feedback="dismiss" data-feedback-doc="${html(r.record_id)}" aria-pressed="${fb === "dismiss"}">不要</button></div>
     </footer></article>`;
   }).join("");
-  const startIdx = shown.length ? readerPage * count + 1 : 0;
-  const endIdx = Math.min(shown.length, (readerPage + 1) * count);
   const pageButtons = pages > 1 ? Array.from({ length: pages }, (_, i) => `<button type="button" class="page-dot${i === readerPage ? " active" : ""}" data-page-to="${i}" aria-current="${i === readerPage ? "page" : "false"}">${i + 1}</button>`).join("") : "";
+  const pagerHtml = pages > 1 ? `<nav class="pager" aria-label="記事ページ送り"><button type="button" data-page="-1" ${readerPage === 0 ? "disabled" : ""}>← 前へ</button><div class="page-dots">${pageButtons}</div><button type="button" data-page="1" ${readerPage + 1 === pages ? "disabled" : ""}>次へ →</button></nav>` : "";
   return `<div class="reader-top"><h1 tabindex="-1">注目トピック</h1><time>${issueDate.replaceAll("-", ".")}</time>${isCustomEdition() ? '<span class="custom-edition-tag">読込号</span>' : ""}</div>
     <div class="reader-tabs">${topicControls(topic)}</div>
     <div class="reader-tools">${topic === "tech" ? `<label>領域 <select id="subfield"><option value="">指定なし</option>${subfields.map(s => `<option ${s === subfield ? "selected" : ""}>${s}</option>`).join("")}</select></label>` : ""}
     <button type="button" data-panel="ranking">7:3関心・影響度</button>
     <button type="button" data-panel="edition-import">ブリーフィングJSON読込</button>
     <button type="button" data-action="export-profile">profile.json書出</button>
-    <span>${shown.length ? `${startIdx}–${endIdx} / ${shown.length} 件` : "0 件"}</span></div>
-    <div class="reader-grid"><section aria-label="掲載記事" class="news-list">${cards || '<p class="empty">この条件で掲載する新着はありません。</p>'}
-    ${pages > 1 ? `<nav class="pager" aria-label="記事ページ送り"><button type="button" data-page="-1" ${readerPage === 0 ? "disabled" : ""}>← 前へ</button><div class="page-dots">${pageButtons}</div><button type="button" data-page="1" ${readerPage + 1 === pages ? "disabled" : ""}>次へ →</button></nav>` : ""}
+    <span>${shown.length ? `${readerPage + 1} / ${shown.length} 件` : "0 件"}</span></div>
+    <div class="reader-grid"><section aria-label="掲載記事" class="news-list">${pagerHtml}${cards || '<p class="empty">この条件で掲載する新着はありません。</p>'}
     ${held ? `<button type="button" class="flat" data-panel="held">掲載条件外を確認</button>` : ""}</section>
     <aside class="reader-library"><section class="reading-pick">${paperCard()}</section>
     <div class="resource-buttons"><button type="button" data-panel="sources">分野別の参照先</button>${topic === "tech" ? '<button type="button" data-panel="related">関連論文</button>' : ""}<button type="button" data-panel="new">新着候補</button></div></aside></div>`;
