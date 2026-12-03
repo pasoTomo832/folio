@@ -323,10 +323,10 @@ function previewView(proposal) {
     return `<article class="news-card${r.slot === "dismissed" ? " is-dismissed" : ""}">
     <div class="card-kicker"><span class="kicker-left">${d.grade ? `<span class="grade-badge grade-${html(d.grade)}">${html(d.grade)}</span>` : ""}<span>${html(d.subfield || topics[d.topics[0]] || "")}</span>${r.slot === "explore" ? '<span class="explore-pill">探索枠</span>' : ""}</span><span class="judgment ${storyReview(r) ? "reviewed" : ""}">${storyReview(r) ? "検証済: " : ""}${html(storyReview(r)?.judgment || r.judgment)}</span></div>
     <h2><button type="button" data-inspect="${html(r.record_id)}">${html(r.title)}</button></h2>
-    <div class="card-byline">${html(d.publisher)}<span> · ${html(r.published_at)}</span>${tags.length ? `<span class="card-tags">${tags.map(t => `<span class="meta-tag">#${html(t)}</span>`).join("")}</span>` : ""}</div>
-    ${proposal.display.format === "brief" ? `<p>${html(r.claim)}</p>` : ""}
-    ${terms.length ? `<div class="term-chips">${terms.map((t, idx) => `<button type="button" class="term-chip${openTerm && openTerm.docId === r.record_id && openTerm.index === idx ? " active" : ""}" data-term-doc="${html(r.record_id)}" data-term-idx="${idx}" aria-expanded="${openTerm && openTerm.docId === r.record_id && openTerm.index === idx}">${html(t.term)}</button>`).join("")}</div>` : ""}
-    ${activeTerm ? `<div class="term-popover" role="status"><strong>${html(activeTerm.term)}</strong>：${html(activeTerm.definition)}</div>` : ""}
+    <div class="card-byline">${html(d.publisher)}<span> · ${html(r.published_at)}</span>${tags.length ? `<span class="card-tags">${tags.slice(0, 3).map(t => `<span class="meta-tag">#${html(t)}</span>`).join("")}</span>` : ""}</div>
+    ${proposal.display.format === "brief" ? `<p class="card-claim">${html(r.claim)}</p>` : ""}
+    ${terms.length ? `<div class="term-chips">${terms.map((t, idx) => `<button type="button" class="term-chip${openTerm && openTerm.docId === r.record_id && openTerm.index === idx ? " active" : ""}" data-term-doc="${html(r.record_id)}" data-term-idx="${idx}" aria-expanded="${openTerm && openTerm.docId === r.record_id && openTerm.index === idx}">${html(t.term)}</button>`).join("")}</div>` : '<div class="term-chips empty-chips" aria-hidden="true"></div>'}
+    ${activeTerm ? `<div class="term-popover" role="status"><strong>${html(activeTerm.term)}</strong>：${html(activeTerm.definition)}<button type="button" class="term-close" data-term-doc="${html(r.record_id)}" data-term-idx="${openTerm.index}" aria-label="定義を閉じる">×</button></div>` : ""}
     <footer>
       <div class="card-footer-primary"><button type="button" data-inspect="${html(r.record_id)}">詳細・分析</button><button type="button" data-save-story="${html(r.record_id)}">＋ 資料庫へ</button></div>
       <div class="card-feedback" role="group" aria-label="関心フィードバック"><button type="button" class="fb-btn${fb === "useful" ? " active" : ""}" data-feedback="useful" data-feedback-doc="${html(r.record_id)}" aria-pressed="${fb === "useful"}">有益</button><button type="button" class="fb-btn${fb === "dismiss" ? " active" : ""}" data-feedback="dismiss" data-feedback-doc="${html(r.record_id)}" aria-pressed="${fb === "dismiss"}">不要</button></div>
@@ -341,7 +341,7 @@ function previewView(proposal) {
     <button type="button" data-panel="edition-import">ブリーフィングJSON読込</button>
     <button type="button" data-action="export-profile">profile.json書出</button>
     <span>${shown.length ? `${readerPage + 1} / ${shown.length} 件` : "0 件"}</span></div>
-    <div class="reader-grid"><section aria-label="掲載記事" class="news-list">${pagerHtml}${cards || '<p class="empty">この条件で掲載する新着はありません。</p>'}
+    <div class="reader-grid"><section aria-label="掲載記事" class="news-list">${cards || '<p class="empty">この条件で掲載する新着はありません。</p>'}${pagerHtml}
     ${held ? `<button type="button" class="flat" data-panel="held">掲載条件外を確認</button>` : ""}</section>
     <aside class="reader-library"><section class="reading-pick">${paperCard()}</section>
     <div class="resource-buttons"><button type="button" data-panel="sources">分野別の参照先</button>${topic === "tech" ? '<button type="button" data-panel="related">関連論文</button>' : ""}<button type="button" data-panel="new">新着候補</button></div></aside></div>`;
@@ -823,7 +823,9 @@ document.addEventListener("click", async event => {
   } catch (err) { target.textContent = err.name === "ConstraintError" ? "登録済み" : "保存できませんでした"; }
 });
 
-document.querySelector("#privacy").innerHTML = `${icon("lock")}<span>非公開</span><span id="offline" role="status"></span>`;
+const privacyEl = document.querySelector("#privacy");
+privacyEl.title = "メモ・検証履歴・学習重みはこの端末内（ブラウザ）のみに保存されます";
+privacyEl.innerHTML = `${icon("database")}<span>端末内保存</span><span id="offline" role="status"></span>`;
 function connectivity() { document.querySelector("#offline").textContent = navigator.onLine ? "" : "オフライン"; if (dialog.open && dialogKind === "new") showPanel("new"); }
 window.addEventListener("online", connectivity); window.addEventListener("offline", connectivity); connectivity();
 render();

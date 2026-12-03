@@ -25,7 +25,7 @@ export function fresh(date, asOf = jstDate(), maxDays = 1){
   return days>=0 && days<=maxDays;
 }
 export const editionStorageKey = "folio:edition";
-export const grades = ["S", "A", "B"];
+export const grades = ["S", "A", "B", "C"];
 export const scenarioTypes = ["基本", "楽観", "悲観"];
 export const selectionModes = ["interest", "explore"];
 

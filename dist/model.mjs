@@ -147,12 +147,15 @@ export function rankStories(records, weights) {
     return mode === "interest" || mode === "explore";
   });
   if (!hasFeedback && hasPresetModes) {
-    return records.map(r => {
-      const mode = (r.document || r).selection_mode || "interest";
-      return { ...r, interest_score: r.personal_score ?? 50, slot: mode };
-    });
+    const gradeOrder = { S: 4, A: 3, B: 2, C: 1 };
+    return [...records]
+      .sort((a, b) => (gradeOrder[(b.document || b).grade] || 0) - (gradeOrder[(a.document || a).grade] || 0) || (b.impact_score ?? 0) - (a.impact_score ?? 0))
+      .map(r => {
+        const mode = (r.document || r).selection_mode || "interest";
+        return { ...r, interest_score: r.personal_score ?? 50, slot: mode };
+      });
   }
-  const gradeBonus = { S: 15, A: 8, B: 0 };
+  const gradeBonus = { S: 15, A: 8, B: 2, C: 0 };
   const scored = records.map(record => {
     const doc = record.document || record;
     const id = record.record_id || doc.id;

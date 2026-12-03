@@ -485,6 +485,75 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
   return { selected: selectedAll, summaryByTopic };
 }
 
+export function objectiveImpactScore(doc) {
+  const text = `${doc.title || ""} ${doc.original_title || ""} ${doc.claim || ""} ${doc.excerpt || ""}`;
+  const kindBase = { government: 72, ir: 72, org: 70, engineering: 70, research: 68, code: 66, press: 64, civil: 64 };
+  let score = kindBase[doc.kind] ?? 68;
+
+  // High-impact structural signals (releases, finalized rules, agreements, crises, new platforms)
+  if (/一般提供|general availability|最終決定|finalizes rule|暫定合意|agree on|採択|adopts|覚書|mou|ガイダンス|guidance|安全保障理事会|security council|緊急|飢餓|famine|新世代|プラットフォーム/i.test(text)) score += 10;
+  if (/強化学習|reinforcement learning|エージェント|agent|セキュリティ|security|fednow|vera rubin|オンデバイス|guardrail|ガードレール/i.test(text)) score += 5;
+  if (Array.isArray(doc.terms) && doc.terms.length >= 1) score += 3;
+
+  // Routine / administrative / low-information penalties
+  if (/メディア勧告|メディアアドバイザリー|media advisory|スピーチ|speech by|引き継ぎイベント/i.test(text)) score -= 18;
+  if (/国債金利情報|増減要因|入札結果|発行予定額|見込み|ドル基準を発表|dollar thresholds/i.test(text)) score -= 12;
+  if (/による一次発表・公開資料：「/.test(doc.claim || "")) score -= 5;
+
+  return score;
+}
+
+export function assignRelativeGrades(documents) {
+  const byTopic = new Map();
+  for (const doc of documents) {
+    const t = doc.topics?.[0] || "tech";
+    if (!byTopic.has(t)) byTopic.set(t, []);
+    byTopic.get(t).push(doc);
+  }
+
+  const gradedAll = [];
+  for (const [, list] of byTopic) {
+    const n = list.length;
+    const ranked = list
+      .map((doc, idx) => ({ doc, idx, obj: objectiveImpactScore(doc) }))
+      .sort((a, b) => b.obj - a.obj || ((b.doc.scores?.severity || 0) - (a.doc.scores?.severity || 0)) || a.idx - b.idx);
+
+    const sCount = n >= 5 ? Math.max(1, Math.round(n * 0.2)) : (n >= 1 ? 1 : 0);
+    const aCount = n >= 4 ? Math.max(1, Math.round(n * 0.3)) : (n >= 2 ? 1 : 0);
+    const bCount = n >= 4 ? Math.max(1, Math.round(n * 0.3)) : (n >= 3 ? 1 : 0);
+
+    const gradedTopic = ranked.map((entry, rankIdx) => {
+      let grade = "C";
+      let baseScore = 64;
+      if (rankIdx < sCount) {
+        grade = "S";
+        baseScore = 92 - rankIdx * 3;
+      } else if (rankIdx < sCount + aCount) {
+        grade = "A";
+        baseScore = 83 - (rankIdx - sCount) * 2;
+      } else if (rankIdx < sCount + aCount + bCount) {
+        grade = "B";
+        baseScore = 74 - (rankIdx - sCount - aCount) * 2;
+      } else {
+        grade = "C";
+        baseScore = Math.max(61, 66 - (rankIdx - sCount - aCount - bCount) * 2);
+      }
+      const clamp = v => Math.max(60, Math.min(98, Math.round(v)));
+      return {
+        ...entry.doc,
+        grade,
+        scores: {
+          reach: clamp(baseScore + 2),
+          severity: clamp(baseScore),
+          urgency: clamp(baseScore - 1),
+        },
+      };
+    });
+    gradedAll.push(...gradedTopic);
+  }
+  return gradedAll;
+}
+
 export function toEditionDocument(item, issueDate = jstDate()) {
   const hash = createHash("sha256").update(item.url).digest("hex").slice(0, 10);
   const id = `${item.topic}-${hash}`;
@@ -492,7 +561,7 @@ export function toEditionDocument(item, issueDate = jstDate()) {
   const reach = clamp(item.importanceScore + 4);
   const severity = clamp(item.importanceScore);
   const urgency = clamp(72 + Math.max(0, 14 - (item.daysOld || 0)));
-  const grade = severity >= 86 ? "S" : severity >= 78 ? "A" : "B";
+  const grade = severity >= 86 ? "S" : severity >= 78 ? "A" : severity >= 70 ? "B" : "C";
   const claim = item.summary && item.summary.length >= 24
     ? item.summary.slice(0, 220)
     : `${item.publisher}による一次発表・公開資料：「${item.title}」。`;
@@ -634,6 +703,7 @@ export async function buildEdition({
   if (translate && documents.length) {
     documents = await localizeDocuments(documents, { fetchImpl });
   }
+  documents = assignRelativeGrades(documents);
   const edition = {
     issueDate,
     source_bias_note: `自動収集・日本語要約版（成功ソース ${succeededSources.length}/${sources.length}）。数値・条件の詳細は必ず原文リンクで確認してください。`,

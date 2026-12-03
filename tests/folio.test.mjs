@@ -480,7 +480,7 @@ test("build-edition.mjs parses RSS/Atom XML, deduplicates, and selects 30 storie
 
 test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy checks pass", async () => {
   const sw = await readFile(new URL("../dist/sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const cacheName = "folio-shell-pwa-v3";/);
+  assert.match(sw, /const cacheName = "folio-shell-pwa-v4";/);
   assert.match(sw, /self\.registration\.scope/);
   assert.match(sw, /\.\/manifest\.webmanifest/);
   assert.match(sw, /\.\/icon-192\.png/);
@@ -511,6 +511,16 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
   const rawEdition = JSON.parse(await readFile(new URL("../dist/data/edition.json", import.meta.url), "utf8"));
   assert.equal(rawEdition.documents.length, 30);
   assert.equal(rawEdition.documents.every(d => isJapaneseText(d.title)), true);
+  // Ensure objective S/A/B/C distribution per topic (no S inflation; C grade exists)
+  for (const t of Object.keys(topics)) {
+    const docs = rawEdition.documents.filter(d => d.topics[0] === t);
+    const counts = { S: 0, A: 0, B: 0, C: 0 };
+    for (const d of docs) counts[d.grade] = (counts[d.grade] || 0) + 1;
+    assert.equal(counts.S, 2, `Expected 2 S-grade stories in ${t}`);
+    assert.equal(counts.A, 3, `Expected 3 A-grade stories in ${t}`);
+    assert.equal(counts.B, 3, `Expected 3 B-grade stories in ${t}`);
+    assert.equal(counts.C, 2, `Expected 2 C-grade stories in ${t}`);
+  }
 
   const agents = await readFile(new URL("../AGENTS.md", import.meta.url), "utf8");
   assert.match(agents, /OBSIDIAN_INBOX_DIR/);
@@ -543,6 +553,9 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
   const app = await readFile(new URL("../dist/app.mjs", import.meta.url), "utf8");
   assert.match(app, /function pageSize\(\) \{ return 1; \}/);
   assert.match(app, /ArrowRight/);
+  assert.match(app, /端末内保存/);
+  assert.equal(app.includes("<span>非公開</span>"), false);
+  assert.equal(app.includes("${cards || '<p class=\"empty\">この条件で掲載する新着はありません。</p>'}${pagerHtml}"), true);
   assert.equal(normalizeURL("https://example.com/a"), "https://example.com/a");
   assert.throws(() => normalizeURL("javascript:alert(1)"));
 
