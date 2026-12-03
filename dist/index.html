@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="一次情報を読み、検証して保存する個人用デスク。">
   <meta name="theme-color" content="#eeeaf7">
-  <title>Folio — デスク</title>
+  <title>Folio — 注目トピック</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
@@ -28,7 +28,8 @@
     <aside id="sidebar" class="sidebar" aria-label="ワークスペース"></aside>
     <main id="main" class="main" tabindex="-1"></main>
   </div>
-  <div id="announcer" class="sr-only" role="status"></div>
-  <noscript><p class="no-script">構成案の編集と比較には JavaScript が必要です。</p></noscript>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  <noscript><p class="no-script">Folio の閲覧・検証・資料庫の保存には JavaScript が必要です。</p></noscript>
 </body>
 </html>

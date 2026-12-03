@@ -1,4 +1,4 @@
-import {judgments} from "./edition.mjs";
+import {judgments, jstDate} from "./edition.mjs";
 export const OBSIDIAN_INBOX_PATH = "~/Documents/Obsidian/Vault/00 Inbox";
 export const obsidianPathStorageKey = "folio:obsidian-path";
 export function getObsidianInboxPath(storage = typeof localStorage !== "undefined" ? localStorage : null) {
@@ -117,6 +117,29 @@ export async function addItem(fields) {
   return item;
 }
 
+export async function upsertItemMemo(fields) {
+  try {
+    const item = await addItem(fields);
+    return { item, updated: false };
+  } catch (err) {
+    if (err?.name !== "ConstraintError") throw err;
+    const targetUrl = normalizeURL(fields.url || "");
+    const existing = (await all()).find(i => !i.removedAt && targetUrl && i.url === targetUrl);
+    if (!existing) throw err;
+    const incomingMemo = String(fields.memo || "").trim();
+    if (incomingMemo && !(existing.memo || "").includes(incomingMemo)) {
+      existing.memo = existing.memo ? `${existing.memo} | ${incomingMemo}` : incomingMemo;
+    }
+    await transact("readwrite", store => { store.put(existing); });
+    return { item: existing, updated: true };
+  }
+}
+
+export async function getLinkedFolderName() {
+  const handle = await getSavedDirHandle();
+  return handle?.name || "";
+}
+
 export function buildVerificationPrompt(item) {
   const lines = [
     "以下の情報（特にSNS投稿・二次情報に含まれる主張）について、一次情報に基づく厳密なファクトチェックを行ってください。",
@@ -146,7 +169,8 @@ function yamlScalar(value) {
 }
 
 export function obsidianFilename(item) {
-  const date = (item.publishedAt || item.savedAt || new Date().toISOString()).slice(0, 10);
+  const rawDate = item.publishedAt || (item.savedAt ? jstDate(new Date(item.savedAt)) : jstDate());
+  const date = /^\d{4}-\d{2}-\d{2}/.test(rawDate) ? rawDate.slice(0, 10) : jstDate();
   const raw = String(item.title || "folio-note")
     .replace(/[\\/:*?"<>|#^[\]]+/g, " ")
     .replace(/\s+/g, "-")
@@ -177,7 +201,7 @@ export function formatObsidianMarkdown(item) {
     `source_url: ${yamlScalar(item.url || "")}`,
     ...(item.author ? [`author: ${yamlScalar(item.author)}`] : []),
     `published: ${yamlScalar(item.publishedAt || "")}`,
-    `saved: ${yamlScalar((item.savedAt || "").slice(0, 10))}`,
+    `saved: ${yamlScalar(item.savedAt ? jstDate(new Date(item.savedAt)) : "")}`,
     `kind: ${yamlScalar(item.kind || "")}`,
     `verdict: ${yamlScalar(verdict)}`,
     "tags:",
@@ -271,12 +295,20 @@ async function exportItemToObsidian(item, forcePick = false) {
       }
       const allowed = await ensureWritePermission(handle);
       if (!allowed) throw Error("permission-denied");
+      // Never overwrite existing Vault files (AGENTS.md rule)
+      try {
+        await handle.getFileHandle(filename, { create: false });
+        return { mode: "skipped", filename, folder: handle.name || "選択フォルダ" };
+      } catch (probeErr) {
+        if (probeErr?.name !== "NotFoundError") throw probeErr;
+      }
       const fileHandle = await handle.getFileHandle(filename, { create: true });
       const writable = await fileHandle.createWritable();
       await writable.write(markdown);
       await writable.close();
       return { mode: "fs", filename, folder: handle.name || "選択フォルダ" };
-    } catch {
+    } catch (err) {
+      if (err?.name === "AbortError") return { mode: "cancelled", filename };
       download(blob, filename);
       return { mode: "download", filename };
     }
@@ -289,12 +321,13 @@ export function notebookView() {
   const supportsFS = typeof window !== "undefined" && typeof window.showDirectoryPicker === "function";
   const inboxPath = getObsidianInboxPath();
   return `<div class="page-head"><h1 tabindex="-1">資料庫</h1><div class="page-actions">${supportsFS ? '<button type="button" class="button" data-obsidian-dir>Obsidianフォルダ設定</button>' : ""}<button type="button" class="button" data-notes-import>資料をインポート</button><input hidden id="notes-import" type="file" accept=".json,application/json"><button type="button" class="button" data-notes-export>資料をエクスポート</button></div></div>
-  <div class="obsidian-path-bar panel"><span>Obsidian 保存先メモ: <code>${safe(inboxPath)}</code></span><button type="button" class="flat compact" data-copy-obsidian-path>パスをコピー</button></div>
+  <div class="obsidian-path-bar panel"><span>Obsidian 保存先メモ: <code>${safe(inboxPath)}</code><span class="linked-folder-badge" data-linked-folder></span></span><button type="button" class="flat compact" data-copy-obsidian-path>パスをコピー</button></div>
   <div class="capture-grid">
     <details class="capture panel"><summary>＋ X投稿を登録（ファクトチェック用）</summary><form id="x-capture-form" class="sheet">
       <div class="form-row"><label class="field">X投稿URL<input name="url" type="url" placeholder="https://x.com/user/status/..."></label><label class="field">投稿者（@handle 等）<input name="author" maxlength="120" placeholder="@example"></label></div>
       <label class="field">投稿本文<textarea name="original" rows="3" required placeholder="検証したいX投稿の本文を貼り付け"></textarea></label>
       <div class="form-row"><label class="field">公開日<input type="date" name="publishedAt"></label><label class="field">タグ・メモ<input name="memo" placeholder="例: AI, 半導体, 要確認"></label></div>
+      <p class="form-error" role="alert"></p>
       <button class="button primary">X投稿を登録</button></form></details>
     <details class="capture panel"><summary>＋ 一般資料・PDF・画像を登録</summary><form id="capture-form" class="sheet">
       <label class="field">タイトル<input name="title" required maxlength="240"></label><label class="field">原文URL<input name="url" type="url"></label>
@@ -302,13 +335,14 @@ export function notebookView() {
       <label class="field">ファイル<input type="file" name="attachment" accept="application/pdf,image/png,image/jpeg,image/webp"></label>
       <div class="form-row"><label class="field">情報源の種類<select name="kind">${kinds.map(k=>`<option>${k}</option>`).join("")}</select></label><label class="field">原文公開日<input type="date" name="publishedAt"></label></div>
       <label class="field">タグ・保存した理由<input name="memo"></label>
+      <p class="form-error" role="alert"></p>
       <button class="button primary">登録</button></form></details>
   </div>
   <div class="notes-search"><label class="field">資料を検索<input type="search" id="notes-filter" placeholder="タイトル・原文・投稿者・タグ・主張"></label></div><p id="notes-message" role="status"></p><div id="notes-list"></div>`;
 }
-function details(item) {
+function details(item, openId = "") {
   const review=item.reviews.at(-1);
-  return `<details class="note-card panel" name="notes"><summary><strong>${safe(item.title)}</strong><small>${safe(item.author || item.kind)} · ${review?safe(review.judgment):"未検証"}</small></summary>
+  return `<details class="note-card panel" name="notes" data-note-id="${safe(item.id)}"${openId === item.id ? " open" : ""}><summary><strong>${safe(item.title)}</strong><small>${safe(item.author || item.kind)} · ${review?safe(review.judgment):"未検証"}</small></summary>
   <section class="sheet">
   <div class="note-actions">
     <button type="button" class="button" data-copy-prompt="${safe(item.id)}">検証用プロンプトをコピー</button>
@@ -327,39 +361,64 @@ function details(item) {
   <div class="form-row"><label class="field">分類<select name="claimType"><option>事実</option><option>解釈</option><option>予測</option><option>意見</option></select></label>
   <label class="field">判定<select name="judgment">${[...judgments].reverse().map(k=>`<option>${k}</option>`).join("")}</select></label></div>
   <label class="field">根拠URL<input type="url" name="evidence"></label><label class="field">理由・反証・未確認事項<textarea name="reason" required></textarea></label>
+  <p class="form-error" role="alert"></p>
   <button class="button">検証履歴に追加</button></form></details>
   ${item.reviews.map(r=>`<div class="revision"><small>${safe(r.at.slice(0,10))} · ${safe(r.claimType)} · ${safe(r.judgment)}</small><h3>${safe(r.claim)}</h3><p>${safe(r.reason)}</p>${r.evidence?`<a href="${safe(r.evidence)}" target="_blank" rel="noopener noreferrer">根拠</a>`:""}</div>`).reverse().join("")}
   <button type="button" class="button" data-remove="${safe(item.id)}">資料を削除</button></section></details>`;
 }
-export async function refreshNotebook() {
+export async function refreshLinkedFolderBadges() {
+  if (typeof document === "undefined") return;
+  const name = await getLinkedFolderName();
+  for (const el of document.querySelectorAll("[data-linked-folder]")) {
+    el.textContent = name ? `（連携中: ${name}）` : "";
+  }
+}
+export async function refreshNotebook(keepOpenId = "") {
   const list=document.querySelector("#notes-list"); if (!list) return;
+  const activeOpenId = keepOpenId || list.querySelector("details.note-card[open]")?.dataset.noteId || "";
   try {
     const items=await all(), filter=document.querySelector("#notes-filter")?.value.toLowerCase() || "";
     const trash=items.filter(i=>i.removedAt);
     const found=items.filter(i=>!i.removedAt).filter(i=>[i.title,i.url,i.author,i.original,i.analysis,i.memo,i.kind,...i.reviews.map(r=>r.claim)].join(" ").toLowerCase().includes(filter));
-    list.innerHTML=found.sort((a,b)=>b.savedAt.localeCompare(a.savedAt)).map(details).join("") || '<p class="empty">該当する資料はありません。</p>';
+    list.innerHTML=found.sort((a,b)=>b.savedAt.localeCompare(a.savedAt)).map(i=>details(i, activeOpenId)).join("") || '<p class="empty">該当する資料はありません。</p>';
     if(trash.length)list.insertAdjacentHTML("beforeend",`<details class="trash"><summary>ごみ箱（${trash.length}）</summary>${trash.map(i=>`<div><span>${safe(i.title)}</span><button type="button" class="button" data-restore="${safe(i.id)}">復元</button></div>`).join("")}</details>`);
+    refreshLinkedFolderBadges();
   }catch{list.textContent="このブラウザで資料庫を開けません。";}
+}
+let toastTimer;
+export function showToast(s) {
+  if (typeof document === "undefined" || !s) return;
+  const ann = document.querySelector("#announcer");
+  if (ann) ann.textContent = s;
+  const toast = document.querySelector("#toast");
+  if (!toast) return;
+  toast.textContent = s;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
 }
 function message(s){
   const el=document.querySelector("#notes-message");if(el)el.textContent=s;
-  const ann=document.querySelector("#announcer");if(ann)ann.textContent=s;
+  showToast(s);
 }
 if (typeof document !== "undefined") {
   let filterTimer;
-  document.addEventListener("input",e=>{if(e.target.id==="notes-filter"){clearTimeout(filterTimer);filterTimer=setTimeout(refreshNotebook,180);}});
+  document.addEventListener("input",e=>{if(e.target.id==="notes-filter"){clearTimeout(filterTimer);filterTimer=setTimeout(()=>refreshNotebook(),180);}});
   document.addEventListener("submit",async e=>{
     const form=e.target;
     if(form.id!=="capture-form" && form.id!=="x-capture-form" && !form.matches(".review-form"))return;
     e.preventDefault();
+    const errBox = form.querySelector(".form-error");
+    if (errBox) errBox.textContent = "";
     const data=Object.fromEntries(new FormData(form));
     try {
+      let openId = "";
       if(form.id==="x-capture-form"){
         const author=(data.author || "").trim();
         const body=(data.original || "").trim();
         const snippet=body.replace(/\s+/g," ").slice(0,36);
         const title=author ? `X投稿（${author}）: ${snippet}` : `X投稿: ${snippet}`;
-        await addItem({
+        const saved = await addItem({
           title,
           url:data.url || "",
           author,
@@ -369,17 +428,25 @@ if (typeof document !== "undefined") {
           kind:"SNS・個人投稿",
           sourceType:"x",
         });
+        openId = saved.id;
         form.reset();form.closest("details").open=false;
       } else if(form.id==="capture-form"){
         if(!data.attachment?.size) delete data.attachment;
-        await addItem(data);form.reset();form.closest("details").open=false;
+        const saved = await addItem(data);
+        openId = saved.id;
+        form.reset();form.closest("details").open=false;
       } else {
         data.evidence=normalizeURL(data.evidence);
         if(data.judgment!=="情報不足・確認不能"&&!data.evidence)throw Error("判定の根拠URLを入力してください。");
+        openId = form.dataset.id;
         await transact("readwrite",store=>{const req=store.get(form.dataset.id);req.onsuccess=()=>{if(req.result){req.result.reviews.push({...data,at:new Date().toISOString()});store.put(req.result);}};});
       }
-      message("保存しました。");await refreshNotebook();
-    } catch(err){message(err.name==="ConstraintError"?"同じURLまたは内容の資料は登録済みです。":err.message);}
+      message("保存しました。");await refreshNotebook(openId);
+    } catch(err){
+      const msg = err.name==="ConstraintError"?"同じURLまたは内容の資料は登録済みです。":err.message;
+      if (errBox) errBox.textContent = msg;
+      message(msg);
+    }
   });
   document.addEventListener("click",async e=>{
     const button=e.target.closest("[data-file],[data-remove],[data-restore],[data-notes-export],[data-copy-prompt],[data-obsidian-export],[data-obsidian-dir],[data-copy-obsidian-path]");if(!button)return;
@@ -393,6 +460,7 @@ if (typeof document !== "undefined") {
         if(typeof window.showDirectoryPicker!=="function"){message("このブラウザはフォルダ直接書き出しに非対応のため、ダウンロード方式を使います。");return;}
         const handle=await window.showDirectoryPicker({id:"folio-obsidian",mode:"readwrite"});
         await saveDirHandle(handle);
+        refreshLinkedFolderBadges();
         message(`Obsidian書き出し先を「${handle.name}」に設定しました。`);
         return;
       }
@@ -407,7 +475,14 @@ if (typeof document !== "undefined") {
         const item=await transact("readonly",(store,done)=>{const req=store.get(button.dataset.obsidianExport);req.onsuccess=()=>done(req.result);});
         if(!item)throw Error("資料が見つかりません。");
         const result=await exportItemToObsidian(item);
-        message(result.mode==="fs" ? `「${result.folder}」へ ${result.filename} を書き出しました。` : `${result.filename} をダウンロードしました。`);
+        if (result.mode === "cancelled") return;
+        if (result.mode === "skipped") {
+          message(`「${result.folder}」に同名ファイル（${result.filename}）が既に存在するため、上書きせずスキップしました。`);
+        } else if (result.mode === "fs") {
+          message(`「${result.folder}」へ ${result.filename} を書き出しました。`);
+        } else {
+          message(`${result.filename} をダウンロードしました。`);
+        }
         return;
       }
       if(button.hasAttribute("data-notes-export")){

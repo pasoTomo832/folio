@@ -484,7 +484,8 @@ test("build-edition.mjs parses RSS/Atom XML, deduplicates, and selects 30 storie
 
 test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy checks pass", async () => {
   const sw = await readFile(new URL("../dist/sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const cacheName = "folio-shell-pwa-v5";/);
+  assert.match(sw, /const cacheName = "folio-shell-pwa-v6";/);
+  assert.match(sw, /SKIP_WAITING/);
   assert.match(sw, /self\.registration\.scope/);
   assert.match(sw, /\.\/manifest\.webmanifest/);
   assert.match(sw, /\.\/icon-192\.png/);
@@ -532,6 +533,7 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
   }
   const css = await readFile(new URL("../dist/style.css", import.meta.url), "utf8");
   assert.match(css, /\.news-list \.news-card h2 button\{[^}]*-webkit-line-clamp:2/);
+  assert.match(css, /grid-template-rows:\s*auto auto auto 1fr auto auto/);
 
   const agents = await readFile(new URL("../AGENTS.md", import.meta.url), "utf8");
   assert.match(agents, /OBSIDIAN_INBOX_DIR/);

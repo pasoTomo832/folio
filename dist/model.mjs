@@ -139,14 +139,15 @@ export function buildProfileExport(weights, savedItems = []) {
   };
 }
 
-export function rankStories(records, weights) {
+export function rankStories(records, weights, options = {}) {
   const w = normalizeInterestWeights(weights);
   const hasFeedback = Object.keys(w.feedback).length > 0;
+  const customInterests = Boolean(options.customInterests);
   const hasPresetModes = records.some(r => {
     const mode = (r.document || r).selection_mode;
     return mode === "interest" || mode === "explore";
   });
-  if (!hasFeedback && hasPresetModes) {
+  if (!hasFeedback && !customInterests && hasPresetModes) {
     const gradeOrder = { S: 4, A: 3, B: 2, C: 1 };
     return [...records]
       .sort((a, b) => (gradeOrder[(b.document || b).grade] || 0) - (gradeOrder[(a.document || a).grade] || 0) || (b.impact_score ?? 0) - (a.impact_score ?? 0))
