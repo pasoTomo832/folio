@@ -1,7 +1,7 @@
 import {courses, readingProgress, resolvePaperUrl, setPaperUrlOverride} from "./papers.mjs";
 import { topics, routes, issueDate, documents, research, subfields, defaults, jstDate, setEdition, resetEdition, isCustomEdition, isArchiveEdition, listArchiveEditions, loadArchiveEdition } from "./edition.mjs";
 import { discover } from "./discovery.mjs";
-import { normalizeURL, reviewKey, addItem, upsertItemMemo, notebookView, refreshNotebook, refreshLinkedFolderBadges, storyJudgments, OBSIDIAN_INBOX_PATH, getObsidianInboxPath, setObsidianInboxPath, listSavedItems, showToast, copyText } from "./notebook.mjs";
+import { normalizeURL, reviewKey, addItem, upsertItemMemo, notebookView, refreshNotebook, refreshLinkedFolderBadges, getLinkedFolderName, storyJudgments, OBSIDIAN_INBOX_PATH, getObsidianInboxPath, setObsidianInboxPath, getObsidianAutoExport, setObsidianAutoExport, tryAutoExportToObsidian, listSavedItems, showToast, copyText } from "./notebook.mjs";
 import { layers, sources, transport, storageTargets, formats, metrics, initial, cron, runSample, interestWeightsKey, emptyInterestWeights, normalizeInterestWeights, applyFeedback, rankStories, buildProfileExport } from "./model.mjs";
 import {
   THEMES, THEME_STORAGE_KEY, THEME_META_COLORS, normalizeTheme, resolveEffectiveTheme,
@@ -9,7 +9,7 @@ import {
   WATCH_REMINDERS_KEY, WATCH_PRESETS, daysBetween, normalizeWatchReminders,
   upsertWatchReminder, completeWatchReminder, snoozeWatchReminder, removeWatchReminder, partitionWatchReminders,
   isEnglishPrimarySource, buildGoogleTranslateUrl, buildEnglishReadingCoachPrompt,
-  classifyCardSwipe, searchWorkspace, KEYBOARD_SHORTCUTS,
+  classifyCardSwipe, searchWorkspace, KEYBOARD_SHORTCUTS, parseSharedClipParams,
 } from "./features.mjs";
 
 const storageKey = "go-thunder-design-v1";
@@ -69,6 +69,9 @@ let watchReminders = readWatchReminders();
 let savedItemsCache = [];
 let archiveEditionsCache = [];
 let archiveLoading = false;
+let syncState = { loading: false, url: "", qrSvg: "", meta: "", error: "", tokenOnly: false };
+let syncExportSeq = 0;
+let pendingSync = null;
 let searchQuery = "";
 let searchActiveIdx = 0;
 let searchResultsCache = [];
@@ -197,7 +200,7 @@ function render(focusSelector, { keepNoteId = "" } = {}) {
   main.innerHTML = view === "design" ? designView(current()) : view === "notes" ? notebookView() : view === "guide" ? guideView() : previewView(current());
   if (view === "notes") refreshNotebook(keepNoteId);
   if (view === "design") refreshLinkedFolderBadges();
-  if (focusSelector) document.querySelector(focusSelector)?.focus({ preventScroll: true });
+  if (focusSelector && !dialog.open) document.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
 
 const button = (action, label, glyph, variant = "") => `<button type="button" class="button ${variant}" data-action="${action}">${icon(glyph)}${label}</button>`;
@@ -258,7 +261,12 @@ function designView(proposal) {
         <div class="ops-row">
           <div class="ops-grow"><strong>Obsidian 保存先パス（ブラウザ内のみ保存）<span class="linked-folder-badge" data-linked-folder></span></strong><p>自分の Vault の Inbox パスを設定しておくと、フォルダ選択時にワンクリックコピーして貼れます（空欄保存で初期表示に戻ります）。</p>
             <form id="obsidian-path-form" class="ops-inline-form"><label class="sr-only" for="obsidian-path-input">Obsidian 保存先パス</label><input id="obsidian-path-input" type="text" value="${html(getObsidianInboxPath())}" placeholder="${html(OBSIDIAN_INBOX_PATH)}"><button type="submit" class="button">保存</button><button type="button" class="button" data-copy-obsidian-path>パスをコピー</button>${supportsFS ? '<button type="button" class="button" data-obsidian-dir>Obsidianフォルダ設定</button>' : ""}</form>
+            ${supportsFS ? `<label class="checkbox-chip single-check"><input type="checkbox" id="obsidian-auto-export"${check(getObsidianAutoExport())}><span>「＋ 資料庫へ」（または <kbd>s</kbd>）保存時に連携済み Obsidian フォルダへ自動書き出し（重複時はスキップ）</span></label>` : ""}
           </div>
+        </div>
+        <div class="ops-row">
+          <div class="ops-grow"><strong>URL / QR サーバーレス端末間同期（アカウント不要）</strong><p>設定・テーマ・関心重み・Watch予定・既読履歴をブラウザ内で圧縮し、URLの <code>#sync=</code> とQRコードだけで PC ⇄ スマホ間を同期します（サーバー送信ゼロ）。</p></div>
+          <div class="ops-actions"><button type="button" class="button primary" data-panel="sync">同期URL・QRを表示</button></div>
         </div>
         <div class="ops-row">
           <div class="ops-grow"><strong>翌朝収集への関心プロファイル（profile.json）</strong><p>「有益／不要」と資料庫への保存履歴を集計し、リポジトリの <code>data/profile.json</code> に上書き配置して翌朝の7:3選定へ反映します。</p></div>
@@ -523,7 +531,7 @@ function updateReaderCardArea(focusSelector) {
   list.innerHTML = res.html;
   const counter = document.querySelector("#reader-count");
   if (counter) counter.textContent = res.shown.length ? `${readerPage + 1} / ${res.shown.length} 件` : "0 件";
-  if (focusSelector) document.querySelector(focusSelector)?.focus({ preventScroll: true });
+  if (focusSelector && !dialog.open) document.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
 
 function previewView(proposal) {
@@ -719,6 +727,203 @@ function archivePanelHtml() {
     ${(isArchiveEdition() || isCustomEdition()) ? '<div class="edition-import-actions"><button type="button" class="button primary" data-archive-latest>最新号に戻す</button></div>' : ""}`;
 }
 
+function collectLocalSyncSnapshot() {
+  const p = current();
+  const allReadPapers = [];
+  const allPaperOverrides = {};
+  for (const c of Object.values(courses)) {
+    for (const item of c.papers) {
+      const origUrl = item[4];
+      try {
+        if (localStorage.getItem("folio:read:" + origUrl) === "1") allReadPapers.push(origUrl);
+      } catch {}
+      const resolved = resolvePaperUrl(origUrl);
+      if (resolved !== origUrl) allPaperOverrides[origUrl] = resolved;
+    }
+  }
+  return {
+    theme: themePref,
+    weights: interestWeights,
+    readStories,
+    watchReminders,
+    paperCourse: course,
+    readPapers: allReadPapers,
+    paperOverrides: allPaperOverrides,
+    settings: {
+      topic: p.collect.topic,
+      time: p.collect.time,
+      threshold: p.display.threshold,
+      format: p.display.format,
+      interests: p.display.interests || defaults,
+    },
+    obsidianAuto: getObsidianAutoExport(),
+  };
+}
+
+function syncPanelHtml() {
+  if (syncState.loading) {
+    return '<p class="empty">同期URLとQRコードを生成中…</p>';
+  }
+  if (syncState.error) {
+    return `<p class="form-error" role="alert">${html(syncState.error)}</p>`;
+  }
+  return `<div class="sync-panel">
+    <p>スマホのカメラでQRコードを読み取るか、同期URLを別端末で開くだけで設定・関心重み・Watch予定・既読履歴を引き継げます。<code>#sync=</code> 以降はサーバーへ一切送信されません。</p>
+    ${syncState.qrSvg ? `<div class="sync-qr-frame">${syncState.qrSvg}</div>` : '<p class="empty">データ量がQRコード上限を超えたため、下の「同期URLをコピー」から受け渡してください（URLは無制限に同期できます）。</p>'}
+    ${syncState.meta ? `<div class="sync-meta">${html(syncState.meta)}</div>` : ""}
+    <div class="sync-actions">
+      <button type="button" class="button primary" data-copy-sync-url${syncState.url ? "" : " disabled"}>${syncState.tokenOnly ? "同期トークンをコピー" : "同期URLをコピー"}</button>
+    </div>
+    <details class="sync-manual">
+      <summary>別端末の同期URL・トークンを貼り付けて取り込む</summary>
+      <form id="sync-manual-form" class="sheet">
+        <label class="field">同期URL または 同期トークン<textarea id="sync-manual-input" rows="3" required placeholder="https://...#sync=z1... または z1..."></textarea></label>
+        <p id="sync-manual-error" class="form-error" role="alert"></p>
+        <button type="submit" class="button">中身をプレビューして取り込む</button>
+      </form>
+    </details>
+  </div>`;
+}
+
+function syncImportPanelHtml() {
+  if (!pendingSync) return '<p class="empty">取り込み待ちの同期データはありません。</p>';
+  const s = pendingSync.summary;
+  const themeLabel = s.theme === undefined
+    ? "変更なし（この端末の設定を維持）"
+    : (THEMES.find(t => t.id === s.theme)?.label || s.theme);
+  return `<div class="sync-panel">
+    <p>別端末の Folio プロファイルを検出しました。現在の端末データを消さずに<strong>安全マージ</strong>で取り込みます。</p>
+    <ul class="sync-summary-list">
+      <li>表示テーマ：<strong>${html(themeLabel)}</strong></li>
+      <li>関心フィードバック（有益／不要）：<strong>${s.feedbackCount} 件</strong></li>
+      <li>Watch ふりかえり予定：<strong>${s.remindersCount} 件</strong>（うち未完了 ${s.activeReminders} 件）</li>
+      <li>既読記事履歴：<strong>${s.readStoriesCount} 件</strong></li>
+      <li>既読論文：<strong>${s.readPapersCount} 件</strong>${s.overridesCount ? `（URL変更 ${s.overridesCount} 件）` : ""}</li>
+      ${s.hasSettings ? "<li>基本設定（分野・時刻・最低スコア・関心の重み）を含む</li>" : ""}
+    </ul>
+    <div class="edition-import-actions">
+      <button type="button" class="button primary" data-apply-sync>この端末へ安全にマージして取り込む</button>
+      <button type="button" class="button" data-close>キャンセル</button>
+    </div>
+  </div>`;
+}
+
+async function prepareSyncExport() {
+  const seq = ++syncExportSeq;
+  syncState = { loading: true, url: "", qrSvg: "", meta: "", error: "", tokenOnly: false };
+  try {
+    const syncMod = await import("./sync.mjs");
+    if (seq !== syncExportSeq) return;
+    const token = await syncMod.encodeSyncToken(collectLocalSyncSnapshot());
+    if (seq !== syncExportSeq) return;
+    const isHttpOrigin = (location.protocol === "https:" || location.protocol === "http:") && location.origin && location.origin !== "null";
+    const payloadStr = isHttpOrigin ? `${location.origin}${location.pathname}#sync=${token}` : token;
+    const qr = syncMod.generateQrSvg(payloadStr);
+    syncState = {
+      loading: false,
+      url: payloadStr,
+      tokenOnly: !isHttpOrigin,
+      qrSvg: qr ? qr.svg : "",
+      meta: !isHttpOrigin
+        ? `ローカルファイル実行のため同期トークンのみ生成（${payloadStr.length} 文字・PCパス非公開）`
+        : qr
+          ? `同期URL ${payloadStr.length} 文字 · QR Version ${qr.version}（${qr.size}×${qr.size}）`
+          : `同期URL ${payloadStr.length} 文字（QR上限超過のためURLコピーを使用）`,
+      error: "",
+    };
+  } catch (err) {
+    if (seq !== syncExportSeq) return;
+    syncState = { loading: false, url: "", qrSvg: "", meta: "", error: err.message || "同期データの生成に失敗しました。", tokenOnly: false };
+  }
+  if (seq === syncExportSeq && dialog.open && dialogKind === "sync") {
+    const bodyEl = dialog.querySelector(".dialog-body");
+    if (bodyEl) bodyEl.innerHTML = syncPanelHtml();
+  }
+}
+
+async function openSyncImportPreview(rawInput, { clearHash = false } = {}) {
+  try {
+    const syncMod = await import("./sync.mjs");
+    const payload = await syncMod.decodeSyncToken(rawInput);
+    pendingSync = { payload, summary: syncMod.summarizeSyncPayload(payload) };
+    if (clearHash && location.hash.startsWith("#sync=")) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+    }
+    showPanel("sync-import");
+    return true;
+  } catch (err) {
+    if (clearHash && location.hash.startsWith("#sync=")) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+    }
+    announce(err.message || "同期データを読み込めませんでした。", true);
+    return false;
+  }
+}
+
+async function applyPendingSync() {
+  const snap = pendingSync;
+  if (!snap) return;
+  pendingSync = null;
+  let merged;
+  try {
+    const syncMod = await import("./sync.mjs");
+    merged = syncMod.mergeSyncData(collectLocalSyncSnapshot(), snap.payload);
+  } catch (err) {
+    pendingSync = snap;
+    announce(err?.message || "同期データの取り込みに失敗しました。", true);
+    return;
+  }
+  applyTheme(merged.theme, true);
+  interestWeights = merged.weights;
+  persistInterestWeights();
+  readStories = merged.readStories;
+  readStoriesSet = new Set(readStories);
+  try { localStorage.setItem(READ_STORIES_KEY, JSON.stringify(readStories)); } catch {}
+  watchReminders = merged.watchReminders;
+  persistWatchReminders();
+  if (Object.hasOwn(courses, merged.paperCourse)) {
+    course = merged.paperCourse;
+    try { localStorage.setItem("folio:course", course); } catch {}
+  }
+  const knownPaperUrls = new Set(Object.values(courses).flatMap(c => c.papers.map(p => p[4])));
+  for (const url of merged.readPapers) {
+    if (knownPaperUrls.has(url)) {
+      try { localStorage.setItem("folio:read:" + url, "1"); } catch {}
+    }
+  }
+  for (const [orig, next] of Object.entries(merged.paperOverrides)) {
+    if (knownPaperUrls.has(orig)) {
+      try { setPaperUrlOverride(orig, next); } catch {}
+    }
+  }
+  setObsidianAutoExport(merged.obsidianAuto);
+  if (merged.settings) {
+    const p = current();
+    const s = merged.settings;
+    if (Object.hasOwn(topics, s.topic)) {
+      p.collect.topic = s.topic;
+      const savedTopicSources = p.collect.sourcesByTopic?.[s.topic];
+      p.collect.sources = Array.isArray(savedTopicSources) && savedTopicSources.length
+        ? [...savedTopicSources]
+        : [...new Set(routes(s.topic).map(row => row[2]))];
+    }
+    p.collect.time = s.time;
+    p.display.threshold = s.threshold;
+    p.display.format = s.format;
+    p.display.interests = s.interests;
+    persist();
+  }
+  invalidateSessionOrder();
+  clearReaderPageByTopic();
+  openTerm = null;
+  readerPage = 0;
+  previousFocusEl = null;
+  previousFocusSelector = "";
+  dialog.close();
+  render("#main h1");
+  announce("別端末のプロファイルを安全にマージして取り込みました。", true);
+}
+
 function showPanel(kind, triggerBtn, { preserveScroll = false, tab = "" } = {}) {
   const isNew = !dialog.open;
   const kindChanged = dialogKind !== kind;
@@ -726,10 +931,19 @@ function showPanel(kind, triggerBtn, { preserveScroll = false, tab = "" } = {}) 
   const p = current(), topic = p.collect.topic;
   let title, body;
   let fetchArchive = false;
+  let runSyncExport = false;
   if (kind === "sources") { title = "分野別の参照先"; body = `<div class="source-links">${sourcesFor(topic)}</div>`; }
   else if (kind === "related") { title = "関連論文"; body = `<small>arXiv · ${research.date}</small><h3><a href="${research.url}" target="_blank" rel="noopener noreferrer">${research.title}</a></h3><p>${research.text}</p>`; }
   else if (kind === "new") { title = "新着候補"; body = latestPanel(topic); }
-  else if (kind === "shortcuts") {
+  else if (kind === "sync") {
+    title = "URL / QR サーバーレス端末間同期";
+    syncState = { loading: true, url: "", qrSvg: "", meta: "", error: "", tokenOnly: false };
+    runSyncExport = true;
+    body = syncPanelHtml();
+  } else if (kind === "sync-import") {
+    title = "別端末プロファイルの取り込み確認";
+    body = syncImportPanelHtml();
+  } else if (kind === "shortcuts") {
     title = "キーボード操作一覧（マウス併用可）";
     body = `<p>すべてのクリック・タップ操作はそのまま残した上で、キーボードだけで10本を高速に閲覧・評価・保存できます。</p>${shortcutsTableHtml()}`;
   } else if (kind === "search") {
@@ -817,11 +1031,14 @@ function showPanel(kind, triggerBtn, { preserveScroll = false, tab = "" } = {}) 
       }
     }).catch(() => { archiveLoading = false; });
   }
+  if (runSyncExport) {
+    prepareSyncExport();
+  }
   if (isNew) {
     dialog.showModal();
     const initialFocus = dialog.querySelector('[role="tab"][aria-selected="true"], input:not([type="hidden"]), textarea, #reader-dialog-title');
     initialFocus?.focus({ preventScroll: true });
-  } else if (kindChanged) {
+  } else if (kindChanged || kind === "sync-import") {
     const initialFocus = dialog.querySelector('[role="tab"][aria-selected="true"], input:not([type="hidden"]), textarea, #reader-dialog-title');
     initialFocus?.focus({ preventScroll: true });
   } else if (preserveScroll) {
@@ -874,6 +1091,16 @@ function handleStoryFeedback(docId, kind) {
   announce(active === "useful" ? "「有益」として記録しました（次回並び替えに反映）。" : active === "dismiss" ? "「不要」として記録しました（もう一度押すと取消）。" : "フィードバックを取り消しました。", true);
 }
 
+function formatSaveMessage(baseMsg, exportRes) {
+  if (!exportRes || exportRes.mode === "disabled" || exportRes.mode === "unsupported") return baseMsg;
+  if (exportRes.mode === "fs") return `${baseMsg}（Obsidian「${exportRes.folder}」へ自動書き出し済み）`;
+  if (exportRes.mode === "skipped") return `${baseMsg}（Obsidianに同名ファイルがあるため上書きスキップ）`;
+  if (exportRes.mode === "unlinked") return `${baseMsg}（設定でObsidianフォルダを1度選ぶと自動書き出しできます）`;
+  if (exportRes.mode === "denied") return `${baseMsg}（Obsidianフォルダの書き込み権限が未許可のため自動書き出しをスキップしました）`;
+  if (exportRes.mode === "error") return `${baseMsg}（Obsidian自動書き出しに失敗しました）`;
+  return baseMsg;
+}
+
 async function saveStoryById(docId, btnEl) {
   const doc = documents.find(d => d.id === docId);
   if (!doc) return;
@@ -889,7 +1116,8 @@ async function saveStoryById(docId, btnEl) {
     if (item.url) savedUrls.add(reviewKey(item.url));
     savedItemsCache = [saved, ...savedItemsCache.filter(i => i.id !== saved.id)];
     if (target) { target.textContent = "保存済み"; target.disabled = true; }
-    announce("資料庫へ保存しました。", true);
+    const exportRes = await tryAutoExportToObsidian(saved, { allowPrompt: true });
+    announce(formatSaveMessage("資料庫へ保存しました。", exportRes), true);
   } catch (err) {
     if (err.name === "ConstraintError") {
       if (doc?.url) savedUrls.add(reviewKey(doc.url));
@@ -931,6 +1159,7 @@ function activateSearchResult(item) {
       announce(`表示テーマを「${label}」に切り替えました。`, true);
       return;
     }
+    if (item.id === "cmd:sync") { showPanel("sync"); return; }
     if (item.id === "cmd:archive") { showPanel("archive"); return; }
     if (item.id === "cmd:reminders") { showPanel("reminders"); return; }
     if (item.id === "cmd:shortcuts") { showPanel("shortcuts"); return; }
@@ -1002,6 +1231,8 @@ function updateSearchActiveInPlace() {
 }
 
 dialog.addEventListener("close", () => {
+  if (dialogKind === "sync-import") pendingSync = null;
+  syncExportSeq += 1;
   dialogKind = "";
   if (previousFocusEl?.isConnected) previousFocusEl.focus({ preventScroll: true });
   else if (previousFocusSelector) document.querySelector(previousFocusSelector)?.focus({ preventScroll: true });
@@ -1085,9 +1316,23 @@ document.addEventListener("click", async event => {
       el.setAttribute("aria-expanded", "false");
     });
   }
-  const b = event.target.closest("[data-panel],[data-inspect],[data-close],[data-page],[data-page-to],[data-term-doc],[data-inspect-tab],[data-save-watch],[data-edition-reset],[data-paper-jump],[data-paper-toggle],[data-papers-reset],[data-paper-edit-url],[data-paper-url-reset],[data-feedback],[data-reset-feedback],[data-apply-rerank],[data-set-theme],[data-watch-remind],[data-watch-unremind],[data-rem-complete],[data-rem-snooze],[data-rem-remove],[data-rem-open],[data-copy-en-prompt],[data-archive-load],[data-archive-latest],[data-search-idx]");
+  const b = event.target.closest("[data-panel],[data-inspect],[data-close],[data-page],[data-page-to],[data-term-doc],[data-inspect-tab],[data-save-watch],[data-edition-reset],[data-paper-jump],[data-paper-toggle],[data-papers-reset],[data-paper-edit-url],[data-paper-url-reset],[data-feedback],[data-reset-feedback],[data-apply-rerank],[data-set-theme],[data-watch-remind],[data-watch-unremind],[data-rem-complete],[data-rem-snooze],[data-rem-remove],[data-rem-open],[data-copy-en-prompt],[data-archive-load],[data-archive-latest],[data-search-idx],[data-copy-sync-url],[data-apply-sync]");
   if (!b) return;
   if (b.hasAttribute("data-close")) { dialog.close(); return; }
+  if (b.hasAttribute("data-copy-sync-url")) {
+    if (!syncState.url) return;
+    try {
+      await copyText(syncState.url);
+      announce("同期URLをクリップボードにコピーしました。", true);
+    } catch {
+      announce("同期URLをコピーできませんでした。", true);
+    }
+    return;
+  }
+  if (b.hasAttribute("data-apply-sync")) {
+    await applyPendingSync();
+    return;
+  }
   if (b.dataset.searchIdx !== undefined) {
     activateSearchResult(searchResultsCache[Number(b.dataset.searchIdx)]);
     return;
@@ -1274,9 +1519,11 @@ document.addEventListener("click", async event => {
       if (savedWatchItem) savedItemsCache = [savedWatchItem, ...savedItemsCache.filter(i => i.id !== savedWatchItem.id)];
       watchMemoDrafts.delete(doc.id);
       b.textContent = updated ? "資料庫のメモを更新済み" : "資料庫に保存済み";
-      if (status) status.textContent = updated ? "既存資料にメモ・指標を追記しました。" : "保存しました。";
+      const exportRes = savedWatchItem ? await tryAutoExportToObsidian(savedWatchItem, { allowPrompt: true }) : null;
+      const msg = formatSaveMessage(updated ? "既存の資料庫アイテムにメモを追記しました。" : "追跡指標付きで資料庫へ保存しました。", exportRes);
+      if (status) status.textContent = msg;
       updateReaderCardArea();
-      announce(updated ? "既存の資料庫アイテムにメモを追記しました。" : "追跡指標付きで資料庫へ保存しました。", true);
+      announce(msg, true);
     } catch {
       if (status) status.textContent = "保存できませんでした。";
     }
@@ -1344,13 +1591,25 @@ document.addEventListener("click", async event => {
   showPanel(b.dataset.panel || b.dataset.inspect, b);
 });
 
-document.addEventListener("change", event => {
+document.addEventListener("change", async event => {
   if (event.target.id === "subfield") {
     subfield = event.target.value;
     invalidateSessionOrder();
     readerPage = 0;
     openTerm = null;
     updateReaderCardArea("#subfield");
+    return;
+  }
+  if (event.target.id === "obsidian-auto-export") {
+    const on = setObsidianAutoExport(event.target.checked);
+    if (on) {
+      const linked = await getLinkedFolderName();
+      announce(linked
+        ? `資料庫保存時の Obsidian 自動書き出しを ON にしました（連携先: ${linked}・重複時はスキップ）。`
+        : "Obsidian 自動書き出しを ON にしました。まだフォルダが未連携のため、「Obsidianフォルダ設定」から書き出し先を選択してください。", true);
+    } else {
+      announce("Obsidian 自動書き出しを OFF にしました。", true);
+    }
     return;
   }
   if (event.target.matches("[data-watch-idx]")) {
@@ -1362,6 +1621,21 @@ document.addEventListener("change", event => {
 });
 
 dialog.addEventListener("submit", async event => {
+  if (event.target.id === "sync-manual-form") {
+    event.preventDefault();
+    const input = dialog.querySelector("#sync-manual-input");
+    const errEl = dialog.querySelector("#sync-manual-error");
+    if (errEl) errEl.textContent = "";
+    try {
+      const syncMod = await import("./sync.mjs");
+      const payload = await syncMod.decodeSyncToken(input?.value || "");
+      pendingSync = { payload, summary: syncMod.summarizeSyncPayload(payload) };
+      showPanel("sync-import");
+    } catch (err) {
+      if (errEl) errEl.textContent = err.message || "同期データを読み込めませんでした。";
+    }
+    return;
+  }
   if (event.target.id === "interest-form") {
     event.preventDefault(); const weights = [...new FormData(event.target).values()].map(Number);
     if (!weights.some(Boolean)) { event.target.querySelector("[role=status]").textContent = "1つ以上の重みを設定してください。"; return; }
@@ -1589,6 +1863,9 @@ function guideView() {
     <tr><th>過去号（バックナンバー）</th><td>「注目トピック」横の発行日（例：<code>2026.12.03 ▾</code>）をクリックすると、最大14日分の過去アーカイブから好きな日の朝刊へ切り替えられます。</td></tr>
     <tr><th>英語一次ソース自力読解</th><td>FRB・SEC・arXiv・海外公式ブログ等の英語一次資料では、「詳細・分析」→「要点・検証」タブに専用アシストが表示されます。全文丸投げ訳ではなく、スラッシュ分解・頻出語彙・難構文・自力ミニクイズの5段階で英語のまま読む力を養うプロンプトをコピーでき、Google翻訳の対照表示も開けます。</td></tr>
     <tr><th>表示テーマ切替</th><td>「設定」画面または <kbd>Ctrl+K</kbd> 検索から、<strong>OS連動・ライト・ダーク・紙セピア</strong> をCSS変数だけで瞬時に切り替えられます（JS負荷ゼロ）。</td></tr>
+    <tr><th>URL / QR 端末間同期</th><td>「設定」画面または <kbd>Ctrl+K</kbd> 検索から、設定・関心重み・Watch予定・既読履歴を圧縮した同期URLとQRコードを生成できます。<code>#sync=</code> 以降はサーバーへ一切送信されず、PC⇄スマホ間でアカウント不要の安全マージ同期ができます。</td></tr>
+    <tr><th>スマホ共有シート1秒クリップ</th><td>Folio をホーム画面へ追加（PWAインストール）すると、Chrome や X の「共有」メニューから記事や投稿を直接 Folio の資料庫へ1タップ取り込みできます（画面のボタンは増えません）。</td></tr>
+    <tr><th>Obsidian 1クリック自動書き出し</th><td>「設定」で「Obsidianフォルダ設定」を1度紐づけて自動書き出しを ON にすると、記事の「＋ 資料庫へ」（または <kbd>s</kbd> キー）1クリックで連携フォルダへ重複スキップ付きで自動保存されます。</td></tr>
   </tbody></table></div>
 
   <h2>4層の責務とデータ</h2>${layers.map(l => `<details><summary>${l.name}</summary><p>${l.summary} ${l.handoff}</p><div class="contract-fields">${contractFields(l, current())}</div></details>`).join("")}
@@ -1817,7 +2094,44 @@ async function loadStoryJudgments() {
   } catch { /* The edition also works without IndexedDB. */ }
 }
 document.addEventListener("folio:notes-changed", () => { loadStoryJudgments(); });
-loadStoryJudgments();
+
+async function handleIncomingShareTarget() {
+  const shared = parseSharedClipParams(new URLSearchParams(location.search));
+  if (!shared) return;
+  try { history.replaceState(null, "", location.pathname + location.hash); } catch {}
+  try {
+    const saved = await addItem(shared);
+    if (saved.url) savedUrls.add(reviewKey(saved.url));
+    savedItemsCache = [saved, ...savedItemsCache.filter(i => i.id !== saved.id)];
+    const exportRes = await tryAutoExportToObsidian(saved, { allowPrompt: false });
+    view = "notes";
+    render("#main h1", { keepNoteId: saved.id });
+    announce(formatSaveMessage("共有された情報を資料庫へクリップしました。", exportRes), true);
+  } catch (err) {
+    if (err?.name === "ConstraintError") {
+      const existingList = await listSavedItems();
+      savedItemsCache = existingList;
+      const existing = existingList.find(i => (shared.url && i.url === shared.url) || (!shared.url && shared.original && i.original === shared.original));
+      view = "notes";
+      render("#main h1", { keepNoteId: existing?.id || "" });
+      announce("共有された情報はすでに資料庫へ登録済みです。", true);
+    } else {
+      announce(err?.message || "共有された情報を保存できませんでした。", true);
+    }
+  }
+}
+
+function handleIncomingSyncHash() {
+  if (location.hash.startsWith("#sync=")) {
+    openSyncImportPreview(location.hash, { clearHash: true });
+  }
+}
+window.addEventListener("hashchange", handleIncomingSyncHash);
+(async () => {
+  await handleIncomingShareTarget();
+  await loadStoryJudgments();
+  handleIncomingSyncHash();
+})();
 
 document.addEventListener("change", async event => {
   const input = event.target;

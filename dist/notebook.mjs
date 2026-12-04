@@ -1,6 +1,19 @@
 import {judgments, jstDate} from "./edition.mjs";
 export const OBSIDIAN_INBOX_PATH = "~/Documents/Obsidian/Vault/00 Inbox";
 export const obsidianPathStorageKey = "folio:obsidian-path";
+export const obsidianAutoExportKey = "folio:obsidian-auto-export";
+export function getObsidianAutoExport(storage = typeof localStorage !== "undefined" ? localStorage : null) {
+  if (!storage) return false;
+  try { return storage.getItem(obsidianAutoExportKey) === "1"; } catch { return false; }
+}
+export function setObsidianAutoExport(enabled, storage = typeof localStorage !== "undefined" ? localStorage : null) {
+  const on = Boolean(enabled);
+  try {
+    if (on) storage?.setItem(obsidianAutoExportKey, "1");
+    else storage?.removeItem(obsidianAutoExportKey);
+  } catch {}
+  return on;
+}
 export function getObsidianInboxPath(storage = typeof localStorage !== "undefined" ? localStorage : null) {
   if (!storage) return OBSIDIAN_INBOX_PATH;
   try {
@@ -315,6 +328,41 @@ async function exportItemToObsidian(item, forcePick = false) {
   }
   download(blob, filename);
   return { mode: "download", filename };
+}
+
+export async function tryAutoExportToObsidian(item, { allowPrompt = true } = {}) {
+  if (!getObsidianAutoExport()) return { mode: "disabled" };
+  if (typeof window === "undefined" || typeof window.showDirectoryPicker !== "function") {
+    return { mode: "unsupported" };
+  }
+  const filename = obsidianFilename(item);
+  try {
+    const handle = await getSavedDirHandle();
+    if (!handle) return { mode: "unlinked", filename };
+    let allowed = false;
+    if (typeof handle.queryPermission === "function") {
+      allowed = (await handle.queryPermission({ mode: "readwrite" })) === "granted";
+    }
+    if (!allowed && allowPrompt) {
+      allowed = await ensureWritePermission(handle);
+    }
+    if (!allowed) return { mode: "denied", filename };
+    try {
+      await handle.getFileHandle(filename, { create: false });
+      return { mode: "skipped", filename, folder: handle.name || "選択フォルダ" };
+    } catch (probeErr) {
+      if (probeErr?.name !== "NotFoundError") throw probeErr;
+    }
+    const markdown = formatObsidianMarkdown(item);
+    const fileHandle = await handle.getFileHandle(filename, { create: true });
+    const writable = await fileHandle.createWritable();
+    await writable.write(markdown);
+    await writable.close();
+    return { mode: "fs", filename, folder: handle.name || "選択フォルダ" };
+  } catch (err) {
+    if (err?.name === "AbortError") return { mode: "cancelled", filename };
+    return { mode: "error", filename };
+  }
 }
 
 export function notebookView() {

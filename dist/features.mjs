@@ -361,8 +361,9 @@ export function searchWorkspace(query, {
     }
   }
 
-  // 5. Quick commands (themes, archive, reminders, shortcuts, screens)
+  // 5. Quick commands (themes, sync, archive, reminders, shortcuts, screens)
   const quickCommands = [
+    { id: "cmd:sync", title: "URL / QR サーバーレス端末間同期を開く", meta: "コマンド · PC⇄スマホをアカウント不要で同期", keywords: "同期 sync qr url スマホ 引き継ぎ プロファイル" },
     { id: "cmd:archive", title: "過去号（バックナンバー）を切り替え", meta: "コマンド · 最大14日分の朝刊", keywords: "過去 バックナンバー archive 日付 昨日" },
     { id: "cmd:reminders", title: "Watch 指標のふりかえり一覧を開く", meta: "コマンド · 3日後/1週間後/1か月後", keywords: "watch ふりかえり リマインダー 追跡 予定" },
     { id: "cmd:shortcuts", title: "キーボード操作一覧を表示", meta: "コマンド · ショートカット (?)", keywords: "キーボード ショートカット shortcut key ヘルプ" },
@@ -391,4 +392,83 @@ export function searchWorkspace(query, {
   }
 
   return results.slice(0, 24);
+}
+
+export function parseSharedClipParams(searchParams) {
+  if (!searchParams || typeof searchParams.get !== "function") return null;
+  const rawTitle = (searchParams.get("share_title") || "").trim();
+  const rawText = (searchParams.get("share_text") || "").trim();
+  const rawUrl = (searchParams.get("share_url") || "").trim();
+  if (!rawTitle && !rawText && !rawUrl) return null;
+
+  const extractUrlFromText = str => {
+    const match = String(str || "").match(/https?:\/\/[^\s<>"']+/i);
+    if (!match) return { url: "", raw: "" };
+    let candidate = match[0];
+    const stripTail = s => s.replace(/[.,;:!?。、！？．，；：」』】》〉"'”’…]+$/, "");
+    candidate = stripTail(candidate);
+    const pairs = [[")", "("], ["]", "["], ["）", "（"]];
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const [closeCh, openCh] of pairs) {
+        while (candidate.endsWith(closeCh)) {
+          const openCount = [...candidate].filter(c => c === openCh).length;
+          const closeCount = [...candidate].filter(c => c === closeCh).length;
+          if (closeCount > openCount) {
+            candidate = stripTail(candidate.slice(0, -1));
+            changed = true;
+          } else {
+            break;
+          }
+        }
+      }
+    }
+    const clean = safeHttpUrl(candidate);
+    return clean ? { url: clean, raw: candidate } : { url: "", raw: "" };
+  };
+
+  const directUrl = safeHttpUrl(rawUrl);
+  const fromText = directUrl ? { url: "", raw: "" } : extractUrlFromText(rawText);
+  const fromTitle = (directUrl || fromText.url) ? { url: "", raw: "" } : extractUrlFromText(rawTitle);
+  const url = directUrl || fromText.url || fromTitle.url;
+  let cleanedText = rawText;
+  for (const token of [fromText.raw, rawUrl, url].filter(Boolean)) {
+    cleanedText = cleanedText.split(token).join(" ");
+  }
+  cleanedText = cleanedText.replace(/\s+/g, " ").trim();
+  if (!url && !cleanedText && !rawTitle) return null;
+
+  const xMatch = url.match(/^https?:\/\/(?:(?:www|mobile)\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})\/status\/\d+/i);
+  const isX = Boolean(xMatch) || /^https?:\/\/(?:(?:www|mobile)\.)?(?:x|twitter)\.com\//i.test(url);
+  const author = xMatch && xMatch[1].toLowerCase() !== "i" ? `@${xMatch[1]}` : "";
+  const body = cleanedText || (rawTitle && url ? "" : rawTitle);
+  let title = rawTitle;
+  if (isX) {
+    const snippet = (body || rawTitle || url).replace(/\s+/g, " ").slice(0, 42);
+    title = author ? `X投稿（${author}）: ${snippet}` : `X投稿: ${snippet}`;
+  } else if (!title) {
+    if (body) {
+      title = body.replace(/\s+/g, " ").slice(0, 60);
+    } else if (url) {
+      try {
+        const parsed = new URL(url);
+        title = `${parsed.hostname}${parsed.pathname === "/" ? "" : parsed.pathname}`.slice(0, 80);
+      } catch {
+        title = "共有クリップ";
+      }
+    } else {
+      title = "共有クリップ";
+    }
+  }
+
+  return {
+    title: title.slice(0, 200),
+    url,
+    author,
+    original: body.slice(0, 4000),
+    kind: isX ? "SNS・個人投稿" : "一次情報",
+    sourceType: isX ? "x" : "share",
+    memo: "共有クリップ",
+  };
 }

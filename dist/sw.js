@@ -1,5 +1,5 @@
-const cacheName = "folio-shell-pwa-v8";
-const paths = ["./","./index.html","./manifest.webmanifest","./style.css","./icon.svg","./icon-192.png","./icon-512.png","./app.mjs","./offline.mjs","./edition.mjs","./features.mjs","./papers.mjs","./model.mjs","./discovery.mjs","./notebook.mjs","./data/edition.json","./data/archive/index.json"];
+const cacheName = "folio-shell-pwa-v9";
+const paths = ["./","./index.html","./manifest.webmanifest","./style.css","./icon.svg","./icon-192.png","./icon-512.png","./app.mjs","./offline.mjs","./edition.mjs","./features.mjs","./sync.mjs","./papers.mjs","./model.mjs","./discovery.mjs","./notebook.mjs","./data/edition.json","./data/archive/index.json"];
 const urls = paths.map(path => new URL(path, self.registration.scope).href);
 const indexUrl = new URL("./index.html", self.registration.scope).href;
 const editionUrl = new URL("./data/edition.json", self.registration.scope).href;
@@ -60,7 +60,7 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     const cached = await cache.match(matchUrl);
-    const updated = fetch(event.request, { cache: "no-cache" }).then(async response => {
+    const updated = fetch(new Request(matchUrl, { cache: "no-cache", credentials: "same-origin" })).then(async response => {
       if (response.ok && !response.redirected) await cache.put(matchUrl, response.clone());
       return response;
     });

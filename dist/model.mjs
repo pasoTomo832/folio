@@ -64,15 +64,18 @@ export const emptyInterestWeights = () => ({ topics: {}, subfields: {}, tags: {}
 export function normalizeInterestWeights(raw) {
   const base = emptyInterestWeights();
   if (!raw || typeof raw !== "object") return base;
+  const banned = new Set(["__proto__", "constructor", "prototype"]);
   for (const bucket of ["topics", "subfields", "tags", "sources"]) {
     if (raw[bucket] && typeof raw[bucket] === "object") {
       for (const [k, v] of Object.entries(raw[bucket])) {
+        if (banned.has(k)) continue;
         if (Number.isFinite(v)) base[bucket][k] = Math.max(-10, Math.min(10, v));
       }
     }
   }
   if (raw.feedback && typeof raw.feedback === "object") {
     for (const [k, v] of Object.entries(raw.feedback)) {
+      if (banned.has(k)) continue;
       if (v === "useful" || v === "dismiss") base.feedback[k] = v;
     }
   }

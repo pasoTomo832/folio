@@ -8,7 +8,7 @@ import fallbackEdition from "../dist/fallback.mjs";
 import { initial, runSample, emptyInterestWeights, applyFeedback, rankStories, buildProfileExport } from "../dist/model.mjs";
 import { discover, classify, selectCandidates } from "../dist/discovery.mjs";
 import { courses, readingProgress, paperUrlKey, resolvePaperUrl, setPaperUrlOverride } from "../dist/papers.mjs";
-import { buildVerificationPrompt, formatObsidianMarkdown, obsidianFilename, normalizeURL, OBSIDIAN_INBOX_PATH, getObsidianInboxPath, setObsidianInboxPath } from "../dist/notebook.mjs";
+import { buildVerificationPrompt, formatObsidianMarkdown, obsidianFilename, normalizeURL, OBSIDIAN_INBOX_PATH, getObsidianInboxPath, setObsidianInboxPath, getObsidianAutoExport, setObsidianAutoExport } from "../dist/notebook.mjs";
 import { parseFeedXml, dedupeCandidates, selectEditionStories, toEditionDocument, buildEdition, isJapaneseText, localizeDocuments, formatHeadline, updateEditionArchive, decodeEntities, MAX_NEWS_TITLE_LEN, MAX_PAPER_TITLE_LEN, MAX_CLAIM_LEN } from "../scripts/build-edition.mjs";
 import { syncNotesToObsidian, resolveObsidianOutDir } from "../scripts/sync-obsidian.mjs";
 import {
@@ -17,8 +17,12 @@ import {
   WATCH_PRESETS, addDaysToDate, daysBetween, normalizeWatchReminders,
   upsertWatchReminder, completeWatchReminder, snoozeWatchReminder, removeWatchReminder, partitionWatchReminders,
   isEnglishPrimarySource, buildGoogleTranslateUrl, buildEnglishReadingCoachPrompt,
-  classifyCardSwipe, searchWorkspace, KEYBOARD_SHORTCUTS,
+  classifyCardSwipe, searchWorkspace, KEYBOARD_SHORTCUTS, parseSharedClipParams,
 } from "../dist/features.mjs";
+import {
+  encodeSyncToken, decodeSyncToken, extractSyncToken, summarizeSyncPayload, mergeSyncData,
+  encodeQrMatrix, generateQrSvg,
+} from "../dist/sync.mjs";
 
 function memoryStorage() {
   const map = new Map();
@@ -492,11 +496,13 @@ test("build-edition.mjs parses RSS/Atom XML, deduplicates, and selects 30 storie
 
 test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy checks pass", async () => {
   const sw = await readFile(new URL("../dist/sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const cacheName = "folio-shell-pwa-v8";/);
+  assert.match(sw, /const cacheName = "folio-shell-pwa-v9";/);
+  assert.match(sw, /new Request\(matchUrl,/);
   assert.match(sw, /SKIP_WAITING/);
   assert.match(sw, /self\.registration\.scope/);
   assert.match(sw, /\.\/manifest\.webmanifest/);
   assert.match(sw, /\.\/features\.mjs/);
+  assert.match(sw, /\.\/sync\.mjs/);
   assert.match(sw, /\.\/data\/archive\/index\.json/);
   assert.match(sw, /\.\/icon-192\.png/);
   assert.match(sw, /\.\/icon-512\.png/);
@@ -511,6 +517,9 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
   assert.equal(manifest.theme_color, "#eeeaf7");
   assert.ok(manifest.icons.some(i => i.src === "./icon-192.png" && i.sizes === "192x192"));
   assert.ok(manifest.icons.some(i => i.src === "./icon-512.png" && i.sizes === "512x512"));
+  assert.equal(manifest.share_target?.action, "./");
+  assert.equal(manifest.share_target?.method, "GET");
+  assert.equal(manifest.share_target?.params?.url, "share_url");
 
   for (const size of [192, 512]) {
     const png = await readFile(new URL(`../dist/icon-${size}.png`, import.meta.url));
@@ -589,7 +598,7 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
     "../.github/workflows/ci.yml", "../.github/workflows/daily-edition.yml", "../.github/workflows/deploy-pages.yml",
     "../scripts/build-edition.mjs", "../scripts/sync-obsidian.mjs", "../tests/folio.test.mjs",
     "../dist/index.html", "../dist/manifest.webmanifest", "../dist/sw.js", "../dist/app.mjs",
-    "../dist/features.mjs", "../dist/notebook.mjs", "../dist/edition.mjs", "../dist/model.mjs", "../dist/papers.mjs",
+    "../dist/features.mjs", "../dist/sync.mjs", "../dist/notebook.mjs", "../dist/edition.mjs", "../dist/model.mjs", "../dist/papers.mjs",
     "../dist/discovery.mjs", "../dist/offline.mjs", "../dist/style.css",
   ];
   for (const rel of publicFiles) {
@@ -730,4 +739,222 @@ test("v1.1 features: themes, pager dots, Watch reminders, English coach, swipe c
   } finally {
     await rm(tmpArch, { recursive: true, force: true });
   }
+});
+
+test("v1.2 features: serverless URL/QR sync (with full QR decoder round-trip), PWA Share Target parser, and Obsidian auto-export", async () => {
+  // 1. Serverless sync encode/decode + safe merge + unsafe URL stripping
+  const snapshot = {
+    theme: "dark",
+    weights: { topics: { tech: 2 }, subfields: { "エージェント": 3 }, tags: { "半導体": 1 }, sources: { OpenAI: 2 }, feedback: { "tech-1": "useful" } },
+    readStories: ["tech-1", "economy-2"],
+    watchReminders: [{ id: "watch-tech-1", docId: "tech-1", title: "OpenAI SDK", url: "https://openai.com/news/", publisher: "OpenAI", topic: "tech", metrics: ["SDK v2"], note: "確認", daysPreset: 7, createdAt: "2026-12-03", dueDate: "2026-12-10", status: "active" }],
+    paperCourse: "systems",
+    readPapers: ["https://arxiv.org/abs/1706.03762", "javascript:alert(1)"],
+    paperOverrides: { "https://ieeexplore.ieee.org/document/4075498": "https://example.org/free.pdf", "https://example.org/bad": "javascript:alert(1)" },
+    settings: { topic: "economy", time: "06:45", threshold: 65, format: "brief", interests: [6, 3, 1] },
+    obsidianAuto: true,
+  };
+  const token = await encodeSyncToken(snapshot);
+  assert.match(token, /^(?:z1|j1)\.[A-Za-z0-9_-]+$/);
+  const fullUrl = `https://pasotomo832.github.io/folio/#sync=${token}`;
+  assert.equal(extractSyncToken(fullUrl), token);
+  const decoded = await decodeSyncToken(fullUrl);
+  assert.equal(decoded.t, "dark");
+  assert.equal(decoded.w.feedback["tech-1"], "useful");
+  assert.deepEqual(decoded.rp, ["https://arxiv.org/abs/1706.03762"]);
+  assert.deepEqual(decoded.po, { "https://ieeexplore.ieee.org/document/4075498": "https://example.org/free.pdf" });
+  assert.equal(decoded.s.time, "06:45");
+  assert.equal(decoded.oa, true);
+
+  const summary = summarizeSyncPayload(decoded);
+  assert.equal(summary.feedbackCount, 1);
+  assert.equal(summary.activeReminders, 1);
+  assert.equal(summary.readPapersCount, 1);
+
+  const merged = mergeSyncData({
+    theme: "light",
+    weights: { feedback: { "world-9": "dismiss" } },
+    readStories: ["world-9"],
+    watchReminders: [],
+    paperCourse: "thinking",
+    readPapers: ["https://web.mit.edu/STS.035/www/PDFs/think.pdf"],
+    paperOverrides: {},
+  }, decoded);
+  assert.equal(merged.theme, "dark");
+  assert.equal(merged.weights.feedback["world-9"], "dismiss");
+  assert.equal(merged.weights.feedback["tech-1"], "useful");
+  assert.equal(merged.readStories.includes("world-9") && merged.readStories.includes("tech-1"), true);
+  assert.equal(merged.readPapers.length, 2);
+
+  // Syncing from a default mobile device must NOT clobber PC theme, obsidianAuto, or stronger negative weights
+  const mobileToken = await encodeSyncToken({
+    theme: "auto",
+    obsidianAuto: false,
+    weights: { topics: { tech: 1 }, sources: { Spam: -1 }, feedback: { "mobile-1": "dismiss" } },
+  });
+  const decodedMobile = await decodeSyncToken(mobileToken);
+  assert.equal(decodedMobile.t, undefined);
+  assert.equal(decodedMobile.oa, undefined);
+  const pcMerged = mergeSyncData({
+    theme: "sepia",
+    obsidianAuto: true,
+    weights: { topics: { tech: 4 }, sources: { Spam: -4 }, feedback: { "pc-1": "dismiss", "pc-2": "useful" } },
+  }, decodedMobile);
+  assert.equal(pcMerged.theme, "sepia");
+  assert.equal(pcMerged.obsidianAuto, true);
+  assert.equal(pcMerged.weights.sources.Spam, -5);
+  assert.equal(pcMerged.weights.topics.tech, 5);
+
+  // Prioritizes active Watch reminders even when >30 done reminders exist
+  const manyDone = Array.from({ length: 35 }, (_, i) => ({
+    id: `done-${i}`, docId: `d-${i}`, title: `Done ${i}`, dueDate: "2026-11-01", status: "done",
+  }));
+  const activeOne = { id: "active-1", docId: "a-1", title: "Active Watch", dueDate: "2026-12-20", status: "active" };
+  const remToken = await encodeSyncToken({ watchReminders: [...manyDone, activeOne] });
+  const decodedRem = await decodeSyncToken(remToken);
+  assert.equal(decodedRem.r.some(r => r.id === "active-1"), true);
+
+  await assert.rejects(() => decodeSyncToken("invalid-token"));
+  await assert.rejects(() => decodeSyncToken("z1.AAAA"), /展開に失敗|形式が不正/);
+
+  // 2. Independent ISO/IEC 18004 QR Code verifier (format, unmask, zig-zag, RS syndromes, UTF-8 round-trip)
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  { let x = 1; for (let i = 0; i < 255; i += 1) { GF_EXP[i] = x; GF_LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; } for (let i = 255; i < 512; i += 1) GF_EXP[i] = GF_EXP[i - 255]; }
+  const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]]);
+  const ALIGN = [null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90]];
+  const TBL = [null,[19,7,1,19,0,0],[34,10,1,34,0,0],[55,15,1,55,0,0],[80,20,1,80,0,0],[108,26,1,108,0,0],[136,18,2,68,0,0],[156,20,2,78,0,0],[194,24,2,97,0,0],[232,30,2,116,0,0],[274,18,2,68,2,69],[324,20,4,81,0,0],[370,24,2,92,2,93],[428,26,4,107,0,0],[461,30,3,115,1,116],[523,22,5,87,1,88],[589,24,5,98,1,99],[647,28,1,107,5,108],[721,30,5,120,1,121],[795,28,3,113,4,114],[861,28,3,107,5,108]];
+  const maskFns = [
+    (r, c) => (r + c) % 2 === 0, (r) => r % 2 === 0, (_, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0,
+    (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0, (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+    (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0, (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0,
+  ];
+  function verifyAndDecodeQr(qr) {
+    const { version, size, modules } = qr;
+    // Read both format copies and verify identical ECC L + mask
+    let fmt1 = 0;
+    for (let i = 0; i <= 5; i += 1) fmt1 = (fmt1 << 1) | modules[8][i];
+    fmt1 = (fmt1 << 1) | modules[8][7];
+    fmt1 = (fmt1 << 1) | modules[8][8];
+    fmt1 = (fmt1 << 1) | modules[7][8];
+    for (let i = 0; i <= 5; i += 1) fmt1 = (fmt1 << 1) | modules[5 - i][8];
+    let fmt2 = 0;
+    for (let i = 0; i <= 6; i += 1) fmt2 = (fmt2 << 1) | modules[size - 1 - i][8];
+    for (let i = 0; i <= 7; i += 1) fmt2 = (fmt2 << 1) | modules[8][size - 8 + i];
+    assert.equal(fmt1, fmt2, `Format copies mismatch at V${version}`);
+    const unmaskedFmt = fmt1 ^ 0x5412;
+    const data5 = unmaskedFmt >>> 10;
+    assert.equal(data5 >>> 3, 0b01, "Expected ECC Level L");
+    const maskIdx = data5 & 0b111;
+    assert.equal(maskIdx, qr.mask);
+
+    // Build function mask & read zig-zag unmasked bits
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+    const mark = (r, c) => { if (r >= 0 && c >= 0 && r < size && c < size) isFunc[r][c] = 1; };
+    for (const [tr, tc] of [[0, 0], [0, size - 7], [size - 7, 0]]) for (let dr = -1; dr <= 7; dr += 1) for (let dc = -1; dc <= 7; dc += 1) mark(tr + dr, tc + dc);
+    for (let i = 8; i < size - 8; i += 1) { mark(6, i); mark(i, 6); }
+    const a = ALIGN[version];
+    for (let i = 0; i < a.length; i += 1) for (let j = 0; j < a.length; j += 1) {
+      if ((i === 0 && j === 0) || (i === 0 && j === a.length - 1) || (i === a.length - 1 && j === 0)) continue;
+      for (let dr = -2; dr <= 2; dr += 1) for (let dc = -2; dc <= 2; dc += 1) mark(a[i] + dr, a[j] + dc);
+    }
+    mark(4 * version + 9, 8);
+    for (let i = 0; i <= 8; i += 1) { mark(8, i); mark(i, 8); }
+    for (let i = size - 8; i < size; i += 1) { mark(8, i); mark(i, 8); }
+    if (version >= 7) {
+      for (let i = 0; i < 18; i += 1) { const r = Math.floor(i / 3), c = size - 11 + (i % 3); mark(r, c); mark(c, r); }
+    }
+    const rawBits = [];
+    let upward = true;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let step = 0; step < size; step += 1) {
+        const r = upward ? size - 1 - step : step;
+        for (let dc = 0; dc < 2; dc += 1) {
+          const c = right - dc;
+          if (!isFunc[r][c]) rawBits.push(modules[r][c] ^ (maskFns[maskIdx](r, c) ? 1 : 0));
+        }
+      }
+      upward = !upward;
+    }
+    const [totalData, ecLen, g1b, g1d, g2b, g2d] = TBL[version];
+    const totalCW = totalData + (g1b + g2b) * ecLen;
+    const cw = [];
+    for (let i = 0; i < totalCW; i += 1) {
+      let b = 0;
+      for (let j = 0; j < 8; j += 1) b = (b << 1) | rawBits[i * 8 + j];
+      cw.push(b);
+    }
+    // De-interleave blocks & check all RS syndromes === 0
+    const blockSpecs = [...Array(g1b).fill(g1d), ...Array(g2b).fill(g2d)];
+    const dBlocks = blockSpecs.map(() => []);
+    const eBlocks = blockSpecs.map(() => []);
+    let ptr = 0;
+    const maxD = Math.max(...blockSpecs);
+    for (let i = 0; i < maxD; i += 1) {
+      for (let b = 0; b < blockSpecs.length; b += 1) if (i < blockSpecs[b]) dBlocks[b].push(cw[ptr++]);
+    }
+    for (let i = 0; i < ecLen; i += 1) {
+      for (let b = 0; b < blockSpecs.length; b += 1) eBlocks[b].push(cw[ptr++]);
+    }
+    for (let b = 0; b < blockSpecs.length; b += 1) {
+      const fullBlock = [...dBlocks[b], ...eBlocks[b]];
+      for (let s = 0; s < ecLen; s += 1) {
+        let evalVal = 0;
+        const alpha = GF_EXP[s];
+        for (const coef of fullBlock) evalVal = gfMul(evalVal, alpha) ^ coef;
+        assert.equal(evalVal, 0, `RS syndrome non-zero for V${version} block ${b} root ${s}`);
+      }
+    }
+    const dataBits = [];
+    for (const byte of dBlocks.flat()) for (let b = 7; b >= 0; b -= 1) dataBits.push((byte >>> b) & 1);
+    const readInt = (start, len) => { let v = 0; for (let i = 0; i < len; i += 1) v = (v << 1) | dataBits[start + i]; return v; };
+    assert.equal(readInt(0, 4), 0b0100, "Expected Byte mode");
+    const lenBits = version <= 9 ? 8 : 16;
+    const byteCount = readInt(4, lenBits);
+    const outBytes = new Uint8Array(byteCount);
+    for (let i = 0; i < byteCount; i += 1) outBytes[i] = readInt(4 + lenBits + i * 8, 8);
+    return new TextDecoder().decode(outBytes);
+  }
+
+  for (const sampleText of ["https://folio.test/#sync=z1.abc", fullUrl, "https://pasotomo832.github.io/folio/#sync=" + "A".repeat(310)]) {
+    const matrix = encodeQrMatrix(sampleText);
+    assert.ok(matrix);
+    assert.equal(verifyAndDecodeQr(matrix), sampleText);
+  }
+  const svgOut = generateQrSvg(fullUrl);
+  assert.ok(svgOut && svgOut.svg.includes('<rect width="') && svgOut.svg.includes('fill="#ffffff"') && svgOut.svg.includes('fill="#111111"'));
+  assert.equal(generateQrSvg("x".repeat(900)), null);
+
+  // 3. PWA Share Target parser
+  const xShare = parseSharedClipParams(new URLSearchParams("share_text=" + encodeURIComponent("注目発表まとめ https://x.com/openai/status/1234567890。")));
+  assert.equal(xShare.url, "https://x.com/openai/status/1234567890");
+  assert.equal(xShare.author, "@openai");
+  assert.equal(xShare.kind, "SNS・個人投稿");
+  assert.equal(xShare.sourceType, "x");
+  assert.match(xShare.title, /X投稿（@openai）/);
+
+  const webShare = parseSharedClipParams(new URLSearchParams("share_title=FRB+Press&share_url=https%3A%2F%2Fwww.federalreserve.gov%2Fnewsevents.htm"));
+  assert.equal(webShare.title, "FRB Press");
+  assert.equal(webShare.url, "https://www.federalreserve.gov/newsevents.htm");
+  assert.equal(webShare.kind, "一次情報");
+
+  const parenShare = parseSharedClipParams(new URLSearchParams("share_text=" + encodeURIComponent("詳細 (https://en.wikipedia.org/wiki/AI_(disambiguation))！")));
+  assert.equal(parenShare.url, "https://en.wikipedia.org/wiki/AI_(disambiguation)");
+  assert.equal(parenShare.original.includes("wikipedia.org"), false);
+
+  const xAnonShare = parseSharedClipParams(new URLSearchParams("share_url=" + encodeURIComponent("https://x.com/i/status/999999")));
+  assert.equal(xAnonShare.author, "");
+  assert.equal(xAnonShare.sourceType, "x");
+
+  const unsafeShare = parseSharedClipParams(new URLSearchParams("share_url=javascript:alert(1)"));
+  assert.equal(unsafeShare, null);
+
+  // 4. Obsidian auto-export toggle persistence
+  const store = memoryStorage();
+  assert.equal(getObsidianAutoExport(store), false);
+  setObsidianAutoExport(true, store);
+  assert.equal(getObsidianAutoExport(store), true);
+  setObsidianAutoExport(false, store);
+  assert.equal(getObsidianAutoExport(store), false);
 });

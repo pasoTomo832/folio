@@ -1035,6 +1035,23 @@ kbd {
 .swatch-light { background: linear-gradient(135deg, #fff 55%, #eae1f4 55%); }
 .swatch-dark { background: linear-gradient(135deg, #1c1927 55%, #7d58ad 55%); }
 .swatch-sepia { background: linear-gradient(135deg, #fbf7ee 55%, #d4c6ab 55%); }
+.sync-panel { display: grid; gap: .75rem; }
+.sync-qr-frame {
+  display: grid;
+  place-items: center;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: #ffffff;
+  max-width: 17.5rem;
+  margin-inline: auto;
+}
+.sync-qr-svg { display: block; width: min(15.5rem, 68vw); height: auto; aspect-ratio: 1 / 1; }
+.sync-meta { text-align: center; color: var(--muted); font-size: .78rem; }
+.sync-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem; }
+.sync-manual { border: 1px solid var(--line); border-radius: .5rem; padding: .6rem .75rem; background: var(--surface-subtle); }
+.sync-manual summary { cursor: pointer; font-weight: 650; font-size: .86rem; color: var(--accent); }
+.sync-summary-list { margin: .25rem 0; padding-left: 1.2rem; display: grid; gap: .28rem; font-size: .88rem; line-height: 1.5; }
 
 /* Dark & Sepia Surface Consistency */
 :root[data-theme="dark"] .button,
