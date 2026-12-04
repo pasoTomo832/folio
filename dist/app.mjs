@@ -1,8 +1,16 @@
 import {courses, readingProgress, resolvePaperUrl, setPaperUrlOverride} from "./papers.mjs";
-import { topics, routes, issueDate, documents, research, subfields, defaults, setEdition, resetEdition, isCustomEdition } from "./edition.mjs";
+import { topics, routes, issueDate, documents, research, subfields, defaults, jstDate, setEdition, resetEdition, isCustomEdition, isArchiveEdition, listArchiveEditions, loadArchiveEdition } from "./edition.mjs";
 import { discover } from "./discovery.mjs";
-import { normalizeURL, reviewKey, addItem, upsertItemMemo, notebookView, refreshNotebook, refreshLinkedFolderBadges, storyJudgments, OBSIDIAN_INBOX_PATH, getObsidianInboxPath, setObsidianInboxPath, listSavedItems, showToast } from "./notebook.mjs";
+import { normalizeURL, reviewKey, addItem, upsertItemMemo, notebookView, refreshNotebook, refreshLinkedFolderBadges, storyJudgments, OBSIDIAN_INBOX_PATH, getObsidianInboxPath, setObsidianInboxPath, listSavedItems, showToast, copyText } from "./notebook.mjs";
 import { layers, sources, transport, storageTargets, formats, metrics, initial, cron, runSample, interestWeightsKey, emptyInterestWeights, normalizeInterestWeights, applyFeedback, rankStories, buildProfileExport } from "./model.mjs";
+import {
+  THEMES, THEME_STORAGE_KEY, THEME_META_COLORS, normalizeTheme, resolveEffectiveTheme,
+  READ_STORIES_KEY, normalizeReadStories, markStoryRead, pagerDotState,
+  WATCH_REMINDERS_KEY, WATCH_PRESETS, daysBetween, normalizeWatchReminders,
+  upsertWatchReminder, completeWatchReminder, snoozeWatchReminder, removeWatchReminder, partitionWatchReminders,
+  isEnglishPrimarySource, buildGoogleTranslateUrl, buildEnglishReadingCoachPrompt,
+  classifyCardSwipe, searchWorkspace, KEYBOARD_SHORTCUTS,
+} from "./features.mjs";
 
 const storageKey = "go-thunder-design-v1";
 const screens = {
@@ -25,7 +33,12 @@ const icons = {
   chevron: '<path d="m9 6 6 6-6 6"/>',
   route: '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h10a3 3 0 1 1 0 6H7a3 3 0 1 0 0 6h10"/>',
   code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/>',
-  settings: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="white"/><circle cx="15" cy="17" r="2" fill="white"/>',
+  settings: '<path d="M4 7h3M11 7h9M4 17h9M17 17h3"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>',
+  bell: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+  palette: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12l6.5-6.5"/>',
+  calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>',
 };
 
 const html = value => String(value).replace(/[&<>"']/g, ch => ({
@@ -49,6 +62,16 @@ for (const proposal of state.proposals) {
   }
 }
 let interestWeights = readInterestWeights();
+let themePref = readThemePref();
+let readStories = readReadStories();
+let readStoriesSet = new Set(readStories);
+let watchReminders = readWatchReminders();
+let savedItemsCache = [];
+let archiveEditionsCache = [];
+let archiveLoading = false;
+let searchQuery = "";
+let searchActiveIdx = 0;
+let searchResultsCache = [];
 let view = "run";
 let notebookVerdicts = new Map();
 let savedUrls = new Set();
@@ -59,6 +82,54 @@ let sessionOrderIds = [];
 let sessionOrderSlots = new Map();
 const readerPageByTopic = {};
 const watchMemoDrafts = new Map();
+
+const colorSchemeMedia = typeof window !== "undefined" && typeof window.matchMedia === "function"
+  ? window.matchMedia("(prefers-color-scheme: dark)")
+  : null;
+
+function readThemePref() {
+  try { return normalizeTheme(localStorage.getItem(THEME_STORAGE_KEY)); }
+  catch { return "auto"; }
+}
+function applyTheme(nextPref = themePref, persistChoice = false) {
+  themePref = normalizeTheme(nextPref);
+  if (persistChoice) {
+    try { localStorage.setItem(THEME_STORAGE_KEY, themePref); } catch { storageAvailable = false; }
+  }
+  const effective = resolveEffectiveTheme(themePref, Boolean(colorSchemeMedia?.matches));
+  document.documentElement.dataset.theme = effective;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", THEME_META_COLORS[effective] || THEME_META_COLORS.light);
+  return effective;
+}
+applyTheme(themePref, false);
+colorSchemeMedia?.addEventListener?.("change", () => {
+  if (themePref === "auto") applyTheme("auto", false);
+});
+
+function readReadStories() {
+  try {
+    const raw = localStorage.getItem(READ_STORIES_KEY);
+    return raw ? normalizeReadStories(JSON.parse(raw)) : [];
+  } catch { return []; }
+}
+function recordStoryRead(docId) {
+  if (!docId || readStoriesSet.has(docId)) return;
+  readStories = markStoryRead(readStories, docId);
+  readStoriesSet = new Set(readStories);
+  try { localStorage.setItem(READ_STORIES_KEY, JSON.stringify(readStories)); } catch {}
+}
+
+function readWatchReminders() {
+  try {
+    const raw = localStorage.getItem(WATCH_REMINDERS_KEY);
+    return raw ? normalizeWatchReminders(JSON.parse(raw)) : [];
+  } catch { return []; }
+}
+function persistWatchReminders() {
+  try { localStorage.setItem(WATCH_REMINDERS_KEY, JSON.stringify(watchReminders)); }
+  catch { storageAvailable = false; }
+}
 
 function readState() {
   try {
@@ -120,11 +191,11 @@ function renderSidebar() {
     </div>`;
 }
 
-function render(focusSelector) {
+function render(focusSelector, { keepNoteId = "" } = {}) {
   document.title = `Folio — ${screens[view]?.label || "デスク"}`;
   renderSidebar();
   main.innerHTML = view === "design" ? designView(current()) : view === "notes" ? notebookView() : view === "guide" ? guideView() : previewView(current());
-  if (view === "notes") refreshNotebook();
+  if (view === "notes") refreshNotebook(keepNoteId);
   if (view === "design") refreshLinkedFolderBadges();
   if (focusSelector) document.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
@@ -171,6 +242,14 @@ function designView(proposal) {
         </div>
       </section>
     </div>
+    <section class="panel theme-panel" aria-labelledby="theme-title">
+      <div class="panel-head">
+        <div class="panel-heading"><span class="section-icon">${icon("palette")}</span><div><h2 id="theme-title">表示テーマ</h2><p>CSS変数のみで切り替えるゼロ負荷テーマ。OS設定連動・ダーク・紙セピアから選べます。</p></div></div>
+      </div>
+      <div class="theme-options" role="group" aria-label="表示テーマ選択">
+        ${THEMES.map(t => `<button type="button" class="theme-card${themePref === t.id ? " active" : ""}" data-set-theme="${t.id}" aria-pressed="${themePref === t.id}"><span class="theme-swatch swatch-${t.id}" aria-hidden="true"></span><span><strong>${html(t.label)}</strong><small>${html(t.desc)}</small></span></button>`).join("")}
+      </div>
+    </section>
     <section class="panel ops-panel" aria-labelledby="ops-title">
       <div class="panel-head">
         <div class="panel-heading"><span class="section-icon">${icon("inbox")}</span><div><h2 id="ops-title">Obsidian保存先・翌日収集フィードバック連携</h2><p>毎朝の自動収集（30本）とObsidian書き出しの運用設定</p></div></div>
@@ -305,8 +384,26 @@ let subfield = "";
 let readerPage = 0;
 let dialogKind = "";
 let previousFocusSelector = "";
+let previousFocusEl = null;
 let openTerm = null;
 let activeInspectTab = "fact";
+
+function clearReaderPageByTopic() {
+  for (const key of Object.keys(readerPageByTopic)) delete readerPageByTopic[key];
+}
+
+function findInspectRecord(docId, proposal) {
+  const direct = runSample(proposal).records.find(r => r.record_id === docId);
+  if (direct) return direct;
+  const doc = documents.find(d => d.id === docId);
+  if (!doc) return null;
+  const permissive = {
+    ...proposal,
+    collect: { ...proposal.collect, topic: doc.topics?.[0] || "tech", sources: Object.keys(sources), via: "official" },
+    display: { ...proposal.display, threshold: 0 },
+  };
+  return runSample(permissive).records.find(r => r.record_id === docId) || null;
+}
 
 function getWatchChecks(docId) {
   try {
@@ -355,11 +452,35 @@ function readerRecords(proposal) {
   return { held: records.length > shown.length, shown: ordered, records };
 }
 
+function reminderButtonHtml() {
+  const { due, upcoming } = partitionWatchReminders(watchReminders, jstDate());
+  const label = due.length
+    ? `ふりかえり（期日 ${due.length}）`
+    : upcoming.length
+      ? `ふりかえり（${upcoming.length}）`
+      : "ふりかえり";
+  return `<button type="button" data-panel="reminders" class="${due.length ? "reminder-due-btn" : ""}">${label}</button>`;
+}
+function updateReminderButton() {
+  const existing = document.querySelector('.resource-buttons [data-panel="reminders"]');
+  if (!existing) return;
+  existing.outerHTML = reminderButtonHtml();
+}
+
+function dotStateLabel(state) {
+  if (state === "useful") return "（有益）";
+  if (state === "dismiss") return "（不要）";
+  if (state === "read") return "（既読）";
+  return "";
+}
+
 function buildNewsListInner(proposal) {
   const { shown, held } = readerRecords(proposal);
   const count = pageSize(), pages = Math.max(1, Math.ceil(shown.length / count));
   readerPage = Math.max(0, Math.min(readerPage, pages - 1));
   readerPageByTopic[proposal.collect.topic] = readerPage;
+  const activeShown = shown[readerPage];
+  if (activeShown) recordStoryRead(activeShown.record_id);
 
   const cards = shown.slice(readerPage * count, (readerPage + 1) * count).map(r => {
     const d = r.document;
@@ -381,7 +502,12 @@ function buildNewsListInner(proposal) {
       <div class="card-feedback" role="group" aria-label="関心フィードバック"><button type="button" class="fb-btn${fb === "useful" ? " active" : ""}" data-feedback="useful" data-feedback-doc="${html(r.record_id)}" aria-pressed="${fb === "useful"}">有益</button><button type="button" class="fb-btn${fb === "dismiss" ? " active" : ""}" data-feedback="dismiss" data-feedback-doc="${html(r.record_id)}" aria-pressed="${fb === "dismiss"}">不要</button></div>
     </footer></article>`;
   }).join("");
-  const pageButtons = pages > 1 ? Array.from({ length: pages }, (_, i) => `<button type="button" class="page-dot${i === readerPage ? " active" : ""}" data-page-to="${i}" aria-current="${i === readerPage ? "page" : "false"}">${i + 1}</button>`).join("") : "";
+  const pageButtons = pages > 1 ? Array.from({ length: pages }, (_, i) => {
+    const rec = shown[i];
+    const dotState = rec ? pagerDotState(rec.record_id, { feedbackMap: interestWeights.feedback, readSet: readStoriesSet }) : "unread";
+    const stateDesc = dotStateLabel(dotState);
+    return `<button type="button" class="page-dot${i === readerPage ? " active" : ""}" data-page-to="${i}" data-dot-state="${dotState}" aria-current="${i === readerPage ? "page" : "false"}" aria-label="${i + 1}件目${stateDesc}" title="${i + 1}件目${stateDesc}">${i + 1}</button>`;
+  }).join("") : "";
   const pagerHtml = pages > 1 ? `<nav class="pager" aria-label="記事ページ送り"><button type="button" data-page="-1" ${readerPage === 0 ? "disabled" : ""}>← 前へ</button><div class="page-dots">${pageButtons}</div><button type="button" data-page="1" ${readerPage + 1 === pages ? "disabled" : ""}>次へ →</button></nav>` : "";
   return {
     shown,
@@ -403,7 +529,12 @@ function updateReaderCardArea(focusSelector) {
 function previewView(proposal) {
   const topic = proposal.collect.topic;
   const { shown, html: listHtml } = buildNewsListInner(proposal);
-  return `<div class="reader-top"><h1 tabindex="-1">注目トピック</h1><time>${issueDate.replaceAll("-", ".")}</time>${isCustomEdition() ? '<span class="custom-edition-tag">読込号</span>' : ""}</div>
+  const editionBadge = isCustomEdition()
+    ? '<span class="custom-edition-tag">読込号</span>'
+    : isArchiveEdition()
+      ? '<span class="edition-badge-group"><span class="custom-edition-tag archive-tag">過去号</span><button type="button" class="flat compact" data-archive-latest>最新号へ</button></span>'
+      : "";
+  return `<div class="reader-top"><h1 tabindex="-1">注目トピック</h1><button type="button" class="edition-date-btn" data-panel="archive" aria-label="発行日 ${html(issueDate)}（過去号を切り替え）" title="クリックで過去号（バックナンバー）を切り替え"><time>${issueDate.replaceAll("-", ".")}</time><span class="date-caret" aria-hidden="true">▾</span></button>${editionBadge}</div>
     <div class="reader-tabs">${topicControls(topic)}</div>
     <div class="reader-tools">${topic === "tech" ? `<label>領域 <select id="subfield"><option value="">指定なし</option>${subfields.map(s => `<option ${s === subfield ? "selected" : ""}>${s}</option>`).join("")}</select></label>` : ""}
     <button type="button" data-panel="ranking">7:3関心・影響度</button>
@@ -413,7 +544,7 @@ function previewView(proposal) {
     <span id="reader-count">${shown.length ? `${readerPage + 1} / ${shown.length} 件` : "0 件"}</span></div>
     <div class="reader-grid"><section aria-label="掲載記事" class="news-list">${listHtml}</section>
     <aside class="reader-library"><section class="reading-pick">${paperCard()}</section>
-    <div class="resource-buttons"><button type="button" data-panel="sources">分野別の参照先</button>${topic === "tech" ? '<button type="button" data-panel="related">関連論文</button>' : ""}<button type="button" data-panel="new">新着候補</button></div></aside></div>`;
+    <div class="resource-buttons"><button type="button" data-panel="sources">分野別の参照先</button>${topic === "tech" ? '<button type="button" data-panel="related">関連論文</button>' : ""}<button type="button" data-panel="new">新着候補</button>${reminderButtonHtml()}</div></aside></div>`;
 }
 
 const dialog = document.createElement("dialog");
@@ -438,6 +569,14 @@ function inspectTabBody(r, tab) {
       <h3>出典リンク</h3>
       <p><a href="${html(d.url)}" target="_blank" rel="noopener noreferrer">${html(d.publisher)}で原文を読む</a></p>
       ${d.evidence.filter(e => e.url !== d.url).map(e => `<p><a href="${html(e.url)}" target="_blank" rel="noopener noreferrer">${html(e.publisher)}の根拠を読む</a></p>`).join("")}
+      ${isEnglishPrimarySource(d) ? `<div class="en-assist-box">
+        <div class="en-assist-head"><strong>英語一次ソース読解アシスト</strong><span>自力読解トレーニング</span></div>
+        <p class="en-assist-note">全文丸投げ訳ではなく、スラッシュ分解・頻出表現・難構文・自力ミニクイズの5段階で「英語のまま読む力」を鍛えるプロンプトをコピーできます。</p>
+        <div class="en-assist-actions">
+          <button type="button" class="button" data-copy-en-prompt="${html(d.id)}">自力読解コーチ用プロンプトをコピー</button>
+          <a class="button" href="${html(buildGoogleTranslateUrl(d.url))}" target="_blank" rel="noopener noreferrer">Google翻訳で対照表示 ↗</a>
+        </div>
+      </div>` : ""}
       <small>出来事 ${html(d.eventDate)} ／ 原文公開 ${html(d.publishedAt)}</small>
     </div>`;
   }
@@ -466,9 +605,19 @@ function inspectTabBody(r, tab) {
   const checked = getWatchChecks(d.id);
   const draft = watchMemoDrafts.get(d.id) || "";
   const alreadySaved = isSavedStory(d.url);
+  const activeReminder = watchReminders.find(item => item.docId === d.id && item.status === "active");
+  const remainDays = activeReminder ? daysBetween(jstDate(), activeReminder.dueDate) : 0;
   return `<div ${panelAttrs}>
     <h3>今後追うべき指標</h3>
     ${metricsList.length ? `<div class="watch-list" data-watch-doc="${html(d.id)}">${metricsList.map((m, i) => `<label class="watch-item"><input type="checkbox" data-watch-idx="${i}"${checked.includes(i) ? " checked" : ""}><span>${html(m)}</span></label>`).join("")}</div>` : "<p>追跡指標は登録されていません。</p>"}
+    <div class="watch-remind-box">
+      <div class="watch-remind-head"><strong>Watch 指標のふりかえり予約（1タップ）</strong>${activeReminder ? `<span class="watch-remind-badge">${remainDays <= 0 ? "期日到来" : `あと ${remainDays} 日`} · ${html(activeReminder.dueDate)}</span>` : ""}</div>
+      <div class="watch-preset-row">
+        ${WATCH_PRESETS.map(p => `<button type="button" class="flat compact${activeReminder?.daysPreset === p.days ? " active-preset" : ""}" data-watch-remind="${html(d.id)}" data-watch-days="${p.days}">${html(p.label)}</button>`).join("")}
+        ${activeReminder ? `<button type="button" class="flat compact" data-watch-unremind="${html(activeReminder.id)}">予約解除</button>` : ""}
+        <button type="button" class="flat compact" data-panel="reminders">ふりかえり一覧</button>
+      </div>
+    </div>
     <label class="field watch-memo-field">資料庫へ残すメモ（任意）<input type="text" id="watch-memo" data-draft-doc="${html(d.id)}" value="${html(draft)}" placeholder="気になった点や次に調べること"></label>
     <div class="watch-actions"><button type="button" class="button primary" data-save-watch="${html(d.id)}">${alreadySaved ? "メモ・指標を資料庫へ追記" : "メモ・指標付きで資料庫へ保存"}</button><span id="watch-save-status" role="status"></span></div>
   </div>`;
@@ -491,19 +640,115 @@ function selectorForElement(el) {
   return "";
 }
 
-function showPanel(kind, triggerBtn, { preserveScroll = false } = {}) {
+function renderSearchResultsHtml(query) {
+  searchResultsCache = searchWorkspace(query, {
+    documents,
+    savedItems: savedItemsCache,
+    courses,
+    topicLabels: topics,
+    themes: THEMES,
+  });
+  searchActiveIdx = Math.max(0, Math.min(searchActiveIdx, Math.max(0, searchResultsCache.length - 1)));
+  if (!searchResultsCache.length) {
+    return '<p class="empty">一致する記事・用語・資料庫・論文・コマンドはありません。</p>';
+  }
+  const typeBadge = { story: "記事", term: "用語", note: "資料庫", paper: "論文", command: "操作" };
+  return `<ul class="search-results" role="listbox" aria-label="検索結果">${searchResultsCache.map((item, idx) => `<li><button type="button" id="search-opt-${idx}" class="search-result-item${idx === searchActiveIdx ? " active" : ""}" data-search-idx="${idx}" role="option" aria-selected="${idx === searchActiveIdx}"><span class="search-type type-${item.type}">${typeBadge[item.type] || ""}</span><span class="search-item-text"><strong>${html(item.title)}</strong><small>${html(item.meta)}</small></span></button></li>`).join("")}</ul>`;
+}
+
+function shortcutsTableHtml() {
+  const groups = new Map();
+  for (const row of KEYBOARD_SHORTCUTS) {
+    if (!groups.has(row.group)) groups.set(row.group, []);
+    groups.get(row.group).push(row);
+  }
+  return [...groups.entries()].map(([group, rows]) => `
+    <h3>${html(group)}</h3>
+    <div class="table-scroll"><table class="shortcut-table"><tbody>
+      ${rows.map(r => `<tr><th>${r.keys.map(k => `<kbd>${html(k)}</kbd>`).join(" / ")}</th><td>${html(r.desc)}</td></tr>`).join("")}
+    </tbody></table></div>`).join("");
+}
+
+function remindersPanelHtml() {
+  const today = jstDate();
+  const { due, upcoming, done } = partitionWatchReminders(watchReminders, today);
+  if (!due.length && !upcoming.length && !done.length) {
+    return `<p class="empty">まだふりかえり予定はありません。記事の「詳細・分析」→「追跡・保存」タブから、3日後・1週間後・1か月後を1タップで予約できます。</p>`;
+  }
+  const renderCard = (item, isDue) => {
+    const diff = daysBetween(today, item.dueDate);
+    const timing = isDue
+      ? (diff === 0 ? "今日が期日" : `${Math.abs(diff)}日超過`)
+      : `あと ${diff} 日`;
+    return `<article class="reminder-card${isDue ? " is-due" : ""}">
+      <div class="reminder-head"><span class="reminder-timing">${html(timing)} · ${html(item.dueDate)}</span><small>${html(item.publisher || topics[item.topic] || "")}</small></div>
+      <h4>${html(item.title)}</h4>
+      ${item.metrics.length ? `<ul class="reminder-metrics">${item.metrics.map(m => `<li>${html(m)}</li>`).join("")}</ul>` : ""}
+      ${item.note ? `<p class="reminder-note">メモ：${html(item.note)}</p>` : ""}
+      <div class="reminder-actions">
+        <button type="button" class="flat compact" data-rem-complete="${html(item.id)}">完了にする</button>
+        <button type="button" class="flat compact" data-rem-snooze="${html(item.id)}" data-snooze-days="3">+3日</button>
+        <button type="button" class="flat compact" data-rem-snooze="${html(item.id)}" data-snooze-days="7">+1週間</button>
+        ${item.url ? `<a class="flat compact" href="${html(item.url)}" target="_blank" rel="noopener noreferrer">原文 ↗</a>` : ""}
+        ${documents.some(d => d.id === item.docId) ? `<button type="button" class="flat compact" data-rem-open="${html(item.docId)}">記事詳細</button>` : ""}
+        <button type="button" class="flat compact" data-rem-remove="${html(item.id)}">削除</button>
+      </div>
+    </article>`;
+  };
+  return `
+    ${due.length ? `<h3>期日が来た指標（${due.length}）</h3><div class="reminder-list">${due.map(item => renderCard(item, true)).join("")}</div>` : ""}
+    ${upcoming.length ? `<h3>予定中の指標（${upcoming.length}）</h3><div class="reminder-list">${upcoming.map(item => renderCard(item, false)).join("")}</div>` : ""}
+    ${done.length ? `<details class="reminder-done-group"><summary>完了済み（${done.length}）</summary><div class="reminder-list">${done.map(item => `<div class="reminder-done-row"><div><strong>${html(item.title)}</strong><small>完了 ${html(item.completedAt || item.dueDate)}</small></div><button type="button" class="flat compact" data-rem-remove="${html(item.id)}">削除</button></div>`).join("")}</div></details>` : ""}`;
+}
+
+function archivePanelHtml() {
+  if (archiveLoading && !archiveEditionsCache.length) {
+    return '<p class="empty">バックナンバー一覧を読み込み中…</p>';
+  }
+  const rows = archiveEditionsCache.length
+    ? archiveEditionsCache
+    : [{ issueDate, count: documents.length, file: `${issueDate}.json` }];
+  return `<p>毎日の自動更新で最大14日分の過去号を蓄積します。見たい日付を選ぶと瞬時に切り替えられます。</p>
+    <div class="archive-list">${rows.map((row, idx) => {
+      const active = row.issueDate === issueDate && !isCustomEdition();
+      return `<div class="archive-row${active ? " active" : ""}">
+        <div><strong>${html(row.issueDate.replaceAll("-", "."))}</strong><small>${Number(row.count) || 0} 件${idx === 0 ? " · 最新号" : ""}${active ? " · 表示中" : ""}</small></div>
+        <button type="button" class="flat compact" data-archive-load="${html(row.issueDate)}"${active ? " disabled" : ""}>${active ? "表示中" : "この号を開く"}</button>
+      </div>`;
+    }).join("")}</div>
+    ${(isArchiveEdition() || isCustomEdition()) ? '<div class="edition-import-actions"><button type="button" class="button primary" data-archive-latest>最新号に戻す</button></div>' : ""}`;
+}
+
+function showPanel(kind, triggerBtn, { preserveScroll = false, tab = "" } = {}) {
   const isNew = !dialog.open;
   const kindChanged = dialogKind !== kind;
-  if (isNew) previousFocusSelector = selectorForElement(triggerBtn);
-  if (kindChanged) activeInspectTab = "fact";
-  const prevScrollTop = preserveScroll ? (dialog.querySelector(".dialog-body")?.scrollTop || 0) : 0;
-  dialogKind = kind;
+  const nextTab = tab || (kindChanged ? "fact" : activeInspectTab);
   const p = current(), topic = p.collect.topic;
   let title, body;
+  let fetchArchive = false;
   if (kind === "sources") { title = "分野別の参照先"; body = `<div class="source-links">${sourcesFor(topic)}</div>`; }
   else if (kind === "related") { title = "関連論文"; body = `<small>arXiv · ${research.date}</small><h3><a href="${research.url}" target="_blank" rel="noopener noreferrer">${research.title}</a></h3><p>${research.text}</p>`; }
   else if (kind === "new") { title = "新着候補"; body = latestPanel(topic); }
-  else if (kind === "ranking") {
+  else if (kind === "shortcuts") {
+    title = "キーボード操作一覧（マウス併用可）";
+    body = `<p>すべてのクリック・タップ操作はそのまま残した上で、キーボードだけで10本を高速に閲覧・評価・保存できます。</p>${shortcutsTableHtml()}`;
+  } else if (kind === "search") {
+    title = "0ms 横断検索パレット";
+    if (kindChanged) { searchQuery = ""; searchActiveIdx = 0; }
+    const resultsHtml = renderSearchResultsHtml(searchQuery);
+    const activeOpt = searchResultsCache.length ? ` aria-activedescendant="search-opt-${searchActiveIdx}"` : "";
+    body = `<div class="search-palette"><label class="sr-only" for="search-palette-input">記事・用語・資料庫・論文・コマンドを検索</label><input type="search" id="search-palette-input" role="combobox" aria-expanded="true" aria-controls="search-palette-results"${activeOpt} value="${html(searchQuery)}" placeholder="キーワードを入力（記事・用語・資料庫・論文・テーマ…）" autocomplete="off"><div id="search-palette-results">${resultsHtml}</div><small class="search-hint">↑↓ で選択 · Enter で移動 · Esc で閉じる</small></div>`;
+  } else if (kind === "reminders") {
+    title = "Watch 指標のふりかえり";
+    body = remindersPanelHtml();
+  } else if (kind === "archive") {
+    title = "過去号（バックナンバー）";
+    if (!archiveLoading) {
+      archiveLoading = true;
+      fetchArchive = true;
+    }
+    body = archivePanelHtml();
+  } else if (kind === "ranking") {
     title = "7:3関心・影響度の設定"; const weights = p.display.interests || defaults;
     const fbCount = Object.keys(interestWeights.feedback).length;
     body = `<p>関心スコア上位（約7割）と、未接触・低重みでも重要度が高い探索枠（約3割）を組み合わせて表示します。記事の「有益／不要」で自動学習します。</p>
@@ -548,13 +793,30 @@ function showPanel(kind, triggerBtn, { preserveScroll = false } = {}) {
     const hidden = records.filter(r => !shown.includes(r));
     body = hidden.length ? hidden.map(r => `<p><button type="button" class="link-btn" data-inspect="${html(r.record_id)}">${html(r.title)}</button><small>${r.verdict !== "verified" ? "根拠件数不足（保留）" : `スコア ${r.impact_score}（最低 ${p.display.threshold} 未満）`}</small></p>`).join("") : '<p class="empty">掲載条件外の記事はありません。</p>';
   } else {
-    const r = runSample(p).records.find(r => r.record_id === kind);
+    const r = findInspectRecord(kind, p);
     if (!r) return;
     title = r.title;
     const tabs = [["fact", "要点・検証"], ["why", "背景・概念"], ["impact", "分析・シナリオ"], ["watch", "追跡・保存"]];
-    body = `<div class="dialog-tabs" role="tablist" aria-label="記事の詳細タブ">${tabs.map(([id, label]) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" data-inspect-tab="${id}" aria-selected="${activeInspectTab === id}" tabindex="${activeInspectTab === id ? "0" : "-1"}">${label}</button>`).join("")}</div>${inspectTabBody(r, activeInspectTab)}`;
+    body = `<div class="dialog-tabs" role="tablist" aria-label="記事の詳細タブ">${tabs.map(([id, label]) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" data-inspect-tab="${id}" aria-selected="${nextTab === id}" tabindex="${nextTab === id ? "0" : "-1"}">${label}</button>`).join("")}</div>${inspectTabBody(r, nextTab)}`;
   }
+  if (isNew) {
+    previousFocusEl = triggerBtn instanceof HTMLElement ? triggerBtn : null;
+    previousFocusSelector = selectorForElement(triggerBtn);
+  }
+  activeInspectTab = nextTab;
+  const prevScrollTop = preserveScroll ? (dialog.querySelector(".dialog-body")?.scrollTop || 0) : 0;
+  dialogKind = kind;
   dialog.innerHTML = `<header><h2 id="reader-dialog-title" tabindex="-1">${html(title)}</h2><button type="button" aria-label="閉じる" data-close>×</button></header><div class="dialog-body">${body}</div>`;
+  if (fetchArchive) {
+    listArchiveEditions({ force: true }).then(rows => {
+      archiveEditionsCache = rows;
+      archiveLoading = false;
+      if (dialog.open && dialogKind === "archive") {
+        const bodyEl = dialog.querySelector(".dialog-body");
+        if (bodyEl) bodyEl.innerHTML = archivePanelHtml();
+      }
+    }).catch(() => { archiveLoading = false; });
+  }
   if (isNew) {
     dialog.showModal();
     const initialFocus = dialog.querySelector('[role="tab"][aria-selected="true"], input:not([type="hidden"]), textarea, #reader-dialog-title');
@@ -568,9 +830,182 @@ function showPanel(kind, triggerBtn, { preserveScroll = false } = {}) {
   }
 }
 
+function navigateReaderPage(nextIndex, { focusSelector = "" } = {}) {
+  const { shown } = readerRecords(current());
+  const pages = Math.max(1, Math.ceil(shown.length / pageSize()));
+  if (pages <= 1) return false;
+  const clamped = Math.max(0, Math.min(pages - 1, nextIndex));
+  if (clamped === readerPage) return false;
+  readerPage = clamped;
+  openTerm = null;
+  updateReaderCardArea(focusSelector);
+  announce(`${readerPage + 1} / ${pages} 件目を表示しました。`);
+  return true;
+}
+
+function handleStoryFeedback(docId, kind) {
+  const doc = documents.find(d => d.id === docId);
+  if (!doc) return;
+  interestWeights = applyFeedback(interestWeights, doc, kind);
+  persistInterestWeights();
+  feedbackDirty = true;
+  const active = interestWeights.feedback[docId] || null;
+  const card = document.querySelector(`.news-card[data-card-id="${CSS.escape(docId)}"]`);
+  if (card) {
+    card.classList.toggle("is-dismissed", active === "dismiss");
+    for (const btn of card.querySelectorAll("[data-feedback]")) {
+      const match = btn.dataset.feedback === active;
+      btn.classList.toggle("active", match);
+      btn.setAttribute("aria-pressed", String(match));
+    }
+  }
+  const activeDot = document.querySelector(".pager .page-dot.active");
+  if (activeDot) {
+    const nextDotState = pagerDotState(docId, { feedbackMap: interestWeights.feedback, readSet: readStoriesSet });
+    const desc = dotStateLabel(nextDotState);
+    activeDot.dataset.dotState = nextDotState;
+    activeDot.setAttribute("aria-label", `${readerPage + 1}件目${desc}`);
+    activeDot.title = `${readerPage + 1}件目${desc}`;
+  }
+  if (!document.querySelector("[data-apply-rerank]")) {
+    const rankBtn = document.querySelector('[data-panel="ranking"]');
+    rankBtn?.insertAdjacentHTML("afterend", '<button type="button" class="rerank-btn" data-apply-rerank>並び順を更新</button>');
+  }
+  announce(active === "useful" ? "「有益」として記録しました（次回並び替えに反映）。" : active === "dismiss" ? "「不要」として記録しました（もう一度押すと取消）。" : "フィードバックを取り消しました。", true);
+}
+
+async function saveStoryById(docId, btnEl) {
+  const doc = documents.find(d => d.id === docId);
+  if (!doc) return;
+  const target = btnEl || document.querySelector(`[data-save-story="${CSS.escape(docId)}"]`);
+  if (isSavedStory(doc.url)) {
+    if (target) { target.textContent = "保存済み"; target.disabled = true; }
+    announce("すでに資料庫へ登録済みです。", true);
+    return;
+  }
+  try {
+    const item = { title: doc.title, url: doc.url, claim: doc.claim, original: current().store.snapshot ? doc.excerpt : "", analysis: doc.claim, kind: doc.publisher, publishedAt: doc.publishedAt, memo: [topics[doc.topics[0]], ...(doc.tags || [])].filter(Boolean).join(" | ") };
+    const saved = await addItem(item);
+    if (item.url) savedUrls.add(reviewKey(item.url));
+    savedItemsCache = [saved, ...savedItemsCache.filter(i => i.id !== saved.id)];
+    if (target) { target.textContent = "保存済み"; target.disabled = true; }
+    announce("資料庫へ保存しました。", true);
+  } catch (err) {
+    if (err.name === "ConstraintError") {
+      if (doc?.url) savedUrls.add(reviewKey(doc.url));
+      if (target) { target.textContent = "保存済み"; target.disabled = true; }
+      announce("すでに資料庫へ登録済みです。", true);
+    } else {
+      if (target) target.textContent = "保存できませんでした";
+      announce("保存できませんでした。", true);
+    }
+  }
+}
+
+function switchTopic(topic, focusSelector = `[data-topic="${topic}"]`) {
+  const c = current().collect;
+  if (c.topic === topic) return;
+  subfield = ""; openTerm = null;
+  readerPage = readerPageByTopic[topic] || 0;
+  c.topic = topic;
+  const savedTopicSources = c.sourcesByTopic?.[topic];
+  c.sources = Array.isArray(savedTopicSources) && savedTopicSources.length
+    ? [...savedTopicSources]
+    : [...new Set(routes(topic).map(row => row[2]))];
+  invalidateSessionOrder();
+  persist();
+  render(focusSelector);
+}
+
+function activateSearchResult(item) {
+  if (!item) return;
+  previousFocusEl = null;
+  previousFocusSelector = "";
+  if (item.type === "command") {
+    if (item.id.startsWith("cmd:theme:")) {
+      const nextTheme = item.id.slice("cmd:theme:".length);
+      applyTheme(nextTheme, true);
+      dialog.close();
+      if (view === "design") render();
+      const label = THEMES.find(t => t.id === nextTheme)?.label || nextTheme;
+      announce(`表示テーマを「${label}」に切り替えました。`, true);
+      return;
+    }
+    if (item.id === "cmd:archive") { showPanel("archive"); return; }
+    if (item.id === "cmd:reminders") { showPanel("reminders"); return; }
+    if (item.id === "cmd:shortcuts") { showPanel("shortcuts"); return; }
+    if (item.id.startsWith("cmd:view:")) {
+      dialog.close();
+      goTo(item.id.slice("cmd:view:".length));
+      return;
+    }
+    dialog.close();
+    return;
+  }
+  if (item.type === "note") {
+    dialog.close();
+    view = "notes";
+    render("#main h1", { keepNoteId: item.id });
+    return;
+  }
+  if (item.type === "paper") {
+    course = item.courseKey;
+    selectedPaperUrl = item.paperUrl;
+    try { localStorage.setItem("folio:course", course); } catch {}
+    dialog.close();
+    view = "run";
+    render("#paper-next");
+    announce(`論文「${item.title}」を表示しました。`, true);
+    return;
+  }
+  if (item.type === "story" || item.type === "term") {
+    const c = current().collect;
+    if (c.topic !== item.topic) {
+      c.topic = item.topic;
+      const savedTopicSources = c.sourcesByTopic?.[item.topic];
+      c.sources = Array.isArray(savedTopicSources) && savedTopicSources.length
+        ? [...savedTopicSources]
+        : [...new Set(routes(item.topic).map(row => row[2]))];
+      persist();
+    }
+    subfield = "";
+    invalidateSessionOrder();
+    const { shown } = readerRecords(current());
+    const idx = shown.findIndex(r => r.record_id === item.id);
+    if (idx < 0) {
+      showPanel(item.id, null, { tab: item.type === "term" ? "why" : "fact" });
+      announce("現在の表示条件外の記事のため詳細モーダルで開きました。", true);
+      return;
+    }
+    readerPage = idx;
+    openTerm = item.type === "term" ? { docId: item.id, index: item.termIdx } : null;
+    dialog.close();
+    view = "run";
+    render(item.type === "term" ? `[data-term-doc="${CSS.escape(item.id)}"][data-term-idx="${item.termIdx}"]` : ".news-card h2 button");
+    return;
+  }
+}
+
+function updateSearchActiveInPlace() {
+  const input = dialog.querySelector("#search-palette-input");
+  const buttons = dialog.querySelectorAll("[data-search-idx]");
+  for (const btn of buttons) {
+    const on = Number(btn.dataset.searchIdx) === searchActiveIdx;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", String(on));
+    if (on) btn.scrollIntoView({ block: "nearest" });
+  }
+  if (input) {
+    if (searchResultsCache.length) input.setAttribute("aria-activedescendant", `search-opt-${searchActiveIdx}`);
+    else input.removeAttribute("aria-activedescendant");
+  }
+}
+
 dialog.addEventListener("close", () => {
   dialogKind = "";
-  if (previousFocusSelector) document.querySelector(previousFocusSelector)?.focus({ preventScroll: true });
+  if (previousFocusEl?.isConnected) previousFocusEl.focus({ preventScroll: true });
+  else if (previousFocusSelector) document.querySelector(previousFocusSelector)?.focus({ preventScroll: true });
+  previousFocusEl = null;
   previousFocusSelector = "";
 });
 dialog.addEventListener("click", event => {
@@ -579,23 +1014,65 @@ dialog.addEventListener("click", event => {
 dialog.addEventListener("input", event => {
   if (event.target.id === "watch-memo" && event.target.dataset.draftDoc) {
     watchMemoDrafts.set(event.target.dataset.draftDoc, event.target.value);
+    return;
+  }
+  if (event.target.id === "search-palette-input") {
+    searchQuery = event.target.value;
+    searchActiveIdx = 0;
+    const box = dialog.querySelector("#search-palette-results");
+    if (box) box.innerHTML = renderSearchResultsHtml(searchQuery);
+    updateSearchActiveInPlace();
   }
 });
 dialog.addEventListener("keydown", event => {
+  if (event.isComposing || event.keyCode === 229) return;
+  if (dialogKind === "search") {
+    if (event.key === "ArrowDown" && searchResultsCache.length) {
+      event.preventDefault();
+      searchActiveIdx = (searchActiveIdx + 1) % searchResultsCache.length;
+      updateSearchActiveInPlace();
+      return;
+    }
+    if (event.key === "ArrowUp" && searchResultsCache.length) {
+      event.preventDefault();
+      searchActiveIdx = (searchActiveIdx - 1 + searchResultsCache.length) % searchResultsCache.length;
+      updateSearchActiveInPlace();
+      return;
+    }
+    if (event.key === "Enter" && event.target.id === "search-palette-input" && searchResultsCache[searchActiveIdx]) {
+      event.preventDefault();
+      activateSearchResult(searchResultsCache[searchActiveIdx]);
+      return;
+    }
+    return;
+  }
   const tab = event.target.closest('[role="tab"]');
-  if (!tab) return;
-  const tabs = [...dialog.querySelectorAll('[role="tab"]')];
-  const idx = tabs.indexOf(tab);
-  let nextIdx = -1;
-  if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
-  else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
-  else if (event.key === "Home") nextIdx = 0;
-  else if (event.key === "End") nextIdx = tabs.length - 1;
-  if (nextIdx < 0) return;
-  event.preventDefault();
-  activeInspectTab = tabs[nextIdx].dataset.inspectTab;
-  showPanel(dialogKind);
-  dialog.querySelector(`[data-inspect-tab="${activeInspectTab}"]`)?.focus();
+  if (tab) {
+    const tabs = [...dialog.querySelectorAll('[role="tab"]')];
+    const idx = tabs.indexOf(tab);
+    let nextIdx = -1;
+    if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") nextIdx = 0;
+    else if (event.key === "End") nextIdx = tabs.length - 1;
+    if (nextIdx >= 0) {
+      event.preventDefault();
+      activeInspectTab = tabs[nextIdx].dataset.inspectTab;
+      showPanel(dialogKind);
+      dialog.querySelector(`[data-inspect-tab="${activeInspectTab}"]`)?.focus();
+      return;
+    }
+  }
+  // 1-4 quick tab switch inside article detail modal (works even while focused on [role="tab"])
+  if (!event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey && !event.target.closest("input, textarea, select")) {
+    const tabMap = { "1": "fact", "2": "why", "3": "impact", "4": "watch" };
+    if (tabMap[event.key] && dialog.querySelector('[role="tab"]')) {
+      event.preventDefault();
+      activeInspectTab = tabMap[event.key];
+      showPanel(dialogKind);
+      dialog.querySelector(`[data-inspect-tab="${activeInspectTab}"]`)?.focus();
+    }
+  }
 });
 
 document.addEventListener("click", async event => {
@@ -608,9 +1085,126 @@ document.addEventListener("click", async event => {
       el.setAttribute("aria-expanded", "false");
     });
   }
-  const b = event.target.closest("[data-panel],[data-inspect],[data-close],[data-page],[data-page-to],[data-term-doc],[data-inspect-tab],[data-save-watch],[data-edition-reset],[data-paper-jump],[data-paper-toggle],[data-papers-reset],[data-paper-edit-url],[data-paper-url-reset],[data-feedback],[data-reset-feedback],[data-apply-rerank]");
+  const b = event.target.closest("[data-panel],[data-inspect],[data-close],[data-page],[data-page-to],[data-term-doc],[data-inspect-tab],[data-save-watch],[data-edition-reset],[data-paper-jump],[data-paper-toggle],[data-papers-reset],[data-paper-edit-url],[data-paper-url-reset],[data-feedback],[data-reset-feedback],[data-apply-rerank],[data-set-theme],[data-watch-remind],[data-watch-unremind],[data-rem-complete],[data-rem-snooze],[data-rem-remove],[data-rem-open],[data-copy-en-prompt],[data-archive-load],[data-archive-latest],[data-search-idx]");
   if (!b) return;
   if (b.hasAttribute("data-close")) { dialog.close(); return; }
+  if (b.dataset.searchIdx !== undefined) {
+    activateSearchResult(searchResultsCache[Number(b.dataset.searchIdx)]);
+    return;
+  }
+  if (b.dataset.setTheme) {
+    applyTheme(b.dataset.setTheme, true);
+    for (const card of document.querySelectorAll("[data-set-theme]")) {
+      const on = card.dataset.setTheme === themePref;
+      card.classList.toggle("active", on);
+      card.setAttribute("aria-pressed", String(on));
+    }
+    const label = THEMES.find(t => t.id === themePref)?.label || themePref;
+    announce(`表示テーマを「${label}」に切り替えました。`, true);
+    return;
+  }
+  if (b.dataset.copyEnPrompt) {
+    const doc = documents.find(d => d.id === b.dataset.copyEnPrompt);
+    if (!doc) return;
+    try {
+      await copyText(buildEnglishReadingCoachPrompt(doc));
+      announce("英語の自力読解コーチ用プロンプトをコピーしました。", true);
+    } catch {
+      announce("クリップボードへコピーできませんでした。", true);
+    }
+    return;
+  }
+  if (b.dataset.watchRemind) {
+    const doc = documents.find(d => d.id === b.dataset.watchRemind);
+    if (!doc) return;
+    const days = Number(b.dataset.watchDays) || 7;
+    const checked = getWatchChecks(doc.id);
+    const allMetrics = Array.isArray(doc.watch_metrics) ? doc.watch_metrics : [];
+    const pickedMetrics = checked.length ? allMetrics.filter((_, i) => checked.includes(i)) : allMetrics;
+    const note = dialog.querySelector("#watch-memo")?.value.trim() || watchMemoDrafts.get(doc.id) || "";
+    const today = jstDate();
+    watchReminders = upsertWatchReminder(watchReminders, {
+      docId: doc.id,
+      title: doc.title,
+      url: doc.url,
+      publisher: doc.publisher,
+      topic: doc.topics?.[0] || "tech",
+      metrics: pickedMetrics,
+      note,
+      days,
+    }, today);
+    persistWatchReminders();
+    updateReminderButton();
+    showPanel(dialogKind, null, { preserveScroll: true });
+    const presetLabel = WATCH_PRESETS.find(p => p.days === days)?.label || `${days}日後`;
+    const scheduled = watchReminders.find(item => item.docId === doc.id && item.status === "active");
+    announce(`${scheduled?.dueDate || ""}（${presetLabel}）にふりかえりを予約しました。`, true);
+    return;
+  }
+  if (b.dataset.watchUnremind) {
+    watchReminders = removeWatchReminder(watchReminders, b.dataset.watchUnremind);
+    persistWatchReminders();
+    updateReminderButton();
+    showPanel(dialogKind, null, { preserveScroll: true });
+    announce("ふりかえり予約を解除しました。", true);
+    return;
+  }
+  if (b.dataset.remComplete) {
+    watchReminders = completeWatchReminder(watchReminders, b.dataset.remComplete, jstDate());
+    persistWatchReminders();
+    updateReminderButton();
+    showPanel("reminders", null, { preserveScroll: true });
+    announce("ふりかえりを完了にしました。", true);
+    return;
+  }
+  if (b.dataset.remSnooze) {
+    const days = Number(b.dataset.snoozeDays) || 3;
+    watchReminders = snoozeWatchReminder(watchReminders, b.dataset.remSnooze, days, jstDate());
+    persistWatchReminders();
+    updateReminderButton();
+    showPanel("reminders", null, { preserveScroll: true });
+    announce(`ふりかえりを +${days}日 延期しました。`, true);
+    return;
+  }
+  if (b.dataset.remRemove) {
+    watchReminders = removeWatchReminder(watchReminders, b.dataset.remRemove);
+    persistWatchReminders();
+    updateReminderButton();
+    showPanel("reminders", null, { preserveScroll: true });
+    announce("ふりかえり項目を削除しました。", true);
+    return;
+  }
+  if (b.dataset.remOpen) {
+    const doc = documents.find(d => d.id === b.dataset.remOpen);
+    if (!doc) return;
+    showPanel(doc.id, b, { tab: "watch" });
+    return;
+  }
+  if (b.dataset.archiveLoad) {
+    try {
+      const loaded = await loadArchiveEdition(b.dataset.archiveLoad);
+      invalidateSessionOrder();
+      clearReaderPageByTopic();
+      openTerm = null; readerPage = 0; view = "run";
+      previousFocusEl = null; previousFocusSelector = "";
+      dialog.close(); render("#main h1");
+      announce(`${loaded.issueDate.replaceAll("-", ".")} 号へ切り替えました。`, true);
+    } catch (err) {
+      announce(err.message || "過去号を読み込めませんでした。", true);
+    }
+    return;
+  }
+  if (b.hasAttribute("data-archive-latest")) {
+    await resetEdition();
+    invalidateSessionOrder();
+    clearReaderPageByTopic();
+    openTerm = null; readerPage = 0; view = "run";
+    previousFocusEl = null; previousFocusSelector = "";
+    if (dialog.open) dialog.close();
+    render("#main h1");
+    announce("最新号へ戻しました。", true);
+    return;
+  }
   if (b.dataset.page) {
     const delta = Number(b.dataset.page);
     readerPage = Math.max(0, readerPage + delta);
@@ -637,29 +1231,7 @@ document.addEventListener("click", async event => {
     return;
   }
   if (b.dataset.feedback) {
-    const docId = b.dataset.feedbackDoc;
-    const kind = b.dataset.feedback;
-    const doc = documents.find(d => d.id === docId);
-    if (!doc) return;
-    interestWeights = applyFeedback(interestWeights, doc, kind);
-    persistInterestWeights();
-    feedbackDirty = true;
-    // Patch current card in place so the card never teleports away from the user!
-    const card = b.closest(".news-card");
-    const active = interestWeights.feedback[docId] || null;
-    if (card) {
-      card.classList.toggle("is-dismissed", active === "dismiss");
-      for (const btn of card.querySelectorAll("[data-feedback]")) {
-        const match = btn.dataset.feedback === active;
-        btn.classList.toggle("active", match);
-        btn.setAttribute("aria-pressed", String(match));
-      }
-    }
-    if (!document.querySelector("[data-apply-rerank]")) {
-      const rankBtn = document.querySelector('[data-panel="ranking"]');
-      rankBtn?.insertAdjacentHTML("afterend", '<button type="button" class="rerank-btn" data-apply-rerank>並び順を更新</button>');
-    }
-    announce(active === "useful" ? "「有益」として記録しました（次回並び替えに反映）。" : active === "dismiss" ? "「不要」として記録しました（もう一度押すと取消）。" : "フィードバックを取り消しました。", true);
+    handleStoryFeedback(b.dataset.feedbackDoc, b.dataset.feedback);
     return;
   }
   if (b.hasAttribute("data-reset-feedback")) {
@@ -697,8 +1269,9 @@ document.addEventListener("click", async event => {
     const memoParts = [topics[doc.topics[0]], ...(doc.tags || []), note, watchMetrics.length ? "追跡指標: " + watchMetrics.join(" / ") : ""].filter(Boolean);
     const status = dialog.querySelector("#watch-save-status");
     try {
-      const { updated } = await upsertItemMemo({ title: doc.title, url: doc.url, claim: doc.claim, original: current().store.snapshot ? doc.excerpt : "", analysis: doc.claim, kind: doc.publisher, publishedAt: doc.publishedAt, memo: memoParts.join(" | ") });
+      const { item: savedWatchItem, updated } = await upsertItemMemo({ title: doc.title, url: doc.url, claim: doc.claim, original: current().store.snapshot ? doc.excerpt : "", analysis: doc.claim, kind: doc.publisher, publishedAt: doc.publishedAt, memo: memoParts.join(" | ") });
       savedUrls.add(reviewKey(doc.url));
+      if (savedWatchItem) savedItemsCache = [savedWatchItem, ...savedItemsCache.filter(i => i.id !== savedWatchItem.id)];
       watchMemoDrafts.delete(doc.id);
       b.textContent = updated ? "資料庫のメモを更新済み" : "資料庫に保存済み";
       if (status) status.textContent = updated ? "既存資料にメモ・指標を追記しました。" : "保存しました。";
@@ -712,6 +1285,7 @@ document.addEventListener("click", async event => {
   if (b.hasAttribute("data-edition-reset")) {
     await resetEdition();
     invalidateSessionOrder();
+    clearReaderPageByTopic();
     openTerm = null; readerPage = 0;
     dialog.close(); render();
     announce("標準号に戻しました。", true);
@@ -719,6 +1293,7 @@ document.addEventListener("click", async event => {
   }
   if (b.dataset.paperJump) {
     selectedPaperUrl = b.dataset.paperJump;
+    previousFocusEl = null;
     previousFocusSelector = "";
     dialog.close(); updatePaperCardOnly("#paper-next");
     announce("選択した論文をカードに表示しました。", true);
@@ -821,6 +1396,7 @@ dialog.addEventListener("submit", async event => {
       const data = JSON.parse(raw);
       setEdition(data, true);
       invalidateSessionOrder();
+      clearReaderPageByTopic();
       openTerm = null; readerPage = 0;
       dialog.close(); render();
       announce(`ブリーフィング（${data.issueDate}）を読み込みました。`, true);
@@ -833,35 +1409,192 @@ dialog.addEventListener("submit", async event => {
 });
 
 document.addEventListener("keydown", event => {
+  if (event.isComposing || event.keyCode === 229) return;
+  // Global Ctrl+K / Cmd+K opens or closes 0ms search palette (ignore Ctrl+Shift+K)
+  if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    if (dialog.open && dialogKind === "search") dialog.close();
+    else showPanel("search", document.activeElement);
+    return;
+  }
   if (event.key === "Escape" && openTerm && !dialog.open) {
     const { docId, index } = openTerm;
     openTerm = null;
     updateReaderCardArea(`[data-term-doc="${CSS.escape(docId)}"][data-term-idx="${index}"]`);
     return;
   }
-  if (view !== "run" || dialog.open || event.metaKey || event.ctrlKey || event.altKey) return;
   if (event.target.closest("input, textarea, select, [contenteditable]")) return;
-  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  if (dialog.open) {
+    if (event.key === "?" && dialogKind === "shortcuts") {
+      event.preventDefault();
+      dialog.close();
+    }
+    return;
+  }
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.key === "?") {
+    event.preventDefault();
+    showPanel("shortcuts", document.activeElement);
+    return;
+  }
+  if (event.shiftKey) return;
+  if (event.key === "/") {
+    event.preventDefault();
+    showPanel("search", document.activeElement);
+    return;
+  }
+  if (view !== "run") return;
+
   const { shown } = readerRecords(current());
-  const pages = Math.max(1, Math.ceil(shown.length / pageSize()));
-  if (pages <= 1) return;
-  const delta = event.key === "ArrowRight" ? 1 : -1;
-  const next = Math.max(0, Math.min(pages - 1, readerPage + delta));
-  if (next === readerPage) return;
-  event.preventDefault();
+  const activeRec = shown[readerPage];
+  const key = event.key;
   const focusInList = Boolean(document.activeElement?.closest(".news-list"));
-  readerPage = next;
-  openTerm = null;
-  updateReaderCardArea(focusInList ? ".news-card h2 button" : "");
-  announce(`${readerPage + 1} / ${pages} 件目を表示しました。`);
+
+  if (key === "ArrowRight" || key === "j") {
+    event.preventDefault();
+    navigateReaderPage(readerPage + 1, { focusSelector: focusInList ? ".news-card h2 button" : "" });
+    return;
+  }
+  if (key === "ArrowLeft" || key === "k") {
+    event.preventDefault();
+    navigateReaderPage(readerPage - 1, { focusSelector: focusInList ? ".news-card h2 button" : "" });
+    return;
+  }
+  if (/^[0-9]$/.test(key)) {
+    const targetIdx = key === "0" ? 9 : Number(key) - 1;
+    if (targetIdx < shown.length) {
+      event.preventDefault();
+      navigateReaderPage(targetIdx, { focusSelector: focusInList ? ".news-card h2 button" : "" });
+    }
+    return;
+  }
+  if (key === "t") {
+    event.preventDefault();
+    const topicKeys = Object.keys(topics);
+    const curIdx = topicKeys.indexOf(current().collect.topic);
+    const nextTopic = topicKeys[(curIdx + 1) % topicKeys.length];
+    switchTopic(nextTopic, "");
+    (document.querySelector(".news-card h2 button") || document.querySelector(`[data-topic="${nextTopic}"]`))?.focus({ preventScroll: true });
+    announce(`${topics[nextTopic]} に切り替えました。`);
+    return;
+  }
+  if (!activeRec) return;
+  if (key === "u") {
+    event.preventDefault();
+    handleStoryFeedback(activeRec.record_id, "useful");
+    return;
+  }
+  if (key === "d") {
+    event.preventDefault();
+    handleStoryFeedback(activeRec.record_id, "dismiss");
+    return;
+  }
+  if (key === "s") {
+    event.preventDefault();
+    saveStoryById(activeRec.record_id);
+    return;
+  }
+  if (key === "o") {
+    event.preventDefault();
+    try {
+      const safeHref = normalizeURL(activeRec.document.url);
+      if (safeHref) window.open(safeHref, "_blank", "noopener,noreferrer");
+    } catch {}
+    return;
+  }
+  if (key === "i" || (key === "Enter" && !event.target.closest("button, a, summary"))) {
+    event.preventDefault();
+    showPanel(activeRec.record_id, document.querySelector(`.news-card [data-inspect="${CSS.escape(activeRec.record_id)}"]`));
+  }
 });
 
+// Mobile one-hand horizontal card swipe (axis-locked, pinch-safe, edge-guarded 24px)
+let swipeState = null;
+const prefersReducedMotion = typeof window !== "undefined" && typeof window.matchMedia === "function"
+  ? window.matchMedia("(prefers-reduced-motion: reduce)")
+  : null;
+function resetSwipeState() {
+  if (!swipeState) return;
+  swipeState.card.style.transform = "";
+  swipeState.card.style.transition = "";
+  swipeState = null;
+}
+main.addEventListener("touchstart", event => {
+  if (event.touches.length !== 1) { resetSwipeState(); return; }
+  if (view !== "run" || dialog.open) return;
+  if (event.target.closest(".term-chips, .card-tags, .term-popover, input, textarea, select")) return;
+  const card = event.target.closest(".news-card");
+  if (!card) return;
+  const touch = event.touches[0];
+  if (touch.clientX < 24 || touch.clientX > window.innerWidth - 24) return;
+  swipeState = { touchId: touch.identifier, startX: touch.clientX, startY: touch.clientY, startT: Date.now(), axis: null, card };
+}, { passive: true });
+main.addEventListener("touchmove", event => {
+  if (!swipeState) return;
+  if (event.touches.length !== 1 || view !== "run" || dialog.open || !swipeState.card.isConnected) {
+    resetSwipeState();
+    return;
+  }
+  const touch = [...event.touches].find(t => t.identifier === swipeState.touchId);
+  if (!touch) { resetSwipeState(); return; }
+  const dx = touch.clientX - swipeState.startX;
+  const dy = touch.clientY - swipeState.startY;
+  if (!swipeState.axis) {
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.35) swipeState.axis = "x";
+    else { resetSwipeState(); return; }
+  }
+  if (swipeState.axis === "x" && !prefersReducedMotion?.matches) {
+    const offset = Math.max(-28, Math.min(28, dx * 0.28));
+    swipeState.card.style.transition = "none";
+    swipeState.card.style.transform = `translateX(${offset}px)`;
+  }
+}, { passive: true });
+function endCardSwipe(event, cancelled = false) {
+  if (!swipeState) return;
+  const snap = swipeState;
+  resetSwipeState();
+  if (cancelled || event.touches?.length > 0 || !snap.card.isConnected || view !== "run" || dialog.open || snap.axis === "y") return;
+  const touch = [...(event.changedTouches || [])].find(t => t.identifier === snap.touchId);
+  if (!touch) return;
+  const dir = classifyCardSwipe({
+    dx: touch.clientX - snap.startX,
+    dy: touch.clientY - snap.startY,
+    dt: Date.now() - snap.startT,
+    startX: snap.startX,
+    viewportWidth: window.innerWidth,
+  });
+  if (dir === "next") navigateReaderPage(readerPage + 1);
+  else if (dir === "prev") navigateReaderPage(readerPage - 1);
+}
+main.addEventListener("touchend", event => endCardSwipe(event, false), { passive: true });
+main.addEventListener("touchcancel", event => endCardSwipe(event, true), { passive: true });
+
 function guideView() {
-  return `<div class="page-head"><h1 tabindex="-1">使い方と設計</h1></div><section class="guide panel"><h2>読む・保存する・検証する</h2><p>「注目トピック」はAI・開発／経済・経営／世界・政策の3分野（1記事＝1主所属・横断タグ付き）で構成されます。記事の「有益」「不要」ボタンで関心を学習し、関心上位7割と未知の重要記事（探索枠）3割を組み合わせて表示します。</p><p>「資料庫」には一般資料・PDF・画像に加えてX投稿を専用フォームから登録できます。登録した資料はワンクリックでDeep Research向けの検証用プロンプトをコピーでき、検証後はYAMLフロントマター付きMarkdownとしてObsidianのInboxへ書き出せます。</p>
+  return `<div class="page-head"><h1 tabindex="-1">使い方と設計</h1></div><section class="guide panel">
+  <h2>読む・保存する・検証する</h2>
+  <p>「注目トピック」は AI・開発／経済・経営／世界・政策 の3分野（1記事＝1主所属・横断タグ付き）で構成されます。記事は1枚固定カードで横移動でき、ボタン位置が変わらないためストレスなく10本を処理できます。記事の「有益」「不要」で関心を学習し、関心上位7割と未知の重要記事（探索枠）3割を組み合わせて表示します。</p>
+  <p>「資料庫」には一般資料・PDF・画像に加えて X 投稿を専用フォームから登録できます。登録した資料はワンクリックで Deep Research 向けの検証用プロンプトをコピーでき、検証後は YAML フロントマター付き Markdown として Obsidian の Inbox へ書き出せます。</p>
+
+  <h2>キーボード操作（マウス併用100%対応）</h2>
+  <p>すべてのマウスクリック・タップ操作を残したまま、キーボードだけで30秒高速閲覧ができます。画面上部の <code>?</code> ボタンまたは <kbd>?</kbd> キーでいつでもこの一覧を呼び出せます。</p>
+  ${shortcutsTableHtml()}
+
+  <h2>便利機能の使い方</h2>
+  <div class="table-scroll"><table><tbody>
+    <tr><th>Watch 指標のふりかえり</th><td>記事の「詳細・分析」→「追跡・保存」タブで <strong>3日後 / 1週間後 / 1か月後</strong> を1タップ予約できます。期日が来ると右カラムの「ふりかえり」ボタンが強調され、完了・+3日/+1週間延期・原文再確認ができます。</td></tr>
+    <tr><th>0ms 横断検索パレット</th><td>どの画面からでも <kbd>Ctrl+K</kbd>（Macは <kbd>Cmd+K</kbd>）または <kbd>/</kbd>（または右上の検索アイコン）で開きます。今日の記事・専門用語・資料庫の過去メモ・必読論文・テーマ切替まで1文字目から遅延ゼロで検索・移動できます。</td></tr>
+    <tr><th>スマホ片手スワイプ</th><td>記事カードを左右にスワイプすると次・前の記事へ移動します（画面端24pxはOSの戻るジェスチャー誤爆を防ぐため除外し、縦スクロールはネイティブのまま維持しています）。</td></tr>
+    <tr><th>ページャー進捗ドット</th><td>番号ボタン（1〜10）の下端に極小ドットで進捗を静かに表示します（緑＝有益／紅＝不要／淡紫＝既読／なし＝未読）。途中で閉じても再開地点が一目でわかります。</td></tr>
+    <tr><th>過去号（バックナンバー）</th><td>「注目トピック」横の発行日（例：<code>2026.12.03 ▾</code>）をクリックすると、最大14日分の過去アーカイブから好きな日の朝刊へ切り替えられます。</td></tr>
+    <tr><th>英語一次ソース自力読解</th><td>FRB・SEC・arXiv・海外公式ブログ等の英語一次資料では、「詳細・分析」→「要点・検証」タブに専用アシストが表示されます。全文丸投げ訳ではなく、スラッシュ分解・頻出語彙・難構文・自力ミニクイズの5段階で英語のまま読む力を養うプロンプトをコピーでき、Google翻訳の対照表示も開けます。</td></tr>
+    <tr><th>表示テーマ切替</th><td>「設定」画面または <kbd>Ctrl+K</kbd> 検索から、<strong>OS連動・ライト・ダーク・紙セピア</strong> をCSS変数だけで瞬時に切り替えられます（JS負荷ゼロ）。</td></tr>
+  </tbody></table></div>
+
   <h2>4層の責務とデータ</h2>${layers.map(l => `<details><summary>${l.name}</summary><p>${l.summary} ${l.handoff}</p><div class="contract-fields">${contractFields(l, current())}</div></details>`).join("")}
   <h2>現行構成とプライバシー</h2><div class="table-scroll"><table><tbody>
   <tr><th>土台</th><td>初回表示にサーバー処理や外部フォントを必要としないゼロ依存・オフライン対応PWA構成です。</td></tr>
-  <tr><th>7:3パーソナライズ</th><td>トピック・サブ分野・タグ別の関心重みをブラウザ内の <code>localStorage</code> のみに保存し、外部へ送信しません。</td></tr>
+  <tr><th>ローカル保存データ</th><td>関心重み・既読番号・Watchふりかえり予定・表示テーマ・Obsidian保存先パスはすべてブラウザ内の <code>localStorage</code> のみに保存し、外部へ送信しません。</td></tr>
   <tr><th>資料庫とObsidian</th><td>IndexedDBに資料・添付・検証履歴・書き出しフォルダハンドルを保存します。File System Access API対応ブラウザではフォルダへ直接Markdownを保存し（重複時は上書きせずスキップ）、非対応時はダウンロードへフォールバックします。</td></tr>
   <tr><th>ネットワーク</th><td>「新着候補を取得」のみ公開API（Crossref / Hugging Face / PyPI / 世界銀行）へ <code>credentials: "omit"</code> で問い合わせます。</td></tr></tbody></table></div></section>`;
 }
@@ -1008,17 +1741,8 @@ document.addEventListener("click", async event => {
   if (!target) return;
   const topic = target.dataset.topic;
   if (topic) {
-    const c = current().collect;
-    if (c.topic === topic) return;
-    subfield = ""; openTerm = null;
-    readerPage = readerPageByTopic[topic] || 0;
-    c.topic = topic;
-    const savedTopicSources = c.sourcesByTopic?.[topic];
-    c.sources = Array.isArray(savedTopicSources) && savedTopicSources.length
-      ? [...savedTopicSources]
-      : [...new Set(routes(topic).map(row => row[2]))];
-    invalidateSessionOrder();
-    persist(); render(`[data-topic="${topic}"]`); return;
+    switchTopic(topic);
+    return;
   }
   if (target.dataset.discover) {
     const key = target.dataset.discover;
@@ -1033,19 +1757,22 @@ document.addEventListener("click", async event => {
     } finally { fetching.delete(key); }
     if (dialog.open && dialogKind === "new" && current().collect.topic === key) showPanel("new", target); return;
   }
-  const doc = documents.find(d => d.id === target.dataset.saveStory);
+  if (target.dataset.saveStory) {
+    await saveStoryById(target.dataset.saveStory, target);
+    return;
+  }
   const candidate = discoveryCache.get(current().collect.topic || "tech")?.items?.[Number(target.dataset.candidate)];
-  if (!doc && !candidate) return;
+  if (!candidate) return;
   try {
-    const item = doc ? { title: doc.title, url: doc.url, claim: doc.claim, original: current().store.snapshot ? doc.excerpt : "", analysis: doc.claim, kind: doc.publisher, publishedAt: doc.publishedAt, memo: [topics[doc.topics[0]], ...(doc.tags || [])].filter(Boolean).join(" | ") }
-      : { title: candidate.title, url: candidate.url, kind: candidate.source, publishedAt: candidate.date };
-    await addItem(item);
+    const item = { title: candidate.title, url: candidate.url, kind: candidate.source, publishedAt: candidate.date };
+    const saved = await addItem(item);
     if (item.url) savedUrls.add(reviewKey(item.url));
+    savedItemsCache = [saved, ...savedItemsCache.filter(i => i.id !== saved.id)];
     target.textContent = "保存済み"; target.disabled = true;
     announce("資料庫へ保存しました。", true);
   } catch (err) {
     if (err.name === "ConstraintError") {
-      if (doc?.url) savedUrls.add(reviewKey(doc.url));
+      if (candidate?.url) savedUrls.add(reviewKey(candidate.url));
       target.textContent = "保存済み"; target.disabled = true;
       announce("すでに資料庫へ登録済みです。", true);
     } else {
@@ -1055,6 +1782,10 @@ document.addEventListener("click", async event => {
   }
 });
 
+const mastheadActionsEl = document.querySelector("#masthead-actions");
+if (mastheadActionsEl) {
+  mastheadActionsEl.innerHTML = `<button type="button" class="masthead-btn" data-panel="search" aria-label="0ms横断検索 (Ctrl+K または /)" title="横断検索 (Ctrl+K / /)">${icon("search")}<span class="masthead-btn-label">検索</span><kbd class="masthead-kbd">/</kbd></button><button type="button" class="masthead-btn masthead-kbd-btn" data-panel="shortcuts" aria-label="キーボード操作一覧 (?)" title="キーボード操作一覧 (?)">?</button>`;
+}
 const privacyEl = document.querySelector("#privacy");
 privacyEl.title = "メモ・検証履歴・学習重みはこの端末内（ブラウザ）のみに保存されます";
 privacyEl.innerHTML = `${icon("database")}<span>端末内保存</span><span id="offline" role="status"></span>`;
@@ -1072,14 +1803,20 @@ render();
 async function loadStoryJudgments() {
   try {
     const [verdicts, saved] = await Promise.all([storyJudgments(), listSavedItems()]);
+    savedItemsCache = saved;
     const nextSaved = new Set(saved.filter(i => i.url).map(i => { try { return reviewKey(i.url); } catch { return ""; } }).filter(Boolean));
     const verdictChanged = verdicts.size !== notebookVerdicts.size || [...verdicts.entries()].some(([k, v]) => notebookVerdicts.get(k)?.at !== v.at);
     const savedChanged = nextSaved.size !== savedUrls.size || [...nextSaved].some(u => !savedUrls.has(u));
     notebookVerdicts = verdicts;
     savedUrls = nextSaved;
     if (view === "run" && !dialog.open && (verdictChanged || savedChanged)) updateReaderCardArea();
+    if (dialog.open && dialogKind === "search") {
+      const box = dialog.querySelector("#search-palette-results");
+      if (box) { box.innerHTML = renderSearchResultsHtml(searchQuery); updateSearchActiveInPlace(); }
+    }
   } catch { /* The edition also works without IndexedDB. */ }
 }
+document.addEventListener("folio:notes-changed", () => { loadStoryJudgments(); });
 loadStoryJudgments();
 
 document.addEventListener("change", async event => {

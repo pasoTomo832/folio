@@ -38,8 +38,9 @@ export function selectCandidates(rows,topic,now){
  const oldestDay=jstDate(new Date(start)), today=jstDate(new Date(end));
  const recent=x=>x.timestamp ? Date.parse(x.timestamp)>=start && Date.parse(x.timestamp)<=end :
    /^\d{4}-\d{2}-\d{2}$/.test(x.date) && x.date>=oldestDay && x.date<=today;
+ const safeUrl=value=>{try{const u=new URL(String(value||"").trim());return ["https:","http:"].includes(u.protocol)&&!u.username&&!u.password;}catch{return false;}};
  const seen=new Set(),sources=new Map();
- return rows.filter(x=>typeof x.title==="string" && /^https?:\/\//i.test(x.url) && recent(x) && (x.topic||classify(x.title))===topic)
+ return rows.filter(x=>typeof x.title==="string" && safeUrl(x.url) && recent(x) && (x.topic||classify(x.title))===topic)
  .sort((a,b)=>(b.timestamp||b.date).localeCompare(a.timestamp||a.date)).filter(x=>{
   const key=x.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
   if(seen.has(key)||seen.has(x.url)||(sources.get(x.source)||0)>=5)return false;

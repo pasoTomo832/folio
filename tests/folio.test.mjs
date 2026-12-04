@@ -9,8 +9,16 @@ import { initial, runSample, emptyInterestWeights, applyFeedback, rankStories, b
 import { discover, classify, selectCandidates } from "../dist/discovery.mjs";
 import { courses, readingProgress, paperUrlKey, resolvePaperUrl, setPaperUrlOverride } from "../dist/papers.mjs";
 import { buildVerificationPrompt, formatObsidianMarkdown, obsidianFilename, normalizeURL, OBSIDIAN_INBOX_PATH, getObsidianInboxPath, setObsidianInboxPath } from "../dist/notebook.mjs";
-import { parseFeedXml, dedupeCandidates, selectEditionStories, toEditionDocument, buildEdition, isJapaneseText, localizeDocuments, formatHeadline, MAX_NEWS_TITLE_LEN, MAX_PAPER_TITLE_LEN, MAX_CLAIM_LEN } from "../scripts/build-edition.mjs";
+import { parseFeedXml, dedupeCandidates, selectEditionStories, toEditionDocument, buildEdition, isJapaneseText, localizeDocuments, formatHeadline, updateEditionArchive, decodeEntities, MAX_NEWS_TITLE_LEN, MAX_PAPER_TITLE_LEN, MAX_CLAIM_LEN } from "../scripts/build-edition.mjs";
 import { syncNotesToObsidian, resolveObsidianOutDir } from "../scripts/sync-obsidian.mjs";
+import {
+  THEMES, normalizeTheme, resolveEffectiveTheme,
+  markStoryRead, pagerDotState,
+  WATCH_PRESETS, addDaysToDate, daysBetween, normalizeWatchReminders,
+  upsertWatchReminder, completeWatchReminder, snoozeWatchReminder, removeWatchReminder, partitionWatchReminders,
+  isEnglishPrimarySource, buildGoogleTranslateUrl, buildEnglishReadingCoachPrompt,
+  classifyCardSwipe, searchWorkspace, KEYBOARD_SHORTCUTS,
+} from "../dist/features.mjs";
 
 function memoryStorage() {
   const map = new Map();
@@ -484,10 +492,12 @@ test("build-edition.mjs parses RSS/Atom XML, deduplicates, and selects 30 storie
 
 test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy checks pass", async () => {
   const sw = await readFile(new URL("../dist/sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const cacheName = "folio-shell-pwa-v7";/);
+  assert.match(sw, /const cacheName = "folio-shell-pwa-v8";/);
   assert.match(sw, /SKIP_WAITING/);
   assert.match(sw, /self\.registration\.scope/);
   assert.match(sw, /\.\/manifest\.webmanifest/);
+  assert.match(sw, /\.\/features\.mjs/);
+  assert.match(sw, /\.\/data\/archive\/index\.json/);
   assert.match(sw, /\.\/icon-192\.png/);
   assert.match(sw, /\.\/icon-512\.png/);
 
@@ -579,11 +589,145 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
     "../.github/workflows/ci.yml", "../.github/workflows/daily-edition.yml", "../.github/workflows/deploy-pages.yml",
     "../scripts/build-edition.mjs", "../scripts/sync-obsidian.mjs", "../tests/folio.test.mjs",
     "../dist/index.html", "../dist/manifest.webmanifest", "../dist/sw.js", "../dist/app.mjs",
-    "../dist/notebook.mjs", "../dist/edition.mjs", "../dist/model.mjs", "../dist/papers.mjs",
+    "../dist/features.mjs", "../dist/notebook.mjs", "../dist/edition.mjs", "../dist/model.mjs", "../dist/papers.mjs",
     "../dist/discovery.mjs", "../dist/offline.mjs", "../dist/style.css",
   ];
   for (const rel of publicFiles) {
     const content = await readFile(new URL(rel, import.meta.url), "utf8");
     assert.equal(personalPathPattern.test(content), false, `Personal path or private ID leaked in ${rel}`);
+  }
+});
+
+test("v1.1 features: themes, pager dots, Watch reminders, English coach, swipe classifier, 0ms search, and archive pruning", async () => {
+  // Themes
+  assert.equal(THEMES.length, 4);
+  assert.equal(normalizeTheme("sepia"), "sepia");
+  assert.equal(normalizeTheme("unknown"), "auto");
+  assert.equal(resolveEffectiveTheme("auto", true), "dark");
+  assert.equal(resolveEffectiveTheme("auto", false), "light");
+  assert.equal(resolveEffectiveTheme("sepia", true), "sepia");
+
+  // Keyboard shortcuts catalog
+  assert.ok(KEYBOARD_SHORTCUTS.length >= 10);
+  assert.ok(KEYBOARD_SHORTCUTS.some(s => s.keys.includes("Ctrl+K")));
+
+  // Pager progress dots
+  let reads = markStoryRead([], "story-1");
+  reads = markStoryRead(reads, "story-2");
+  reads = markStoryRead(reads, "story-1");
+  assert.deepEqual(reads, ["story-2", "story-1"]);
+  const readSet = new Set(reads);
+  assert.equal(pagerDotState("story-1", { feedbackMap: { "story-1": "useful" }, readSet }), "useful");
+  assert.equal(pagerDotState("story-1", { feedbackMap: { "story-1": "dismiss" }, readSet }), "dismiss");
+  assert.equal(pagerDotState("story-2", { feedbackMap: {}, readSet }), "read");
+  assert.equal(pagerDotState("story-3", { feedbackMap: {}, readSet }), "unread");
+
+  // Watch reminders (3 / 7 / 30 days)
+  assert.deepEqual(WATCH_PRESETS.map(p => p.days), [3, 7, 30]);
+  assert.equal(addDaysToDate("2026-12-03", 7), "2026-12-10");
+  assert.equal(daysBetween("2026-12-03", "2026-12-10"), 7);
+  let reminders = upsertWatchReminder([], {
+    docId: "doc-a",
+    title: "FedNow規則",
+    url: "https://www.federalreserve.gov/newsevents/pressreleases/test.htm",
+    publisher: "米FRB",
+    topic: "economy",
+    metrics: ["参加銀行数の推移"],
+    note: "来週チェック",
+    days: 3,
+  }, "2026-12-03");
+  assert.equal(reminders.length, 1);
+  assert.equal(reminders[0].dueDate, "2026-12-06");
+  // Updating same docId updates in place without duplicates
+  reminders = upsertWatchReminder(reminders, {
+    docId: "doc-a",
+    title: "FedNow規則",
+    url: "https://www.federalreserve.gov/newsevents/pressreleases/test.htm",
+    metrics: ["参加銀行数の推移"],
+    days: 7,
+  }, "2026-12-03");
+  assert.equal(reminders.length, 1);
+  assert.equal(reminders[0].dueDate, "2026-12-10");
+  assert.equal(partitionWatchReminders(reminders, "2026-12-09").upcoming.length, 1);
+  assert.equal(partitionWatchReminders(reminders, "2026-12-10").due.length, 1);
+  reminders = snoozeWatchReminder(reminders, reminders[0].id, 3, "2026-12-10");
+  assert.equal(reminders[0].dueDate, "2026-12-13");
+  // Snoozing an upcoming reminder extends forward from its dueDate, never backward
+  reminders = snoozeWatchReminder(reminders, reminders[0].id, 3, "2026-12-03");
+  assert.equal(reminders[0].dueDate, "2026-12-16");
+  reminders = completeWatchReminder(reminders, reminders[0].id, "2026-12-13");
+  assert.equal(partitionWatchReminders(reminders, "2026-12-13").done.length, 1);
+  reminders = removeWatchReminder(reminders, reminders[0].id);
+  assert.equal(reminders.length, 0);
+  // Reject unsafe URLs in stored reminders
+  const sanitized = normalizeWatchReminders([{ id: "w1", docId: "d1", title: "x", url: "javascript:alert(1)", dueDate: "2026-12-10" }]);
+  assert.equal(sanitized[0].url, "");
+
+  // English primary-source detection & self-reliance reading coach prompt
+  const enDoc = {
+    title: "米FRB、FedNow仲介送金を解禁",
+    original_title: "Federal Reserve Board finalizes rule allowing banks to send funds via FedNow intermediaries",
+    publisher: "米FRB",
+    url: "https://www.federalreserve.gov/newsevents/pressreleases/other20261203a.htm",
+    claim: "中小金融機関の即時決済参加が進む。",
+    terms: [{ term: "FedNow", definition: "米FRBが運営する24時間即時決済インフラ" }],
+  };
+  const jaDoc = {
+    title: "5年利付国債の発行予定額",
+    publisher: "財務省",
+    url: "https://www.mof.go.jp/jgbs/auction/calendar/20261203.htm",
+  };
+  assert.equal(isEnglishPrimarySource(enDoc), true);
+  assert.equal(isEnglishPrimarySource({ ...enDoc, url: "javascript:alert(1)" }), false);
+  assert.equal(isEnglishPrimarySource(jaDoc), false);
+  assert.equal(decodeEntities("safe &#99999999; &#x110000; &amp;"), "safe   &");
+  const credFiltered = selectCandidates([
+    { title: "Large language model benchmark", url: "https://user:pass@example.org/p1", source: "Test", date: "2026-12-03", topic: "tech" },
+    { title: "Large language model safety", url: "https://example.org/p2", source: "Test", date: "2026-12-03", topic: "tech" },
+  ], "tech", new Date("2026-12-03T06:00:00Z"));
+  assert.equal(credFiltered.length, 1);
+  assert.equal(credFiltered[0].url, "https://example.org/p2");
+  assert.match(buildGoogleTranslateUrl(enDoc.url), /^https:\/\/translate\.google\.com\/translate\?sl=en&tl=ja&u=/);
+  assert.equal(buildGoogleTranslateUrl("javascript:alert(1)"), "");
+  const coachPrompt = buildEnglishReadingCoachPrompt(enDoc);
+  assert.match(coachPrompt, /英語のまま読めるようになる/);
+  assert.match(coachPrompt, /スラッシュリーディング/);
+  assert.match(coachPrompt, /自力読解ミニクイズ/);
+  assert.match(coachPrompt, /FedNow/);
+
+  // Swipe gesture classifier (including 24px edge-swipe back guard)
+  assert.equal(classifyCardSwipe({ dx: -80, dy: 10, dt: 220, startX: 200, viewportWidth: 390 }), "next");
+  assert.equal(classifyCardSwipe({ dx: 80, dy: -12, dt: 220, startX: 200, viewportWidth: 390 }), "prev");
+  assert.equal(classifyCardSwipe({ dx: 90, dy: 5, dt: 200, startX: 12, viewportWidth: 390 }), null);
+  assert.equal(classifyCardSwipe({ dx: -90, dy: 5, dt: 200, startX: 380, viewportWidth: 390 }), null);
+  assert.equal(classifyCardSwipe({ dx: -40, dy: 80, dt: 200, startX: 200, viewportWidth: 390 }), null);
+
+  // 0ms cross-workspace search
+  const rawEdition = JSON.parse(await readFile(new URL("../dist/data/edition.json", import.meta.url), "utf8"));
+  const hitsFed = searchWorkspace("FedNow", { documents: rawEdition.documents, savedItems: [], courses, topicLabels: topics });
+  assert.ok(hitsFed.some(h => h.type === "story"));
+  assert.ok(hitsFed.some(h => h.type === "term"));
+  const hitsDark = searchWorkspace("ダーク", { documents: rawEdition.documents, savedItems: [], courses, topicLabels: topics });
+  assert.ok(hitsDark.some(h => h.type === "command" && h.id === "cmd:theme:dark"));
+  const hitsPaper = searchWorkspace("Memex", { documents: rawEdition.documents, savedItems: [], courses, topicLabels: topics });
+  assert.ok(hitsPaper.some(h => h.type === "paper"));
+
+  // Archive index validity & pruning logic
+  const seededIndex = JSON.parse(await readFile(new URL("../dist/data/archive/index.json", import.meta.url), "utf8"));
+  assert.ok(Array.isArray(seededIndex.editions) && seededIndex.editions.length >= 1);
+  const seededArch = JSON.parse(await readFile(new URL(`../dist/data/archive/${seededIndex.editions[0].file}`, import.meta.url), "utf8"));
+  assert.equal(validEdition(seededArch), true);
+
+  const tmpArch = await mkdtemp(path.join(os.tmpdir(), "folio-arch-"));
+  try {
+    const mkEd = date => ({ ...structuredClone(rawEdition), issueDate: date });
+    await updateEditionArchive(mkEd("2026-12-01"), { archiveDir: tmpArch, maxDays: 2 });
+    await updateEditionArchive(mkEd("2026-12-02"), { archiveDir: tmpArch, maxDays: 2 });
+    const latestIdx = await updateEditionArchive(mkEd("2026-12-03"), { archiveDir: tmpArch, maxDays: 2 });
+    assert.deepEqual(latestIdx.editions.map(e => e.issueDate), ["2026-12-03", "2026-12-02"]);
+    const remainingFiles = (await readdir(tmpArch)).sort();
+    assert.deepEqual(remainingFiles, ["2026-12-02.json", "2026-12-03.json", "index.json"]);
+  } finally {
+    await rm(tmpArch, { recursive: true, force: true });
   }
 });

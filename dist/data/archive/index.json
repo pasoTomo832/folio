@@ -1,0 +1,11 @@
+{
+  "updated_at": "2026-12-04T00:04:31.517Z",
+  "max_days": 14,
+  "editions": [
+    {
+      "issueDate": "2026-12-03",
+      "count": 30,
+      "file": "2026-12-03.json"
+    }
+  ]
+}

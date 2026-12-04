@@ -1,8 +1,10 @@
-const cacheName = "folio-shell-pwa-v7";
-const paths = ["./","./index.html","./manifest.webmanifest","./style.css","./icon.svg","./icon-192.png","./icon-512.png","./app.mjs","./offline.mjs","./edition.mjs","./papers.mjs","./model.mjs","./discovery.mjs","./notebook.mjs","./data/edition.json"];
+const cacheName = "folio-shell-pwa-v8";
+const paths = ["./","./index.html","./manifest.webmanifest","./style.css","./icon.svg","./icon-192.png","./icon-512.png","./app.mjs","./offline.mjs","./edition.mjs","./features.mjs","./papers.mjs","./model.mjs","./discovery.mjs","./notebook.mjs","./data/edition.json","./data/archive/index.json"];
 const urls = paths.map(path => new URL(path, self.registration.scope).href);
 const indexUrl = new URL("./index.html", self.registration.scope).href;
 const editionUrl = new URL("./data/edition.json", self.registration.scope).href;
+const archiveIndexUrl = new URL("./data/archive/index.json", self.registration.scope).href;
+const archivePrefixUrl = new URL("./data/archive/", self.registration.scope).href;
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -33,11 +35,12 @@ self.addEventListener("fetch", event => {
   const reqUrl = new URL(event.request.url);
   const normalizedUrl = reqUrl.origin + reqUrl.pathname;
   const isNav = event.request.mode === "navigate" && reqUrl.href.startsWith(self.registration.scope);
-  const matchUrl = urls.includes(event.request.url) ? event.request.url : urls.includes(normalizedUrl) ? normalizedUrl : (isNav ? indexUrl : "");
+  const isArchiveFile = normalizedUrl.startsWith(archivePrefixUrl) && normalizedUrl.endsWith(".json");
+  const matchUrl = urls.includes(event.request.url) ? event.request.url : urls.includes(normalizedUrl) ? normalizedUrl : (isArchiveFile ? normalizedUrl : (isNav ? indexUrl : ""));
   if (!matchUrl) return;
 
-  // Network-first with fast timeout for fresh daily edition; SWR for instant shell boot
-  if (matchUrl === editionUrl) {
+  // Network-first with fast timeout for fresh daily edition & archive index; SWR for instant shell boot
+  if (matchUrl === editionUrl || matchUrl === archiveIndexUrl) {
     event.respondWith((async () => {
       const cache = await caches.open(cacheName);
       try {

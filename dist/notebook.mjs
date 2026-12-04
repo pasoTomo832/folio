@@ -235,7 +235,7 @@ function download(blob,name) {
   const a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);
 }
 
-async function copyText(text) {
+export async function copyText(text) {
   if (navigator.clipboard?.writeText) {
     await navigator.clipboard.writeText(text);
     return;
@@ -397,6 +397,11 @@ export function showToast(s) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
 }
+function notifyNotesChanged() {
+  if (typeof document !== "undefined") {
+    document.dispatchEvent(new CustomEvent("folio:notes-changed"));
+  }
+}
 function message(s){
   const el=document.querySelector("#notes-message");if(el)el.textContent=s;
   showToast(s);
@@ -441,7 +446,7 @@ if (typeof document !== "undefined") {
         openId = form.dataset.id;
         await transact("readwrite",store=>{const req=store.get(form.dataset.id);req.onsuccess=()=>{if(req.result){req.result.reviews.push({...data,at:new Date().toISOString()});store.put(req.result);}};});
       }
-      message("保存しました。");await refreshNotebook(openId);
+      message("保存しました。");await refreshNotebook(openId);notifyNotesChanged();
     } catch(err){
       const msg = err.name==="ConstraintError"?"同じURLまたは内容の資料は登録済みです。":err.message;
       if (errBox) errBox.textContent = msg;
@@ -500,7 +505,7 @@ if (typeof document !== "undefined") {
           store.put(item);
         };
       });
-      await refreshNotebook();message(restore?"復元しました。":"ごみ箱に移動しました。");
+      await refreshNotebook();notifyNotesChanged();message(restore?"復元しました。":"ごみ箱に移動しました。");
     }catch(err){if(err?.name!=="AbortError")message(err.name==="ConstraintError"?"同じ資料が既に登録されています。":err.message);}
   });
 
@@ -531,7 +536,7 @@ if (typeof document !== "undefined") {
           request.onerror=event=>{if(request.error.name==="ConstraintError"){event.preventDefault();event.stopPropagation();}};
         }
       });
-      await refreshNotebook();
+      await refreshNotebook();notifyNotesChanged();
       message(added+" 件を復元、重複 "+(items.length-added)+" 件をスキップしました。");
     }catch(error){message(error.message);}
     event.target.value="";

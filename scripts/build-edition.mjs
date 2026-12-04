@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -8,7 +8,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const PROFILE_PATH = path.join(ROOT, "data", "profile.json");
 const EDITION_JSON_PATH = path.join(ROOT, "dist", "data", "edition.json");
+const ARCHIVE_DIR_PATH = path.join(ROOT, "dist", "data", "archive");
 const FALLBACK_MJS_PATH = path.join(ROOT, "dist", "fallback.mjs");
+export const MAX_ARCHIVE_DAYS = 14;
 
 export const DEFAULT_PROFILE = {
   schema_version: 1,
@@ -52,11 +54,11 @@ export function decodeEntities(text) {
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => {
       const code = Number.parseInt(hex, 16);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : "";
+      return Number.isFinite(code) && code >= 0 && code <= 0x10FFFF ? String.fromCodePoint(code) : "";
     })
     .replace(/&#(\d+);/g, (_, num) => {
       const code = Number.parseInt(num, 10);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : "";
+      return Number.isFinite(code) && code >= 0 && code <= 0x10FFFF ? String.fromCodePoint(code) : "";
     })
     .replace(/&(amp|lt|gt|quot|apos|nbsp);/g, (_, name) => ({
       amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
@@ -389,9 +391,11 @@ export async function translateWithGemini(docs, fetchImpl = fetch) {
       '出力は JSON 配列 [{"idx":0,"title":"...","claim":"..."}] のみとしてください。',
       JSON.stringify(targets),
     ].join("\n");
-    const res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+    const res = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: { responseMimeType: "application/json" },
@@ -735,6 +739,47 @@ export async function loadProfile(profilePath = PROFILE_PATH) {
   }
 }
 
+export async function updateEditionArchive(edition, { archiveDir = ARCHIVE_DIR_PATH, maxDays = MAX_ARCHIVE_DAYS } = {}) {
+  if (!validEdition(edition)) throw Error("アーカイブ対象の edition.json が不正です。");
+  await mkdir(archiveDir, { recursive: true });
+  const filename = `${edition.issueDate}.json`;
+  const formattedJson = JSON.stringify(edition, null, 2) + "\n";
+  await writeFile(path.join(archiveDir, filename), formattedJson, "utf8");
+
+  const files = (await readdir(archiveDir))
+    .filter(name => /^\d{4}-\d{2}-\d{2}\.json$/.test(name))
+    .sort((a, b) => b.localeCompare(a));
+
+  const keep = files.slice(0, maxDays);
+  const prune = files.slice(maxDays);
+  for (const oldFile of prune) {
+    try { await unlink(path.join(archiveDir, oldFile)); } catch {}
+  }
+
+  const editions = [];
+  for (const file of keep) {
+    const issueDate = file.slice(0, 10);
+    let count = edition.documents.length;
+    if (file !== filename) {
+      try {
+        const parsed = JSON.parse(await readFile(path.join(archiveDir, file), "utf8"));
+        count = Array.isArray(parsed?.documents) ? parsed.documents.length : 0;
+      } catch {
+        count = 0;
+      }
+    }
+    editions.push({ issueDate, count, file });
+  }
+
+  const indexPayload = {
+    updated_at: new Date().toISOString(),
+    max_days: maxDays,
+    editions,
+  };
+  await writeFile(path.join(archiveDir, "index.json"), JSON.stringify(indexPayload, null, 2) + "\n", "utf8");
+  return indexPayload;
+}
+
 export async function buildEdition({
   sources = SOURCES,
   profilePath = PROFILE_PATH,
@@ -784,6 +829,7 @@ export async function buildEdition({
     const formattedJson = JSON.stringify(edition, null, 2) + "\n";
     await writeFile(EDITION_JSON_PATH, formattedJson, "utf8");
     await writeFile(FALLBACK_MJS_PATH, `export default ${formattedJson.trimEnd()};\n`, "utf8");
+    await updateEditionArchive(edition);
   }
 
   return { edition, candidatesCount: candidates.length, summaryByTopic, succeededSources, failedSources };

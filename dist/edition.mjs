@@ -70,20 +70,72 @@ export function validEdition(data) {
 
 let defaultEdition;
 let customEdition = false;
+let archiveDate = "";
+let archiveIndexCache = null;
 
-async function fetchDefaultEdition() {
-  if (defaultEdition) return defaultEdition;
+async function fetchDefaultEdition({ force = false } = {}) {
+  if (defaultEdition && !force) return defaultEdition;
   try {
-    const response = await fetch(new URL("./data/edition.json", import.meta.url), { credentials: "same-origin", signal: AbortSignal.timeout(5000) });
+    const response = await fetch(new URL("./data/edition.json", import.meta.url), { credentials: "same-origin", cache: force ? "no-cache" : "default", signal: AbortSignal.timeout(5000) });
     if (!response.ok) throw Error("edition");
     const data = await response.json();
     if (!validEdition(data)) throw Error("edition");
     defaultEdition = data;
     return data;
   } catch {
-    defaultEdition = (await import("./fallback.mjs")).default;
-    return defaultEdition;
+    if (defaultEdition) return defaultEdition;
+    return (await import("./fallback.mjs")).default;
   }
+}
+
+export async function listArchiveEditions({ force = false } = {}) {
+  if (archiveIndexCache && !force) return archiveIndexCache;
+  try {
+    const response = await fetch(new URL("./data/archive/index.json", import.meta.url), { credentials: "same-origin", cache: "no-cache", signal: AbortSignal.timeout(4000) });
+    if (!response.ok) throw Error("archive-index");
+    const data = await response.json();
+    const rows = Array.isArray(data?.editions)
+      ? data.editions.filter(row => row && /^\d{4}-\d{2}-\d{2}$/.test(row.issueDate) && typeof row.file === "string" && /^\d{4}-\d{2}-\d{2}\.json$/.test(row.file))
+      : [];
+    archiveIndexCache = rows;
+    return rows;
+  } catch {
+    if (archiveIndexCache?.length) return archiveIndexCache;
+    const currentDefault = await fetchDefaultEdition();
+    return currentDefault ? [{ issueDate: currentDefault.issueDate, count: currentDefault.documents.length, file: `${currentDefault.issueDate}.json` }] : [];
+  }
+}
+
+export async function loadArchiveEdition(dateStr) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ""))) {
+    throw Error("過去号の日付形式が正しくありません。");
+  }
+  const latest = await fetchDefaultEdition();
+  const clearCustomStorage = () => {
+    if (typeof localStorage !== "undefined") {
+      try { localStorage.removeItem(editionStorageKey); } catch {}
+    }
+  };
+  if (latest && latest.issueDate === dateStr) {
+    clearCustomStorage();
+    activeEdition = latest;
+    issueDate = latest.issueDate;
+    documents = latest.documents;
+    customEdition = false;
+    archiveDate = "";
+    return activeEdition;
+  }
+  const response = await fetch(new URL(`./data/archive/${dateStr}.json`, import.meta.url), { credentials: "same-origin", signal: AbortSignal.timeout(5000) });
+  if (!response.ok) throw Error(`過去号（${dateStr}）を読み込めませんでした。`);
+  const data = await response.json();
+  if (!validEdition(data)) throw Error(`過去号（${dateStr}）の形式が正しくありません。`);
+  clearCustomStorage();
+  activeEdition = data;
+  issueDate = data.issueDate;
+  documents = data.documents;
+  customEdition = false;
+  archiveDate = data.issueDate === latest?.issueDate ? "" : data.issueDate;
+  return activeEdition;
 }
 
 async function loadEdition() {
@@ -109,6 +161,8 @@ export let issueDate = activeEdition.issueDate;
 export let documents = activeEdition.documents;
 export const getEdition = () => activeEdition;
 export const isCustomEdition = () => customEdition;
+export const isArchiveEdition = () => Boolean(archiveDate);
+export const getActiveArchiveDate = () => archiveDate;
 export function setEdition(data, persistToStorage = true) {
   if (!validEdition(data)) throw Error("ブリーフィングJSONの形式が正しくありません。");
   if (persistToStorage && typeof localStorage !== "undefined") {
@@ -118,17 +172,19 @@ export function setEdition(data, persistToStorage = true) {
   issueDate = data.issueDate;
   documents = data.documents;
   customEdition = true;
+  archiveDate = "";
   return activeEdition;
 }
 export async function resetEdition() {
   if (typeof localStorage !== "undefined") {
     try { localStorage.removeItem(editionStorageKey); } catch {}
   }
-  const data = await fetchDefaultEdition();
+  const data = await fetchDefaultEdition({ force: true });
   activeEdition = data;
   issueDate = data.issueDate;
   documents = data.documents;
   customEdition = false;
+  archiveDate = "";
   return activeEdition;
 }
 export const defaults=[5,3,2];
