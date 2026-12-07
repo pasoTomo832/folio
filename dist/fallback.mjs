@@ -1,5 +1,5 @@
 export default {
-  "issueDate": "2026-12-06",
+  "issueDate": "2026-12-07",
   "source_bias_note": "自動収集・日本語要約版（成功ソース 19/19）。数値・条件の詳細は必ず原文リンクで確認してください。",
   "documents": [
     {
@@ -233,7 +233,7 @@ export default {
       "original_title": "NetHack+: A Configurable Environment for Long-Horizon Agent Research"
     },
     {
-      "id": "tech-5eca8860ea",
+      "id": "tech-4d233fcb8e",
       "topics": [
         "tech"
       ],
@@ -246,54 +246,6 @@ export default {
       "publisher": "Hugging Face",
       "grade": "A",
       "selection_mode": "explore",
-      "title": "ようこそ Qwen 4: 最先端のインテリジェンスをオンデバイスで",
-      "claim": "Hugging Faceの公式公開資料。背景と詳細は原文リンクから一次確認できます。",
-      "insight": "Hugging Faceの一次情報（モデル・研究／オープンモデル・開発基盤）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
-      "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
-      "url": "https://huggingface.co/blog/qwen4",
-      "excerpt": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-      "fit": [
-        85,
-        68,
-        72
-      ],
-      "publishedAt": "2026-12-04",
-      "eventDate": "2026-12-04",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 81,
-        "severity": 79,
-        "urgency": 78
-      },
-      "evidence": [
-        {
-          "publisher": "Hugging Face",
-          "url": "https://huggingface.co/blog/qwen4",
-          "result": "support"
-        }
-      ],
-      "background": "AI・開発領域（モデル・研究）におけるHugging Faceの公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
-      "watch_metrics": [
-        "Hugging Faceによる続報・公式ドキュメント更新",
-        "オープンモデルに関する他機関・競合の反応"
-      ],
-      "original_title": "Welcome Qwen 4: Cutting-edge intelligence on-device"
-    },
-    {
-      "id": "tech-4d233fcb8e",
-      "topics": [
-        "tech"
-      ],
-      "tags": [
-        "オープンモデル",
-        "開発基盤"
-      ],
-      "subfield": "モデル・研究",
-      "kind": "engineering",
-      "publisher": "Hugging Face",
-      "grade": "B",
-      "selection_mode": "explore",
       "title": "Ash: エッジ向けに構築された主要な物理 AI モデル",
       "claim": "Hugging Faceの公式公開資料。背景と詳細は原文リンクから一次確認できます。",
       "insight": "Hugging Faceの一次情報（モデル・研究／オープンモデル・開発基盤）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
@@ -301,7 +253,7 @@ export default {
       "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
       "excerpt": "Ash: a leading Physical AI model built for the edge",
       "fit": [
-        86,
+        85,
         68,
         72
       ],
@@ -310,9 +262,9 @@ export default {
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 76,
-        "severity": 74,
-        "urgency": 73
+        "reach": 81,
+        "severity": 79,
+        "urgency": 78
       },
       "evidence": [
         {
@@ -349,14 +301,14 @@ export default {
       "publisher": "Hugging Face",
       "grade": "B",
       "selection_mode": "explore",
-      "title": "Molmo 3: オープンな視覚言語モデルに 3D…",
+      "title": "Molmo 3: オープンな視覚言語モデルに 3D の理解と基礎をもたらす",
       "claim": "Hugging Faceの公式公開資料。背景と詳細は原文リンクから一次確認できます。",
       "insight": "Hugging Faceの一次情報（モデル・研究／LLM・オープンモデル・開発基盤）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
       "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
       "url": "https://huggingface.co/blog/allenai/molmo3",
       "excerpt": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
       "fit": [
-        85,
+        84,
         68,
         72
       ],
@@ -365,9 +317,9 @@ export default {
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 74,
-        "severity": 72,
-        "urgency": 71
+        "reach": 76,
+        "severity": 74,
+        "urgency": 73
       },
       "evidence": [
         {
@@ -419,9 +371,9 @@ export default {
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 72,
-        "severity": 70,
-        "urgency": 69
+        "reach": 74,
+        "severity": 72,
+        "urgency": 71
       },
       "evidence": [
         {
@@ -450,7 +402,7 @@ export default {
       "subfield": "ハードウェア",
       "kind": "ir",
       "publisher": "NVIDIA",
-      "grade": "C",
+      "grade": "B",
       "selection_mode": "interest",
       "title": "調光器への照明スイッチ: グリッドと連動するデータセンターに関する…",
       "claim": "グリッドはラッシュアワーに備えて作られています。 NVIDIA のスーパー インテリジェンス (SI) ファクトリー担当バイスプレジデントであるウォーレン バークレー氏は、従来のデータ センターはオンでもオフでも…",
@@ -468,9 +420,9 @@ export default {
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 68,
-        "severity": 66,
-        "urgency": 65
+        "reach": 72,
+        "severity": 70,
+        "urgency": 69
       },
       "evidence": [
         {
@@ -516,9 +468,9 @@ export default {
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 66,
-        "severity": 64,
-        "urgency": 63
+        "reach": 68,
+        "severity": 66,
+        "urgency": 65
       },
       "evidence": [
         {
@@ -535,6 +487,54 @@ export default {
       "original_title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline"
     },
     {
+      "id": "tech-5eca8860ea",
+      "topics": [
+        "tech"
+      ],
+      "tags": [
+        "オープンモデル",
+        "開発基盤"
+      ],
+      "subfield": "モデル・研究",
+      "kind": "engineering",
+      "publisher": "Hugging Face",
+      "grade": "C",
+      "selection_mode": "explore",
+      "title": "Qwen 4 へようこそ: デバイス上の最先端のインテリジェンス",
+      "claim": "Hugging Faceの公式公開資料。背景と詳細は原文リンクから一次確認できます。",
+      "insight": "Hugging Faceの一次情報（モデル・研究／オープンモデル・開発基盤）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
+      "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
+      "url": "https://huggingface.co/blog/qwen4",
+      "excerpt": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "fit": [
+        84,
+        68,
+        72
+      ],
+      "publishedAt": "2026-12-04",
+      "eventDate": "2026-12-04",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 66,
+        "severity": 64,
+        "urgency": 63
+      },
+      "evidence": [
+        {
+          "publisher": "Hugging Face",
+          "url": "https://huggingface.co/blog/qwen4",
+          "result": "support"
+        }
+      ],
+      "background": "AI・開発領域（モデル・研究）におけるHugging Faceの公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
+      "watch_metrics": [
+        "Hugging Faceによる続報・公式ドキュメント更新",
+        "オープンモデルに関する他機関・競合の反応"
+      ],
+      "original_title": "Welcome Qwen 4: Cutting-edge intelligence on-device"
+    },
+    {
       "id": "economy-bfb1b3e16a",
       "topics": [
         "economy"
@@ -548,7 +548,7 @@ export default {
       "kind": "government",
       "publisher": "米FRB",
       "grade": "S",
-      "selection_mode": "interest",
+      "selection_mode": "explore",
       "title": "米FRB、米国の銀行と信用組合が仲介業者を利用して連邦準備理事会のインスタ…",
       "claim": "連邦準備制度理事会、米国の銀行と信用組合が仲介業者を利用して連邦準備制度の即時決済インフラである FedNow® サービスを通じて資金を送金することを認める規則を最終決定",
       "insight": "米FRBの一次情報（金融・物価／金融政策・市場・経営・米国経済）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
@@ -560,8 +560,8 @@ export default {
         68,
         87
       ],
-      "publishedAt": "2026-12-06",
-      "eventDate": "2026-12-06",
+      "publishedAt": "2026-12-07",
+      "eventDate": "2026-12-07",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -576,7 +576,7 @@ export default {
           "result": "support"
         }
       ],
-      "background": "経済・経営領域（金融・物価）における米FRBの公開情報。自動収集パイプラインにより関心枠として選出されました。",
+      "background": "経済・経営領域（金融・物価）における米FRBの公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
       "terms": [
         {
           "term": "FedNow",
@@ -614,7 +614,7 @@ export default {
       "fit": [
         45,
         68,
-        92
+        91
       ],
       "publishedAt": "2026-12-03",
       "eventDate": "2026-12-03",
@@ -666,7 +666,7 @@ export default {
       "grade": "A",
       "selection_mode": "interest",
       "title": "SEC、投資会社および投資顧問向けの小規模事業体の定義を更新する修正案を採択",
-      "claim": "The Securities and Exchange Commission today adopted amendments to the rules that define which registered…",
+      "claim": "証券取引委員会は本日、どの登録投資会社、投資アドバイザー、事業開発会社が目的上小規模事業体として適格であるかを定義する規則の修正案を採択した。",
       "insight": "米SECの一次情報（企業・市場／経済安保・規制・政策・企業開示・規制）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
       "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
       "url": "https://www.sec.gov/newsroom/press-releases/2026-112-sec-adopts-amendments-update-definitions-small-entity-investment-companies-investment-advisers",
@@ -676,8 +676,8 @@ export default {
         68,
         89
       ],
-      "publishedAt": "2026-12-06",
-      "eventDate": "2026-12-06",
+      "publishedAt": "2026-12-07",
+      "eventDate": "2026-12-07",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -730,7 +730,7 @@ export default {
       "fit": [
         45,
         68,
-        93
+        92
       ],
       "publishedAt": "2026-12-04",
       "eventDate": "2026-12-04",
@@ -785,7 +785,7 @@ export default {
       "fit": [
         45,
         68,
-        93
+        92
       ],
       "publishedAt": "2026-12-04",
       "eventDate": "2026-12-04",
@@ -829,7 +829,7 @@ export default {
       "kind": "government",
       "publisher": "米FRB",
       "grade": "B",
-      "selection_mode": "interest",
+      "selection_mode": "explore",
       "title": "米FRB、ファースト・バンコープによる申請の承認を発表",
       "claim": "連邦準備制度理事会、ファースト・バンコープによる申請の承認を発表",
       "insight": "米FRBの一次情報（経済・産業／金融政策・米国経済）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
@@ -841,8 +841,8 @@ export default {
         68,
         87
       ],
-      "publishedAt": "2026-12-06",
-      "eventDate": "2026-12-06",
+      "publishedAt": "2026-12-07",
+      "eventDate": "2026-12-07",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -857,7 +857,7 @@ export default {
           "result": "support"
         }
       ],
-      "background": "経済・経営領域（経済・産業）における米FRBの公開情報。自動収集パイプラインにより関心枠として選出されました。",
+      "background": "経済・経営領域（経済・産業）における米FRBの公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
       "watch_metrics": [
         "米FRBによる続報・公式ドキュメント更新",
         "金融政策に関する他機関・競合の反応"
@@ -865,34 +865,32 @@ export default {
       "original_title": "Federal Reserve Board announces approval of application by First Bancorp"
     },
     {
-      "id": "economy-81ded7adab",
+      "id": "economy-dc64f901c5",
       "topics": [
         "economy"
       ],
       "tags": [
         "金融政策",
-        "市場・経営",
-        "財政",
         "日本経済"
       ],
-      "subfield": "財政・マクロ",
+      "subfield": "経済・産業",
       "kind": "government",
-      "publisher": "財務省",
+      "publisher": "日本銀行",
       "grade": "B",
-      "selection_mode": "explore",
-      "title": "国債投資家懇談会（第101回）議事要旨",
-      "claim": "財務省による一次発表・公開資料：「国債投資家懇談会（第101回）議事要旨」。",
-      "insight": "財務省の一次情報（財政・マクロ／金融政策・市場・経営・財政・日本経済）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
+      "selection_mode": "interest",
+      "title": "マネタリーベースと日本銀行の取引（11月）",
+      "claim": "日本銀行による一次発表・公開資料：「マネタリーベースと日本銀行の取引（11月）」。",
+      "insight": "日本銀行の一次情報（経済・産業／金融政策・日本経済）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
       "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
-      "url": "https://www.mof.go.jp/about_mof/councils/meeting_of_jgbi/proceedings/261127.html",
-      "excerpt": "国債投資家懇談会（第101回）議事要旨",
+      "url": "http://www.boj.or.jp/statistics/boj/other/mbt/mbt2611.pdf",
+      "excerpt": "マネタリーベースと日本銀行の取引（11月）",
       "fit": [
         45,
         68,
-        85
+        87
       ],
-      "publishedAt": "2026-12-04",
-      "eventDate": "2026-12-04",
+      "publishedAt": "2026-12-07",
+      "eventDate": "2026-12-07",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -902,19 +900,113 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "財務省",
-          "url": "https://www.mof.go.jp/about_mof/councils/meeting_of_jgbi/proceedings/261127.html",
+          "publisher": "日本銀行",
+          "url": "http://www.boj.or.jp/statistics/boj/other/mbt/mbt2611.pdf",
           "result": "support"
         }
       ],
-      "background": "経済・経営領域（財政・マクロ）における財務省の公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
+      "background": "経済・経営領域（経済・産業）における日本銀行の公開情報。自動収集パイプラインにより関心枠として選出されました。",
       "watch_metrics": [
-        "財務省による続報・公式ドキュメント更新",
+        "日本銀行による続報・公式ドキュメント更新",
         "金融政策に関する他機関・競合の反応"
       ]
     },
     {
-      "id": "economy-bcb09d4eea",
+      "id": "economy-002926f018",
+      "topics": [
+        "economy"
+      ],
+      "tags": [
+        "金融政策",
+        "日本経済"
+      ],
+      "subfield": "経済・産業",
+      "kind": "government",
+      "publisher": "日本銀行",
+      "grade": "B",
+      "selection_mode": "interest",
+      "title": "日本銀行の対政府取引（11月）",
+      "claim": "日本銀行による一次発表・公開資料：「日本銀行の対政府取引（11月）」。",
+      "insight": "日本銀行の一次情報（経済・産業／金融政策・日本経済）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
+      "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
+      "url": "http://www.boj.or.jp/statistics/boj/other/tseifu/release/2026/seifu2611.pdf",
+      "excerpt": "日本銀行の対政府取引（11月）",
+      "fit": [
+        45,
+        68,
+        87
+      ],
+      "publishedAt": "2026-12-07",
+      "eventDate": "2026-12-07",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 72,
+        "severity": 70,
+        "urgency": 69
+      },
+      "evidence": [
+        {
+          "publisher": "日本銀行",
+          "url": "http://www.boj.or.jp/statistics/boj/other/tseifu/release/2026/seifu2611.pdf",
+          "result": "support"
+        }
+      ],
+      "background": "経済・経営領域（経済・産業）における日本銀行の公開情報。自動収集パイプラインにより関心枠として選出されました。",
+      "watch_metrics": [
+        "日本銀行による続報・公式ドキュメント更新",
+        "金融政策に関する他機関・競合の反応"
+      ]
+    },
+    {
+      "id": "economy-33fd1ce09d",
+      "topics": [
+        "economy"
+      ],
+      "tags": [
+        "金融政策",
+        "日本経済"
+      ],
+      "subfield": "経済・産業",
+      "kind": "government",
+      "publisher": "日本銀行",
+      "grade": "C",
+      "selection_mode": "interest",
+      "title": "オペレーション（11月）",
+      "claim": "日本銀行による一次発表・公開資料：「オペレーション（11月）」。",
+      "insight": "日本銀行の一次情報（経済・産業／金融政策・日本経済）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
+      "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
+      "url": "http://www.boj.or.jp/statistics/boj/fm/ope/m_release/2026/ope2611.xlsx",
+      "excerpt": "オペレーション（11月）",
+      "fit": [
+        45,
+        68,
+        87
+      ],
+      "publishedAt": "2026-12-07",
+      "eventDate": "2026-12-07",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 68,
+        "severity": 66,
+        "urgency": 65
+      },
+      "evidence": [
+        {
+          "publisher": "日本銀行",
+          "url": "http://www.boj.or.jp/statistics/boj/fm/ope/m_release/2026/ope2611.xlsx",
+          "result": "support"
+        }
+      ],
+      "background": "経済・経営領域（経済・産業）における日本銀行の公開情報。自動収集パイプラインにより関心枠として選出されました。",
+      "watch_metrics": [
+        "日本銀行による続報・公式ドキュメント更新",
+        "金融政策に関する他機関・競合の反応"
+      ]
+    },
+    {
+      "id": "economy-9fd49e83bc",
       "topics": [
         "economy"
       ],
@@ -926,118 +1018,21 @@ export default {
       "subfield": "財政・マクロ",
       "kind": "government",
       "publisher": "財務省",
-      "grade": "B",
+      "grade": "C",
       "selection_mode": "explore",
-      "title": "個人向け国債の応募額（令和8年11月）",
-      "claim": "財務省による一次発表・公開資料：「個人向け国債の応募額（令和8年11月）」。",
+      "title": "国債金利情報(令和8年12月4日)",
+      "claim": "財務省による一次発表・公開資料：「国債金利情報(令和8年12月4日)」。",
       "insight": "財務省の一次情報（財政・マクロ／金融政策・財政・日本経済）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
       "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
-      "url": "https://www.mof.go.jp/jgbs/individual/kojinmuke/houdouhappyou/p20261204.htm",
-      "excerpt": "個人向け国債の応募額（令和8年11月）",
-      "fit": [
-        45,
-        68,
-        85
-      ],
-      "publishedAt": "2026-12-04",
-      "eventDate": "2026-12-04",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 72,
-        "severity": 70,
-        "urgency": 69
-      },
-      "evidence": [
-        {
-          "publisher": "財務省",
-          "url": "https://www.mof.go.jp/jgbs/individual/kojinmuke/houdouhappyou/p20261204.htm",
-          "result": "support"
-        }
-      ],
-      "background": "経済・経営領域（財政・マクロ）における財務省の公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
-      "watch_metrics": [
-        "財務省による続報・公式ドキュメント更新",
-        "金融政策に関する他機関・競合の反応"
-      ]
-    },
-    {
-      "id": "economy-657383e962",
-      "topics": [
-        "economy"
-      ],
-      "tags": [
-        "市場・経営",
-        "金融政策",
-        "米国経済"
-      ],
-      "subfield": "経済・産業",
-      "kind": "government",
-      "publisher": "米FRB",
-      "grade": "C",
-      "selection_mode": "explore",
-      "title": "政府機関は、高額の住宅ローンの評価要件から少額のローンを免除するためのドル…",
-      "claim": "政府機関は、高額の住宅ローンの評価要件から少額のローンを免除するためのドル基準を発表",
-      "insight": "米FRBの一次情報（経済・産業／市場・経営・金融政策・米国経済）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
-      "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
-      "excerpt": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+      "url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
+      "excerpt": "国債金利情報(令和8年12月4日)",
       "fit": [
         45,
         68,
         87
       ],
-      "publishedAt": "2026-12-06",
-      "eventDate": "2026-12-06",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 68,
-        "severity": 66,
-        "urgency": 65
-      },
-      "evidence": [
-        {
-          "publisher": "米FRB",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
-          "result": "support"
-        }
-      ],
-      "background": "経済・経営領域（経済・産業）における米FRBの公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
-      "watch_metrics": [
-        "米FRBによる続報・公式ドキュメント更新",
-        "市場・経営に関する他機関・競合の反応"
-      ],
-      "original_title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans"
-    },
-    {
-      "id": "economy-ebcc18ee02",
-      "topics": [
-        "economy"
-      ],
-      "tags": [
-        "市場・経営",
-        "金融政策",
-        "米国経済"
-      ],
-      "subfield": "経済・産業",
-      "kind": "government",
-      "publisher": "米FRB",
-      "grade": "C",
-      "selection_mode": "interest",
-      "title": "政府機関は、消費者向けクレジットおよびリース取引に対する融資および消費者向…",
-      "claim": "政府機関は、消費者向けクレジットおよびリース取引に対する融資および消費者向けリースのルールに真実が適用されるかどうかの基準額を発表",
-      "insight": "米FRBの一次情報（経済・産業／市場・経営・金融政策・米国経済）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
-      "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
-      "excerpt": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-      "fit": [
-        45,
-        68,
-        87
-      ],
-      "publishedAt": "2026-12-06",
-      "eventDate": "2026-12-06",
+      "publishedAt": "2026-12-07",
+      "eventDate": "2026-12-07",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1047,17 +1042,22 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "米FRB",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+          "publisher": "財務省",
+          "url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
           "result": "support"
         }
       ],
-      "background": "経済・経営領域（経済・産業）における米FRBの公開情報。自動収集パイプラインにより関心枠として選出されました。",
-      "watch_metrics": [
-        "米FRBによる続報・公式ドキュメント更新",
-        "市場・経営に関する他機関・競合の反応"
+      "background": "経済・経営領域（財政・マクロ）における財務省の公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
+      "terms": [
+        {
+          "term": "金融調節・国債金利",
+          "definition": "日銀当座預金の増減や国債利回りの推移は、市場の流動性と金利見通しを測る基本指標。"
+        }
       ],
-      "original_title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions"
+      "watch_metrics": [
+        "財務省による続報・公式ドキュメント更新",
+        "金融政策に関する他機関・競合の反応"
+      ]
     },
     {
       "id": "world-6d2f0e3716",
@@ -1084,7 +1084,7 @@ export default {
       "fit": [
         45,
         68,
-        92
+        91
       ],
       "publishedAt": "2026-12-03",
       "eventDate": "2026-12-03",
@@ -1139,7 +1139,7 @@ export default {
       "fit": [
         45,
         68,
-        91
+        90
       ],
       "publishedAt": "2026-12-02",
       "eventDate": "2026-12-02",
@@ -1180,7 +1180,7 @@ export default {
       "grade": "A",
       "selection_mode": "interest",
       "title": "本日のウクライナ平和安全協議に関するEU、E5、NATO…",
-      "claim": "Statement by the EU, E5, NATO and Ukraine on today's Ukraine Peace and Security Consultation.",
+      "claim": "本日行われたウクライナの平和と安全保障に関する協議について、EU、E5、NATO、ウクライナによる声明。",
       "insight": "EU理事会の一次情報（国際・外交／セキュリティ・欧州・政策）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
       "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
       "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/04/statement-by-the-eu-e5-nato-and-ukraine-on-today-s-ukraine-peace-and-security-consultation",
@@ -1190,8 +1190,8 @@ export default {
         68,
         87
       ],
-      "publishedAt": "2026-12-06",
-      "eventDate": "2026-12-06",
+      "publishedAt": "2026-12-07",
+      "eventDate": "2026-12-07",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1238,8 +1238,8 @@ export default {
         68,
         87
       ],
-      "publishedAt": "2026-12-06",
-      "eventDate": "2026-12-06",
+      "publishedAt": "2026-12-07",
+      "eventDate": "2026-12-07",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1292,8 +1292,8 @@ export default {
         68,
         87
       ],
-      "publishedAt": "2026-12-06",
-      "eventDate": "2026-12-06",
+      "publishedAt": "2026-12-07",
+      "eventDate": "2026-12-07",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1339,7 +1339,7 @@ export default {
       "fit": [
         45,
         68,
-        93
+        92
       ],
       "publishedAt": "2026-12-04",
       "eventDate": "2026-12-04",
@@ -1365,6 +1365,102 @@ export default {
       "original_title": "Journal of the International Centre for Trade Union Rights"
     },
     {
+      "id": "world-b55a68814c",
+      "topics": [
+        "world"
+      ],
+      "tags": [
+        "国連",
+        "国際情勢"
+      ],
+      "subfield": "国際・外交",
+      "kind": "org",
+      "publisher": "国連ニュース",
+      "grade": "B",
+      "selection_mode": "explore",
+      "title": "致命的な戦闘によりコンゴ民主共和国のエボラ対応が狂う",
+      "claim": "コンゴ民主共和国（DRC）東部で暴力行為が激化し、エボラ出血熱のブンディブギョウイルス発生への対応が頓挫している中、救援ドライバー2人が夜間の襲撃で武装グループに殺害された。",
+      "insight": "国連ニュースの一次情報（国際・外交／国連・国際情勢）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
+      "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168941",
+      "excerpt": "Two aid drivers were killed by armed groups in overnight attacks amid a rash of escalating violence in the eastern Democratic Republic of the Congo (DRC) that i",
+      "fit": [
+        45,
+        68,
+        86
+      ],
+      "publishedAt": "2026-12-06",
+      "eventDate": "2026-12-06",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 74,
+        "severity": 72,
+        "urgency": 71
+      },
+      "evidence": [
+        {
+          "publisher": "国連ニュース",
+          "url": "https://news.un.org/feed/view/en/story/2026/12/1168941",
+          "result": "support"
+        }
+      ],
+      "background": "世界・政策領域（国際・外交）における国連ニュースの公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
+      "watch_metrics": [
+        "国連ニュースによる続報・公式ドキュメント更新",
+        "国連に関する他機関・競合の反応"
+      ],
+      "original_title": "Deadly fighting derails Ebola response in DR Congo"
+    },
+    {
+      "id": "world-d7de5ed037",
+      "topics": [
+        "world"
+      ],
+      "tags": [
+        "国連",
+        "国際情勢"
+      ],
+      "subfield": "デジタル政策",
+      "kind": "org",
+      "publisher": "国連ニュース",
+      "grade": "B",
+      "selection_mode": "explore",
+      "title": "インドネシア：HIV治療普及率が50％近く急増",
+      "claim": "保健省のデータによると、インドネシアではHIV治療普及率が2023年末の45％から2026年10月には66％に増加しており、これは現在さらに数万人が救命サービスを受けられることを意味している",
+      "insight": "国連ニュースの一次情報（デジタル政策／国連・国際情勢）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
+      "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168940",
+      "excerpt": "Indonesia has increased HIV treatment coverage from 45 per cent at the end of 2023 to 66 per cent in October 2026, according to Ministry of Health data, meaning",
+      "fit": [
+        45,
+        68,
+        85
+      ],
+      "publishedAt": "2026-12-05",
+      "eventDate": "2026-12-05",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 72,
+        "severity": 70,
+        "urgency": 69
+      },
+      "evidence": [
+        {
+          "publisher": "国連ニュース",
+          "url": "https://news.un.org/feed/view/en/story/2026/12/1168940",
+          "result": "support"
+        }
+      ],
+      "background": "世界・政策領域（デジタル政策）における国連ニュースの公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
+      "watch_metrics": [
+        "国連ニュースによる続報・公式ドキュメント更新",
+        "国連に関する他機関・競合の反応"
+      ],
+      "original_title": "Indonesia: HIV treatment coverage jumps by nearly 50%"
+    },
+    {
       "id": "world-c5cef90c73",
       "topics": [
         "world"
@@ -1376,7 +1472,7 @@ export default {
       "subfield": "気候・防災",
       "kind": "org",
       "publisher": "国連防災機関（UNDRR）",
-      "grade": "B",
+      "grade": "C",
       "selection_mode": "explore",
       "title": "ウォッチャーズ",
       "claim": "Watchers.news は、測定可能な物理プロセスをカバーする、自然および宇宙環境の危険に焦点を当てた専門の監視およびレポート サービスです。",
@@ -1387,16 +1483,16 @@ export default {
       "fit": [
         45,
         68,
-        86
+        85
       ],
       "publishedAt": "2026-12-05",
       "eventDate": "2026-12-05",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 74,
-        "severity": 72,
-        "urgency": 71
+        "reach": 68,
+        "severity": 66,
+        "urgency": 65
       },
       "evidence": [
         {
@@ -1411,102 +1507,6 @@ export default {
         "防災・気候に関する他機関・競合の反応"
       ],
       "original_title": "The Watchers"
-    },
-    {
-      "id": "world-6d2fbdb45a",
-      "topics": [
-        "world"
-      ],
-      "tags": [
-        "防災・気候",
-        "国連"
-      ],
-      "subfield": "国際・外交",
-      "kind": "org",
-      "publisher": "国連防災機関（UNDRR）",
-      "grade": "B",
-      "selection_mode": "explore",
-      "title": "メドスケープ",
-      "claim": "Medscape は世界中の医師や医療専門家に向けたサイトであり、最新の医療ニュースや専門家の視点を提供しています。重要なポイントオブケアの薬剤および疾患情報。および関連する専門家",
-      "insight": "国連防災機関（UNDRR）の一次情報（国際・外交／防災・気候・国連）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
-      "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
-      "url": "https://www.undrr.org/organization/medscape",
-      "excerpt": "Medscape is a destination for physicians and healthcare professionals worldwide, offering the latest medical news and expert perspectives; essential point-of-ca",
-      "fit": [
-        45,
-        68,
-        86
-      ],
-      "publishedAt": "2026-12-05",
-      "eventDate": "2026-12-05",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 72,
-        "severity": 70,
-        "urgency": 69
-      },
-      "evidence": [
-        {
-          "publisher": "国連防災機関（UNDRR）",
-          "url": "https://www.undrr.org/organization/medscape",
-          "result": "support"
-        }
-      ],
-      "background": "世界・政策領域（国際・外交）における国連防災機関（UNDRR）の公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
-      "watch_metrics": [
-        "国連防災機関（UNDRR）による続報・公式ドキュメント更新",
-        "防災・気候に関する他機関・競合の反応"
-      ],
-      "original_title": "Medscape"
-    },
-    {
-      "id": "world-7c3c5ede16",
-      "topics": [
-        "world"
-      ],
-      "tags": [
-        "国連",
-        "国際情勢"
-      ],
-      "subfield": "国際・外交",
-      "kind": "org",
-      "publisher": "国連ニュース",
-      "grade": "C",
-      "selection_mode": "explore",
-      "title": "「規模が足りない」：国連食糧機関、8,000万人が自給自足で食料を生産でき…",
-      "claim": "イエメンのタイズ州ジャバル・ハバシで農家で5人の子供の母親であるアジマ・サディクさんは、家族が受けた支援のおかげで「より多くの食料を生産し、より多くの収入を得て、季節ごとに再び植えることができる」と語った。",
-      "insight": "国連ニュースの一次情報（国際・外交／国連・国際情勢）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
-      "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1168936",
-      "excerpt": "Azimah Sadiq, a farmer and mother of five in Jabal Habashi, in Yemen’s Taiz, says the support her family has received means they now “produce more food, earn mo",
-      "fit": [
-        45,
-        68,
-        85
-      ],
-      "publishedAt": "2026-12-04",
-      "eventDate": "2026-12-04",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 68,
-        "severity": 66,
-        "urgency": 65
-      },
-      "evidence": [
-        {
-          "publisher": "国連ニュース",
-          "url": "https://news.un.org/feed/view/en/story/2026/12/1168936",
-          "result": "support"
-        }
-      ],
-      "background": "世界・政策領域（国際・外交）における国連ニュースの公開情報。自動収集パイプラインにより探索枠（未知・重要）として選出されました。",
-      "watch_metrics": [
-        "国連ニュースによる続報・公式ドキュメント更新",
-        "国連に関する他機関・競合の反応"
-      ],
-      "original_title": "‘We’re short of scale’: UN food agency seeks nearly $3 billion to help 80 million people produce their own food"
     },
     {
       "id": "world-8cc1c4d691",
@@ -1524,7 +1524,7 @@ export default {
       "grade": "C",
       "selection_mode": "interest",
       "title": "EU日程：2026 年 12 月 7 日の雇用社会政策審議会",
-      "claim": "Main agenda items, approximate timing, public sessions and press opportunities.",
+      "claim": "主な議題、おおよその日程、公開セッション、報道関係者向け機会。",
       "insight": "EU理事会の一次情報（国際・外交／欧州・規制・政策・政策）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。",
       "limit": "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
       "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/04/media-advisory-employment-and-social-policy-council-of-7-december-2026",
@@ -1534,8 +1534,8 @@ export default {
         68,
         87
       ],
-      "publishedAt": "2026-12-06",
-      "eventDate": "2026-12-06",
+      "publishedAt": "2026-12-07",
+      "eventDate": "2026-12-07",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
