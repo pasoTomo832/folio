@@ -712,8 +712,20 @@ test("v1.1 features: themes, pager dots, Watch reminders, English coach, swipe c
   assert.equal(classifyCardSwipe({ dx: -40, dy: 80, dt: 200, startX: 200, viewportWidth: 390 }), null);
 
   // 0ms cross-workspace search
+  // Use a fixed fixture document: the daily edition rotates stories, so the
+  // search test must not depend on a specific story being in today's edition.
   const rawEdition = JSON.parse(await readFile(new URL("../dist/data/edition.json", import.meta.url), "utf8"));
-  const hitsFed = searchWorkspace("FedNow", { documents: rawEdition.documents, savedItems: [], courses, topicLabels: topics });
+  const fedNowDoc = {
+    id: "fixture-fednow",
+    topics: ["economy"],
+    subfield: "決済",
+    publisher: "米FRB",
+    title: "米FRB、FedNow即時決済を拡大",
+    claim: "FedNowによる即時決済の参加機関が増えた。",
+    tags: ["決済"],
+    terms: [{ term: "FedNow", definition: "米FRBが運営する即時決済インフラ" }],
+  };
+  const hitsFed = searchWorkspace("FedNow", { documents: [fedNowDoc], savedItems: [], courses, topicLabels: topics });
   assert.ok(hitsFed.some(h => h.type === "story"));
   assert.ok(hitsFed.some(h => h.type === "term"));
   const hitsDark = searchWorkspace("ダーク", { documents: rawEdition.documents, savedItems: [], courses, topicLabels: topics });
