@@ -2,8 +2,15 @@ name: Daily Folio Edition
 
 on:
   schedule:
-    # 毎日 06:30 JST (21:30 UTC)
-    - cron: "30 21 * * *"
+    # GitHubのscheduleは数時間遅れることがあるため、早い時刻から複数回
+    # 起動を試みる。最初に起動したジョブが06:20 JSTまで待ってから生成し、
+    # 後続の起動は当日のeditionが既にあるため何もせず終了する。
+    # 02:47 / 03:47 / 04:47 / 05:47 / 06:27 JST
+    - cron: "47 17 * * *"
+    - cron: "47 18 * * *"
+    - cron: "47 19 * * *"
+    - cron: "47 20 * * *"
+    - cron: "27 21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,27 +25,70 @@ concurrency:
 jobs:
   build-edition:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     outputs:
       updated: ${{ steps.commit.outputs.updated }}
+      skipped: ${{ steps.gate.outputs.skipped }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Wait until 06:20 JST and skip if today's edition exists
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from datetime import datetime, timedelta, timezone
+
+          jst = timezone(timedelta(hours=9))
+          now = datetime.now(jst)
+          today = now.strftime("%Y-%m-%d")
+          skipped = "false"
+
+          if os.environ.get("EVENT_NAME") == "schedule":
+              try:
+                  with open("dist/data/edition.json", encoding="utf-8") as f:
+                      issue = json.load(f).get("issueDate")
+              except Exception:
+                  issue = None
+              if issue == today:
+                  print(f"Today's edition ({today}) already exists. Skipping.")
+                  skipped = "true"
+              else:
+                  target = now.replace(hour=6, minute=20, second=0, microsecond=0)
+                  wait = (target - now).total_seconds()
+                  if 0 < wait <= 4 * 3600:
+                      print(f"Waiting {int(wait)}s until 06:20 JST to build {today} edition.")
+                      time.sleep(wait)
+                  elif wait > 4 * 3600:
+                      print("Too early to wait; skipping this attempt.")
+                      skipped = "true"
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"skipped={skipped}\n")
+          PY
+
       - name: Setup Node.js
+        if: steps.gate.outputs.skipped != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Build daily 30-story edition
+        if: steps.gate.outputs.skipped != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/build-edition.mjs
 
       - name: Run tests
+        if: steps.gate.outputs.skipped != 'true'
         run: node --test
 
       - name: Commit and push updated edition
         id: commit
+        if: steps.gate.outputs.skipped != 'true'
         run: |
           if git diff --quiet dist/data/edition.json dist/fallback.mjs dist/data/archive && [ -z "$(git ls-files --others --exclude-standard dist/data/archive)" ]; then
             echo "No changes to edition files."
@@ -55,7 +105,7 @@ jobs:
 
   deploy-pages:
     needs: build-edition
-    if: ${{ needs.build-edition.outputs.updated == 'true' || github.event_name == 'workflow_dispatch' }}
+    if: ${{ needs.build-edition.outputs.skipped != 'true' && (needs.build-edition.outputs.updated == 'true' || github.event_name == 'workflow_dispatch') }}
     permissions:
       contents: read
       pages: write

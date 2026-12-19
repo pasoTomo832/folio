@@ -1,5 +1,5 @@
-const cacheName = "folio-shell-pwa-v9";
-const paths = ["./","./index.html","./manifest.webmanifest","./style.css","./icon.svg","./icon-192.png","./icon-512.png","./app.mjs","./offline.mjs","./edition.mjs","./features.mjs","./sync.mjs","./papers.mjs","./model.mjs","./discovery.mjs","./notebook.mjs","./data/edition.json","./data/archive/index.json"];
+const cacheName = "folio-shell-pwa-v10";
+const paths = ["./","./index.html","./manifest.webmanifest","./style.css","./icon.svg","./icon-192.png","./icon-512.png","./app.mjs","./offline.mjs","./edition.mjs","./features.mjs","./sync.mjs","./papers.mjs","./model.mjs","./discovery.mjs","./notebook.mjs","./fallback.mjs","./data/edition.json","./data/archive/index.json"];
 const urls = paths.map(path => new URL(path, self.registration.scope).href);
 const indexUrl = new URL("./index.html", self.registration.scope).href;
 const editionUrl = new URL("./data/edition.json", self.registration.scope).href;
