@@ -138,7 +138,7 @@ export function parseFeedXml(xmlText, source, issueDate = jstDate()) {
     items.push({
       title: title.slice(0, 180),
       url,
-      summary: summary.slice(0, 320),
+      summary: summary.slice(0, 600),
       publishedAt,
       topic: source.topic,
       kind: source.kind,
@@ -327,9 +327,9 @@ export async function translateTextToJa(text, fetchImpl = fetch) {
   return clean;
 }
 
-export const MAX_NEWS_TITLE_LEN = 38;
-export const MAX_PAPER_TITLE_LEN = 46;
-export const MAX_CLAIM_LEN = 110;
+export const MAX_NEWS_TITLE_LEN = 80;
+export const MAX_PAPER_TITLE_LEN = 100;
+export const MAX_CLAIM_LEN = 240;
 
 export function truncateClean(text, maxLen) {
   const s = String(text || "").replace(/\s+/g, " ").trim();
@@ -465,10 +465,16 @@ export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
 
 const KIND_IMPORTANCE = { government: 16, ir: 15, org: 13, engineering: 12, research: 11, code: 10, press: 8, civil: 8 };
 
+export const MAX_STORY_AGE_DAYS = 2;
+export const RELAXED_STORY_AGE_DAYS = 3;
+export const MAX_PER_PUBLISHER = 2;
+
 export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, options = {}) {
   const perTopic = options.perTopic ?? 10;
   const interestRatio = options.interestRatio ?? 0.7;
   const issueDate = options.issueDate ?? jstDate();
+  const excludeUrls = new Set((options.excludeUrls || []).map(u => normalizeCandidateUrl(u)).filter(Boolean));
+  const excludeTitleKeys = new Set((options.excludeTitles || []).map(normalizeTitleKey).filter(Boolean));
   const blocked = new Set((profile.blocked_sources || []).map(s => String(s).toLowerCase()));
   const topicW = profile.topic_weights || {};
   const subfieldW = profile.subfield_weights || {};
@@ -478,13 +484,19 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
   const enriched = dedupeCandidates(candidates)
     .filter(item => Object.hasOwn(topics, item.topic))
     .filter(item => !blocked.has(String(item.publisher || "").toLowerCase()))
+    .filter(item => !excludeUrls.has(normalizeCandidateUrl(item.url)))
+    .filter(item => !excludeTitleKeys.has(normalizeTitleKey(item.title)))
     .map(item => {
       const subfield = item.subfield || inferSubfield(item.title, item.summary || "", item.topic);
       const tags = Array.isArray(item.tags) && item.tags.length ? item.tags.slice(0, 4) : inferTags(item.title, item.summary || "", item.baseTags);
       const daysOld = Math.max(0, Math.min(30, Math.round((Date.parse(issueDate) - Date.parse(item.publishedAt || issueDate)) / 86400000) || 0));
-      const recencyBonus = Math.max(0, 14 - daysOld);
+      const recencyBonus = Math.max(0, 30 - daysOld * 12);
       const primaryBonus = KIND_IMPORTANCE[item.kind] ?? 8;
-      const knownSignal = (subfieldW[subfield] || 0) + (sourceW[item.publisher] || 0) + tags.reduce((sum, t) => sum + (tagW[t] || 0), 0);
+      // Cap stacked weights so one publisher cannot win on profile overlap alone:
+      // the strongest single signal counts fully, the rest only weakly.
+      const signals = [subfieldW[subfield] || 0, sourceW[item.publisher] || 0, ...tags.map(t => tagW[t] || 0)]
+        .sort((a, b) => b - a);
+      const knownSignal = Math.min(3, (signals[0] || 0) + 0.25 * signals.slice(1).reduce((s, v) => s + Math.max(0, v), 0));
       const topicSignal = topicW[item.topic] || 0;
       const interestScore = 50 + (knownSignal + topicSignal) * 8 + recencyBonus;
       const importanceScore = 60 + primaryBonus + recencyBonus + (tags.includes("経済安保") || tags.includes("半導体") || tags.includes("金融政策") ? 5 : 0);
@@ -495,7 +507,14 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
   const summaryByTopic = {};
 
   for (const topic of Object.keys(topics)) {
-    const pool = enriched.filter(item => item.topic === topic);
+    const topicPool = enriched.filter(item => item.topic === topic);
+    let pool = topicPool.filter(item => item.daysOld <= MAX_STORY_AGE_DAYS);
+    let relaxed = false;
+    if (pool.length < perTopic) {
+      pool = topicPool.filter(item => item.daysOld <= RELAXED_STORY_AGE_DAYS);
+      relaxed = pool.some(item => item.daysOld > MAX_STORY_AGE_DAYS);
+    }
+    pool = pool.map(item => ({ ...item, freshness_relaxed: item.daysOld > MAX_STORY_AGE_DAYS }));
     const targetCount = Math.min(perTopic, pool.length);
     const interestTarget = targetCount >= 2 ? Math.round(targetCount * interestRatio) : targetCount;
     const exploreTarget = targetCount - interestTarget;
@@ -504,7 +523,7 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
     const pickedInterest = [];
     const usedIds = new Set();
     const sourceCap = new Map();
-    const maxPerSource = 4;
+    const maxPerSource = MAX_PER_PUBLISHER;
 
     const tryPick = (list, target, dest, mode, enforceCap) => {
       for (const item of list) {
@@ -519,7 +538,9 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
     };
 
     tryPick(byInterest, interestTarget, pickedInterest, "interest", true);
-    tryPick(byInterest, interestTarget, pickedInterest, "interest", false);
+    if (pickedInterest.length < interestTarget && byInterest.every(item => usedIds.has(item.url) || (sourceCap.get(item.publisher) || 0) >= maxPerSource)) {
+      tryPick(byInterest, interestTarget, pickedInterest, "interest", false);
+    }
 
     const remaining = pool.filter(item => !usedIds.has(item.url));
     const byExplore = [...remaining].sort((a, b) =>
@@ -529,7 +550,9 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
     );
     const pickedExplore = [];
     tryPick(byExplore, exploreTarget, pickedExplore, "explore", true);
-    tryPick(byExplore, exploreTarget, pickedExplore, "explore", false);
+    if (pickedExplore.length < exploreTarget && byExplore.every(item => usedIds.has(item.url) || (sourceCap.get(item.publisher) || 0) >= maxPerSource)) {
+      tryPick(byExplore, exploreTarget, pickedExplore, "explore", false);
+    }
 
     const merged = [];
     let iIdx = 0;
@@ -541,6 +564,7 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
 
     summaryByTopic[topic] = {
       candidates: pool.length,
+      relaxedFreshness: relaxed,
       selected: merged.length,
       interest: pickedInterest.length,
       explore: pickedExplore.length,
@@ -629,7 +653,7 @@ export function toEditionDocument(item, issueDate = jstDate()) {
   const urgency = clamp(72 + Math.max(0, 14 - (item.daysOld || 0)));
   const grade = severity >= 86 ? "S" : severity >= 78 ? "A" : severity >= 70 ? "B" : "C";
   const claim = item.summary && item.summary.length >= 24
-    ? item.summary.slice(0, 220)
+    ? item.summary.slice(0, 400)
     : `${item.publisher}による一次発表・公開資料：「${item.title}」。`;
   const pubDate = /^\d{4}-\d{2}-\d{2}$/.test(item.publishedAt || "") ? item.publishedAt : issueDate;
   const dayDiff = (Date.parse(issueDate) - Date.parse(pubDate)) / 86400000;
@@ -695,7 +719,7 @@ async function fetchSource(source, issueDate, fetchImpl = fetch) {
     return rows.slice(0, 20).filter(x => /^\d{4}\.\d{4,5}$/.test(x.paper?.id || "")).map(x => ({
       title: String(x.paper.title || "").replace(/\s+/g, " ").trim(),
       url: `https://arxiv.org/abs/${x.paper.id}`,
-      summary: String(x.paper.summary || "").replace(/\s+/g, " ").trim().slice(0, 320),
+      summary: String(x.paper.summary || "").replace(/\s+/g, " ").trim().slice(0, 600),
       publishedAt: parseDateToJst(x.paper.publishedAt, issueDate),
       topic: source.topic,
       kind: source.kind,
@@ -714,7 +738,7 @@ async function fetchSource(source, issueDate, fetchImpl = fetch) {
       .map(x => ({
         title: String(x.display_title).replace(/\s+/g, " ").trim().slice(0, 180),
         url: x.url || x.pdfurl,
-        summary: String(x.abstracts?.["cdata!"] || x.subsc || x.docty || "").replace(/\s+/g, " ").trim().slice(0, 320),
+        summary: String(x.abstracts?.["cdata!"] || x.subsc || x.docty || "").replace(/\s+/g, " ").trim().slice(0, 600),
         publishedAt: parseDateToJst((x.docdt || "").slice(0, 10), issueDate),
         topic: source.topic,
         kind: source.kind,
@@ -805,7 +829,22 @@ export async function buildEdition({
     }
   });
 
-  const { selected, summaryByTopic } = selectEditionStories(candidates, profile, { perTopic, issueDate });
+  const excludeUrls = [];
+  const excludeTitles = [];
+  try {
+    const archiveFiles = (await readdir(ARCHIVE_DIR_PATH)).filter(name => /^\d{4}-\d{2}-\d{2}\.json$/.test(name) && !name.startsWith(issueDate));
+    for (const file of archiveFiles) {
+      try {
+        const past = JSON.parse(await readFile(path.join(ARCHIVE_DIR_PATH, file), "utf8"));
+        for (const doc of past.documents || []) {
+          if (doc.url) excludeUrls.push(doc.url);
+          if (doc.original_title) excludeTitles.push(doc.original_title);
+          if (doc.title) excludeTitles.push(doc.title);
+        }
+      } catch { /* ignore unreadable archive file */ }
+    }
+  } catch { /* no archive yet */ }
+  const { selected, summaryByTopic } = selectEditionStories(candidates, profile, { perTopic, issueDate, excludeUrls, excludeTitles });
   let documents = selected.map(item => toEditionDocument(item, issueDate));
   if (translate && documents.length) {
     documents = await localizeDocuments(documents, { fetchImpl });
@@ -813,7 +852,7 @@ export async function buildEdition({
   documents = assignRelativeGrades(documents);
   const edition = {
     issueDate,
-    source_bias_note: `自動収集・日本語要約版（成功ソース ${succeededSources.length}/${sources.length}）。数値・条件の詳細は必ず原文リンクで確認してください。`,
+    source_bias_note: `自動収集・日本語要約版（成功ソース ${succeededSources.length}/${sources.length}）。原則48時間以内の記事のみ掲載${Object.values(summaryByTopic).some(s => s.relaxedFreshness) ? "（一部トピックは候補不足のため72時間まで緩和）" : ""}。数値・条件の詳細は必ず原文リンクで確認してください。`,
     documents,
   };
 

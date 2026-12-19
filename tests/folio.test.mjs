@@ -410,7 +410,7 @@ test("build-edition.mjs parses RSS/Atom XML, deduplicates, and selects 30 storie
         publishedAt: "2026-12-03",
         topic,
         kind,
-        publisher: i <= 8 ? `Preferred-${topic}-${i % 3}` : `Novel-${topic}-${i % 3}`,
+        publisher: i <= 8 ? `Preferred-${topic}-${i}` : `Novel-${topic}-${i}`,
         tags: i <= 8 ? ["半導体", "エージェント"] : ["新規領域"],
         subfield: i <= 8 ? "エージェント" : "未開拓分野",
       });
@@ -496,7 +496,8 @@ test("build-edition.mjs parses RSS/Atom XML, deduplicates, and selects 30 storie
 
 test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy checks pass", async () => {
   const sw = await readFile(new URL("../dist/sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const cacheName = "folio-shell-pwa-v9";/);
+  assert.match(sw, /const cacheName = "folio-shell-pwa-v10";/);
+  assert.match(sw, /\.\/fallback\.mjs/);
   assert.match(sw, /new Request\(matchUrl,/);
   assert.match(sw, /SKIP_WAITING/);
   assert.match(sw, /self\.registration\.scope/);
@@ -575,7 +576,9 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
   const ciYml = await readFile(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
   assert.match(ciYml, /node --test/);
   const dailyYml = await readFile(new URL("../.github/workflows/daily-edition.yml", import.meta.url), "utf8");
-  assert.match(dailyYml, /30 21 \* \* \*/);
+  assert.match(dailyYml, /47 17 \* \* \*/);
+  assert.match(dailyYml, /27 21 \* \* \*/);
+  assert.match(dailyYml, /06:20 JST/);
   assert.match(dailyYml, /node scripts\/build-edition\.mjs/);
   assert.match(dailyYml, /deploy-pages\.yml/);
   const pagesYml = await readFile(new URL("../.github/workflows/deploy-pages.yml", import.meta.url), "utf8");
@@ -605,6 +608,45 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
     const content = await readFile(new URL(rel, import.meta.url), "utf8");
     assert.equal(personalPathPattern.test(content), false, `Personal path or private ID leaked in ${rel}`);
   }
+});
+
+
+test("phase0: freshness gate, publisher cap, archive exclusion, and no headline truncation", () => {
+  const mk = (i, publisher, publishedAt, extra = {}) => ({
+    title: `Fresh story ${publisher} ${i}`,
+    url: `https://example.org/${publisher}/${i}`,
+    summary: "A sufficiently detailed summary for selection testing purposes.",
+    publishedAt, topic: "tech", kind: "ir", publisher,
+    tags: ["半導体", "エージェント"], subfield: "エージェント", ...extra,
+  });
+  const profile = {
+    topic_weights: { tech: 1, economy: 1, world: 1 },
+    subfield_weights: { "エージェント": 2 },
+    tag_weights: { "半導体": 2, "エージェント": 2 },
+    source_weights: { NVIDIA: 1 },
+    blocked_sources: [],
+  };
+  const candidates = [
+    // Old NVIDIA stories must not beat fresh ones on stacked weights.
+    mk(1, "NVIDIA", "2026-12-10"), mk(2, "NVIDIA", "2026-12-11"), mk(3, "NVIDIA", "2026-12-12"),
+    // Fresh NVIDIA stories: publisher cap allows at most 2.
+    mk(4, "NVIDIA", "2026-12-19"), mk(5, "NVIDIA", "2026-12-19"), mk(6, "NVIDIA", "2026-12-19"), mk(7, "NVIDIA", "2026-12-19"),
+    ...Array.from({ length: 10 }, (_, i) => mk(i + 1, `Fresh-${i + 1}`, "2026-12-19")),
+    // Already published in a past edition: excluded.
+    mk(99, "Fresh-99", "2026-12-19", { url: "https://example.org/already-published" }),
+  ];
+  const { selected } = selectEditionStories(candidates, profile, {
+    perTopic: 10, issueDate: "2026-12-19",
+    excludeUrls: ["https://example.org/already-published"],
+  });
+  const tech = selected.filter(s => s.topic === "tech");
+  assert.equal(tech.length, 10);
+  assert.ok(tech.every(s => s.daysOld <= 2), "all stories within freshness gate");
+  assert.ok(tech.filter(s => s.publisher === "NVIDIA").length <= 2, "publisher cap");
+  assert.equal(tech.some(s => s.url.includes("already-published")), false);
+
+  const longTitle = "Perplexity Computer は NVIDIA の高速化コンピューティングと Nemotron オープンモデルで生産性を高める";
+  assert.equal(formatHeadline(longTitle, { kind: "ir" }), longTitle);
 });
 
 test("v1.1 features: themes, pager dots, Watch reminders, English coach, swipe classifier, 0ms search, and archive pruning", async () => {
