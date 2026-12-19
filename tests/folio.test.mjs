@@ -612,8 +612,10 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
 
 
 test("phase0: freshness gate, publisher cap, archive exclusion, and no headline truncation", () => {
+    const subjects = ["quantum compilers", "harbor logistics", "glacier sensors", "orchard robotics", "telescope arrays", "battery recycling", "submarine cables", "volcano monitoring", "textile automation", "wetland restoration", "satellite navigation", "fusion diagnostics", "coral mapping", "railway signaling", "drought forecasting", "protein folding", "urban transit", "wildfire detection"];
+  let subjectIndex = 0;
   const mk = (i, publisher, publishedAt, extra = {}) => ({
-    title: `Fresh story ${publisher} ${i}`,
+    title: `${publisher} announces ${subjects[subjectIndex++ % subjects.length]} program ${i}`,
     url: `https://example.org/${publisher}/${i}`,
     summary: "A sufficiently detailed summary for selection testing purposes.",
     publishedAt, topic: "tech", kind: "ir", publisher,
