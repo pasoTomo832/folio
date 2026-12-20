@@ -365,10 +365,12 @@ export const MAX_CLAIM_LEN = 360;
 export function truncateClean(text, maxLen) {
   const s = String(text || "").replace(/\s+/g, " ").trim();
   if (s.length <= maxLen) return s;
-  const slice = s.slice(0, maxLen - 1);
-  const breakAt = Math.max(slice.lastIndexOf("。"), slice.lastIndexOf("、"), slice.lastIndexOf("："), slice.lastIndexOf(" "), slice.lastIndexOf("・"));
+  const slice = s.slice(0, maxLen);
+  const sentenceEnd = Math.max(slice.lastIndexOf("。"), slice.lastIndexOf(". "), slice.lastIndexOf("！"), slice.lastIndexOf("？"));
+  if (sentenceEnd >= Math.floor(maxLen * 0.4)) return slice.slice(0, sentenceEnd + 1).trim();
+  const breakAt = Math.max(slice.lastIndexOf("、"), slice.lastIndexOf("："), slice.lastIndexOf(" "), slice.lastIndexOf("・"));
   const cut = breakAt >= Math.floor(maxLen * 0.6) ? slice.slice(0, breakAt) : slice;
-  return cut.replace(/[、：:・\-\s]+$/, "") + "…";
+  return cut.replace(/[、：:・\-\s]+$/, "") + "。";
 }
 
 export function formatHeadline(rawTitle, doc = {}) {
@@ -583,6 +585,8 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
     const pickedInterest = [];
     const usedIds = new Set();
     const sourceCap = new Map();
+    const regionCap = new Map();
+    const regionOf = item => (item.tags || []).find(t => ["欧州", "米国経済", "米国", "日本", "日本経済", "中東", "アジア"].includes(t)) || "";
     const maxPerSource = MAX_PER_PUBLISHER;
 
     const tryPick = (list, target, dest, mode, enforceCap) => {
@@ -591,8 +595,11 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
         if (usedIds.has(item.url)) continue;
         const count = sourceCap.get(item.publisher) || 0;
         if (enforceCap && count >= maxPerSource) continue;
+        const region = regionOf(item);
+        if (enforceCap && region && (regionCap.get(region) || 0) >= 4) continue;
         usedIds.add(item.url);
         sourceCap.set(item.publisher, count + 1);
+        if (region) regionCap.set(region, (regionCap.get(region) || 0) + 1);
         dest.push({ ...item, selection_mode: mode });
       }
     };
@@ -667,7 +674,7 @@ export function assignRelativeGrades(documents) {
       .map((doc, idx) => ({ doc, idx, obj: objectiveImpactScore(doc) }))
       .sort((a, b) => b.obj - a.obj || ((b.doc.scores?.severity || 0) - (a.doc.scores?.severity || 0)) || a.idx - b.idx);
 
-    const sCount = n >= 8 ? 2 : (n >= 1 ? 1 : 0);
+    const sCount = Math.min(n >= 8 ? 2 : 1, ranked.filter(e => e.obj >= 82).length);
     const aCount = n >= 4 ? Math.max(1, Math.round(n * 0.3)) : (n >= 2 ? 1 : 0);
     const bCount = n >= 4 ? Math.max(1, Math.round(n * 0.3)) : (n >= 3 ? 1 : 0);
 
@@ -930,7 +937,13 @@ export async function buildEdition({
     await updateEditionArchive(edition);
   }
 
-  return { edition, candidatesCount: candidates.length, summaryByTopic, succeededSources, failedSources };
+  const quality = {
+    boilerplate: documents.filter(d => /自動収集|選出されました/.test(`${d.background} ${d.insight} ${d.limit}`)).length,
+    ellipsis: documents.filter(d => /…/.test(`${d.title} ${d.claim}`)).length,
+    sGrade: documents.filter(d => d.grade === "S").length,
+    maxPublisher: Math.max(0, ...Object.values(documents.reduce((m, d) => (m[d.publisher] = (m[d.publisher] || 0) + 1, m), {}))),
+  };
+  return { edition, candidatesCount: candidates.length, summaryByTopic, succeededSources, failedSources, quality };
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
@@ -942,6 +955,7 @@ if (isMain) {
     for (const [topic, stats] of Object.entries(report.summaryByTopic)) {
       console.log(`  - ${topic} (${topics[topic]}): ${stats.selected} stories (interest ${stats.interest} / explore ${stats.explore}, candidates ${stats.candidates})`);
     }
+    console.log(`Quality: boilerplate=${report.quality.boilerplate} ellipsis=${report.quality.ellipsis} S=${report.quality.sGrade} maxPublisher=${report.quality.maxPublisher}`);
     console.log(`Succeeded sources (${report.succeededSources.length}): ${report.succeededSources.map(s => `${s.name}(${s.count})`).join(", ")}`);
     if (report.failedSources.length) {
       console.log(`Failed sources (${report.failedSources.length}):`);
