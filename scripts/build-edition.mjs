@@ -480,15 +480,26 @@ export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
       const isFallbackClaim = doc.claim === fallbackClaim;
       const needsTitle = !isJapaneseText(doc.title);
       const needsClaim = !isFallbackClaim && !isJapaneseText(doc.claim);
-      if (!needsTitle && !needsClaim) {
+      // No-LLM fallback: fill claim/background from the primary-source excerpt
+      // itself (first sentences = what happened, next sentences = background)
+      // instead of leaving English excerpts and identical template lines.
+      const sentences = String(doc.excerpt || "").replace(/\s+/g, " ").trim()
+        .split(/(?<=[.!?。])\s+/).filter(s => s.length > 20);
+      const claimSource = isFallbackClaim && sentences.length ? sentences.slice(0, 2).join(" ") : null;
+      const bgSource = sentences.length > 2
+        ? sentences.slice(2, 5).join(" ")
+        : (doc.background && !isJapaneseText(doc.background) && doc.background.length >= 40 ? doc.background : null);
+      if (!needsTitle && !needsClaim && !claimSource && !bgSource) {
         return { ...doc, title: formatHeadline(doc.title, doc), claim: formatClaim(doc.claim, doc.title, doc) };
       }
-      const [jaTitle, jaClaim] = await Promise.all([
+      const [jaTitle, jaClaim, jaBackground] = await Promise.all([
         needsTitle ? translateTextToJa(doc.title, fetchImpl) : Promise.resolve(doc.title),
-        needsClaim ? translateTextToJa(doc.claim, fetchImpl) : Promise.resolve(doc.claim),
+        claimSource ? translateTextToJa(claimSource.slice(0, 600), fetchImpl)
+          : needsClaim ? translateTextToJa(doc.claim, fetchImpl) : Promise.resolve(doc.claim),
+        bgSource ? translateTextToJa(bgSource.slice(0, 700), fetchImpl) : Promise.resolve(null),
       ]);
       const finalTitle = formatHeadline(jaTitle || doc.title, doc);
-      const rawFinalClaim = isFallbackClaim
+      const rawFinalClaim = isFallbackClaim && !(jaClaim && isJapaneseText(jaClaim))
         ? `${doc.publisher}の公式公開資料。背景と詳細は原文リンクから一次確認できます。`
         : (jaClaim || doc.claim);
       const finalClaim = formatClaim(rawFinalClaim, finalTitle, doc);
@@ -497,6 +508,7 @@ export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
         ...(needsTitle && finalTitle !== origTitle ? { original_title: origTitle } : {}),
         title: finalTitle,
         claim: finalClaim,
+        ...(jaBackground && isJapaneseText(jaBackground) ? { background: truncateClean(jaBackground, 340) } : {}),
       };
     }));
     localized.push(...done);
