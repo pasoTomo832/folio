@@ -167,9 +167,9 @@ export function parseFeedXml(xmlText, source, issueDate = jstDate()) {
     const publishedAt = parseDateToJst(dateRaw, issueDate);
     if (!title || !url || !isSupportedLanguage(title)) continue;
     items.push({
-      title: title.slice(0, 180),
+      title: title.replace(/…+/g, "").replace(/\.\.\./g, "。").slice(0, 180),
       url,
-      summary: stripByline(summary).slice(0, 1500),
+      summary: stripByline(summary).replace(/…+/g, "").slice(0, 1500),
       publishedAt,
       topic: source.topic,
       kind: source.kind,
@@ -719,7 +719,7 @@ export function toEditionDocument(item, issueDate = jstDate()) {
   const urgency = clamp(72 + Math.max(0, 14 - (item.daysOld || 0)));
   const grade = severity >= 86 ? "S" : severity >= 78 ? "A" : severity >= 70 ? "B" : "C";
   const claim = item.summary && item.summary.length >= 24
-    ? item.summary.slice(0, 400)
+    ? truncateClean(item.summary, 220)
     : `${item.publisher}による一次発表・公開資料：「${item.title}」。`;
   const pubDate = /^\d{4}-\d{2}-\d{2}$/.test(item.publishedAt || "") ? item.publishedAt : issueDate;
   const dayDiff = (Date.parse(issueDate) - Date.parse(pubDate)) / 86400000;
@@ -740,7 +740,7 @@ export function toEditionDocument(item, issueDate = jstDate()) {
     insight: `${item.subfield}（${item.tags.join("・")}）の動きとして、${item.publisher}の発表内容が今後の前提をどう変えるかが焦点です。`,
     limit: "続報で数値・条件の確定内容を確認する必要があります。",
     url: item.url,
-    excerpt: item.summary ? stripByline(item.summary).slice(0, 1200) : item.title,
+    excerpt: item.summary ? truncateClean(stripByline(item.summary), 1200) : item.title,
     fit: [
       item.topic === "tech" ? clamp(item.interestScore + 15) : 45,
       item.kind === "research" ? 85 : 68,
@@ -754,7 +754,7 @@ export function toEditionDocument(item, issueDate = jstDate()) {
     evidence: [
       { publisher: item.publisher, url: item.url, result: "support" },
     ],
-    background: item.summary && item.summary.length >= 40 ? item.summary.slice(0, 340) : `${item.subfield}をめぐる${item.publisher}の最新の動きです。`,
+    background: item.summary && item.summary.length >= 40 ? truncateClean(item.summary, 340) : `${item.subfield}をめぐる${item.publisher}の最新の動きです。`,
     ...(terms.length ? { terms } : {}),
     watch_metrics: [
       `${item.publisher}による続報・公式ドキュメント更新`,
