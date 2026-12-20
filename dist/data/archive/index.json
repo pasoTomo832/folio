@@ -1,7 +1,12 @@
 {
-  "updated_at": "2026-12-20T13:39:28.263Z",
+  "updated_at": "2026-12-20T19:34:48.355Z",
   "max_days": 14,
   "editions": [
+    {
+      "issueDate": "2026-12-21",
+      "count": 30,
+      "file": "2026-12-21.json"
+    },
     {
       "issueDate": "2026-12-20",
       "count": 30,
