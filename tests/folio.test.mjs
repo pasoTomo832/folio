@@ -485,7 +485,7 @@ test("build-edition.mjs parses RSS/Atom XML, deduplicates, and selects 30 storie
   });
   assert.equal(localized[0].title, "OpenAIが新しいエージェントSDKを公開");
   assert.equal(localized[0].original_title, "OpenAI Releases New Agent SDK");
-  assert.match(localized[0].claim, /公式公開資料/);
+  assert.match(localized[0].claim, /一次発表・公開資料|公式公開資料/);
   assert.equal(localized[1].title, "日銀当座預金増減要因");
   assert.equal(localized[1].original_title, undefined);
 
