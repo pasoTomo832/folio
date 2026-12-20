@@ -1460,3 +1460,8 @@ kbd {
 @media (max-width: 26rem) {
   .brand-role, .brand-divider { display: none; }
 }
+
+/* Fixed card height: no layout jump between pages */
+.news-card { height: 13.5rem; display: flex; flex-direction: column; overflow: hidden; }
+.news-card .card-claim { flex: 1 1 auto; overflow: hidden; }
+@media (max-width: 640px) { .news-card { height: 12rem; } }

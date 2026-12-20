@@ -570,9 +570,9 @@ function inspectTabBody(r, tab) {
       <h3>確定事実</h3><p>${html(d.claim)}</p>
       ${d.original_title && d.original_title !== d.title ? `<small class="original-title">原題：${html(d.original_title)}</small>` : ""}
       ${misconceptions.length ? `<h3>よくある誤解の否定</h3><ul class="misconceptions">${misconceptions.map(m => `<li>${html(m)}</li>`).join("")}</ul>` : ""}
-      <h3>判定の根拠</h3>
+      ${rev || (d.limit && !/続報で数値・条件の確定内容を確認する必要があります/.test(d.limit)) ? `<h3>判定の根拠・未確認点</h3>
       ${rev ? `<p>検証した主張　${html(rev.claim)}</p><p>資料庫の判定　${html(rev.reason)}</p>${rev.evidence ? `<a href="${html(rev.evidence)}" rel="noopener noreferrer" target="_blank">記録した根拠</a>` : ""}` : ""}
-      <p>${html(r.verdict === "hold" ? "設定した独立資料数を満たしていません。" : "")}${html(d.limit)}</p>
+      <p>${html(r.verdict === "hold" ? "設定した独立資料数を満たしていません。" : "")}${html(d.limit || "")}</p>` : ""}
       ${r.source_excerpt ? `<blockquote>${html(r.source_excerpt)}</blockquote>` : ""}
       <h3>出典リンク</h3>
       <p><a href="${html(d.url)}" target="_blank" rel="noopener noreferrer">${html(d.publisher)}で原文を読む</a></p>
@@ -594,8 +594,7 @@ function inspectTabBody(r, tab) {
       <h3>前提知識・背景</h3>
       <p>${d.background ? html(d.background) : "この記事には背景解説が登録されていません。"}</p>
       ${d.formula ? `<h3>構造式</h3><div class="formula-box"><code>${html(d.formula)}</code></div>` : ""}
-      <h3>専門用語</h3>
-      ${terms.length ? `<dl class="terms-dl">${terms.map(t => `<dt>${html(t.term)}</dt><dd>${html(t.definition)}</dd>`).join("")}</dl>` : "<p>この記事に抽出された専門用語はありません。</p>"}
+      ${terms.length ? `<h3>専門用語</h3><dl class="terms-dl">${terms.map(t => `<dt>${html(t.term)}</dt><dd>${html(t.definition)}</dd>`).join("")}</dl>` : ""}
     </div>`;
   }
   if (tab === "impact") {
@@ -604,8 +603,7 @@ function inspectTabBody(r, tab) {
     return `<div ${panelAttrs}>
       ${analysis.length ? `<h3>構造分析</h3><ul class="analysis-list">${analysis.map(a => `<li><strong>${html(a.label)}</strong>：${html(a.text)}</li>`).join("")}</ul>` : ""}
       ${scenarios.length ? `<h3>今後のシナリオ</h3><div class="table-scroll"><table><thead><tr><th scope="col">区分</th><th scope="col">条件・展開</th></tr></thead><tbody>${scenarios.map(s => `<tr><th><span class="scenario-tag scenario-${html(s.type)}">${html(s.type)}</span></th><td>${html(s.condition)}</td></tr>`).join("")}</tbody></table></div>` : ""}
-      <h3>あなたへの影響・示唆</h3>
-      <p>${html(d.insight || "記載なし")}</p>
+      ${d.insight && !/の動きとして、.+の発表内容が今後の前提をどう変えるかが焦点です/.test(d.insight) ? `<h3>あなたへの影響・示唆</h3><p>${html(d.insight)}</p>` : ""}
       <small>個人影響度 ${r.personal_score} / 100 · 社会影響度 ${r.impact_score} / 100（編集評価）</small>
     </div>`;
   }
