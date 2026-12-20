@@ -546,13 +546,11 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
       assert.ok(d.title.length <= limit, `Title too long in ${d.id}: ${d.title.length} > ${limit}`);
       assert.ok(d.claim.length <= MAX_CLAIM_LEN, `Claim too long in ${d.id}: ${d.claim.length} > ${MAX_CLAIM_LEN}`);
     }
-    assert.equal(counts.S, 2, `Expected 2 S-grade stories in ${t}`);
-    assert.equal(counts.A, 3, `Expected 3 A-grade stories in ${t}`);
-    assert.equal(counts.B, 3, `Expected 3 B-grade stories in ${t}`);
-    assert.equal(counts.C, 2, `Expected 2 C-grade stories in ${t}`);
+    assert.ok(counts.S <= 2, `Expected at most 2 S-grade stories in ${t} (absolute grade, zero allowed)`);
+    assert.equal(counts.S + counts.A + counts.B + counts.C, docs.length, `Grades must cover all stories in ${t}`);
   }
   const css = await readFile(new URL("../dist/style.css", import.meta.url), "utf8");
-  assert.match(css, /\.news-list \.news-card h2 button\{[^}]*-webkit-line-clamp:2/);
+  assert.doesNotMatch(css, /-webkit-line-clamp/);
   assert.match(css, /grid-template-rows:\s*auto auto auto 1fr auto auto/);
 
   const agents = await readFile(new URL("../AGENTS.md", import.meta.url), "utf8");
