@@ -418,7 +418,7 @@ export async function translateWithGemini(docs, fetchImpl = fetch) {
       '出力は JSON 配列 [{"idx":0,"title":"...","claim":"...","background":"...","insight":"...","limit":"...","watch":["...","..."]}] のみとしてください。',
       JSON.stringify(targets),
     ].join("\n");
-    const res = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", {
+    const res = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
       method: "POST",
       credentials: "omit",
       referrerPolicy: "no-referrer",
@@ -427,9 +427,9 @@ export async function translateWithGemini(docs, fetchImpl = fetch) {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: { responseMimeType: "application/json" },
       }),
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(60000),
     });
-    if (!res.ok) return null;
+    if (!res.ok) { console.error(`Gemini editorial layer failed: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`); return null; }
     const body = await res.json();
     const raw = body?.candidates?.[0]?.content?.parts?.[0]?.text || "";
     const parsed = JSON.parse(raw);
@@ -451,14 +451,24 @@ export async function translateWithGemini(docs, fetchImpl = fetch) {
         watch_metrics: Array.isArray(tr.watch) && tr.watch.length ? tr.watch.slice(0, 3).map(String) : doc.watch_metrics,
       };
     });
-  } catch {
+  } catch (err) {
+    console.error(`Gemini editorial layer error: ${err.message}`);
     return null;
   }
 }
 
 export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
-  const geminiResult = await translateWithGemini(docs, fetchImpl);
-  if (geminiResult) return geminiResult;
+  if (process.env.GEMINI_API_KEY) {
+    const edited = [];
+    let ok = true;
+    for (let i = 0; i < docs.length; i += 6) {
+      const part = await translateWithGemini(docs.slice(i, i + 6), fetchImpl);
+      if (!part) { ok = false; break; }
+      edited.push(...part);
+    }
+    if (ok && edited.length === docs.length) return edited;
+    console.error("Gemini editorial layer unavailable; falling back to translation.");
+  }
 
   const localized = [];
   // Process in small batches of 5 to avoid rate limiting
