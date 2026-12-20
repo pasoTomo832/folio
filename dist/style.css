@@ -664,6 +664,7 @@ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
 .reader-dialog {
   color: var(--ink);
   width: min(42rem, calc(100vw - 1.5rem));
+  height: min(85dvh, 52rem);
   max-height: 85dvh;
   border: 1px solid #d9d0e1;
   border-radius: .8rem;

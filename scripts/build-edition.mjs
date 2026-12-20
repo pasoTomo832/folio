@@ -89,6 +89,13 @@ export function decodeEntities(text) {
     })[name] || " ");
 }
 
+export function stripByline(text) {
+  return String(text || "")
+    .replace(/^By\s+[A-Z][\w.'-]+(?:\s+[A-Z][\w.'-]+){0,3}(?:,\s*[A-Z][\w.'-]+(?:\s+[A-Z][\w.'-]+){0,3})+(?:,?\s+and\s+[A-Z][\w.'-]+(?:\s+[A-Z][\w.'-]+){0,3})?\s+/, "")
+    .replace(/^[\p{L} .'-]+(?:、[\p{L} .'-]+){3,}著\s*/u, "")
+    .trim();
+}
+
 export function stripHtml(text) {
   return decodeEntities(text)
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
@@ -162,7 +169,7 @@ export function parseFeedXml(xmlText, source, issueDate = jstDate()) {
     items.push({
       title: title.slice(0, 180),
       url,
-      summary: summary.slice(0, 1500),
+      summary: stripByline(summary).slice(0, 1500),
       publishedAt,
       topic: source.topic,
       kind: source.kind,
@@ -353,7 +360,7 @@ export async function translateTextToJa(text, fetchImpl = fetch) {
 
 export const MAX_NEWS_TITLE_LEN = 80;
 export const MAX_PAPER_TITLE_LEN = 100;
-export const MAX_CLAIM_LEN = 240;
+export const MAX_CLAIM_LEN = 360;
 
 export function truncateClean(text, maxLen) {
   const s = String(text || "").replace(/\s+/g, " ").trim();
@@ -726,7 +733,7 @@ export function toEditionDocument(item, issueDate = jstDate()) {
     insight: `${item.subfield}（${item.tags.join("・")}）の動きとして、${item.publisher}の発表内容が今後の前提をどう変えるかが焦点です。`,
     limit: "続報で数値・条件の確定内容を確認する必要があります。",
     url: item.url,
-    excerpt: item.summary ? item.summary.slice(0, 1200) : item.title,
+    excerpt: item.summary ? stripByline(item.summary).slice(0, 1200) : item.title,
     fit: [
       item.topic === "tech" ? clamp(item.interestScore + 15) : 45,
       item.kind === "research" ? 85 : 68,
