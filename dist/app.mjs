@@ -383,7 +383,7 @@ document.addEventListener("click", event => {
 function latestPanel(topic) {
   const data = discoveryCache.get(topic);
   const offlineHint = !navigator.onLine ? '<p class="field-hint">現在オフラインのため取得できません。オンライン復帰後に再実行してください。</p>' : "";
-  return `<div class="discovery"><button class="button" type="button" data-discover="${topic}" ${(!navigator.onLine || fetching.has(topic)) ? "disabled" : ""}>${fetching.has(topic) ? "取得中…" : "新着候補を取得"}</button>${offlineHint}
+  return `<div class="discovery"><button class="button" type="button" data-discover="${topic}" ${(!navigator.onLine || fetching.has(topic)) ? "disabled" : ""}>${fetching.has(topic) ? "取得中" : "新着候補を取得"}</button>${offlineHint}
   ${data && !data.loading ? `<p role="status">候補 ${data.items.length} 件（未検証）${data.failed.length ? " ／ 取得不可: " + html(data.failed.join("・")) : ""}</p>
   ${data.items.length ? data.items.map((x, i) => `<div class="candidate"><small>${html(x.source)} · ${html(x.date)}</small><a href="${html(x.url)}" rel="noopener noreferrer" target="_blank">${html(x.title)}</a><button type="button" data-candidate="${i}">資料庫へ</button></div>`).join("") : '<p class="empty">直近72時間の新着候補は見つかりませんでした。</p>'}` : ""}</div>`;
 }
@@ -709,7 +709,7 @@ function remindersPanelHtml() {
 
 function archivePanelHtml() {
   if (archiveLoading && !archiveEditionsCache.length) {
-    return '<p class="empty">バックナンバー一覧を読み込み中…</p>';
+    return '<p class="empty">バックナンバー一覧を読み込み中</p>';
   }
   const rows = archiveEditionsCache.length
     ? archiveEditionsCache
@@ -760,7 +760,7 @@ function collectLocalSyncSnapshot() {
 
 function syncPanelHtml() {
   if (syncState.loading) {
-    return '<p class="empty">同期URLとQRコードを生成中…</p>';
+    return '<p class="empty">同期URLとQRコードを生成中</p>';
   }
   if (syncState.error) {
     return `<p class="form-error" role="alert">${html(syncState.error)}</p>`;
@@ -949,7 +949,7 @@ function showPanel(kind, triggerBtn, { preserveScroll = false, tab = "" } = {}) 
     if (kindChanged) { searchQuery = ""; searchActiveIdx = 0; }
     const resultsHtml = renderSearchResultsHtml(searchQuery);
     const activeOpt = searchResultsCache.length ? ` aria-activedescendant="search-opt-${searchActiveIdx}"` : "";
-    body = `<div class="search-palette"><label class="sr-only" for="search-palette-input">記事・用語・資料庫・論文・コマンドを検索</label><input type="search" id="search-palette-input" role="combobox" aria-expanded="true" aria-controls="search-palette-results"${activeOpt} value="${html(searchQuery)}" placeholder="キーワードを入力（記事・用語・資料庫・論文・テーマ…）" autocomplete="off"><div id="search-palette-results">${resultsHtml}</div><small class="search-hint">↑↓ で選択 · Enter で移動 · Esc で閉じる</small></div>`;
+    body = `<div class="search-palette"><label class="sr-only" for="search-palette-input">記事・用語・資料庫・論文・コマンドを検索</label><input type="search" id="search-palette-input" role="combobox" aria-expanded="true" aria-controls="search-palette-results"${activeOpt} value="${html(searchQuery)}" placeholder="キーワードを入力（記事・用語・資料庫・論文・テーマ）" autocomplete="off"><div id="search-palette-results">${resultsHtml}</div><small class="search-hint">↑↓ で選択 · Enter で移動 · Esc で閉じる</small></div>`;
   } else if (kind === "reminders") {
     title = "Watch 指標のふりかえり";
     body = remindersPanelHtml();
