@@ -47,6 +47,30 @@ export const SOURCES = [
   { id: "un-news", name: "UN News", topic: "world", kind: "org", publisher: "国連ニュース", type: "rss", url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", baseTags: ["国連", "国際情勢"] },
   { id: "undrr-rss", name: "UNDRR", topic: "world", kind: "org", publisher: "国連防災機関（UNDRR）", type: "rss", url: "https://www.undrr.org/rss.xml", baseTags: ["防災・気候", "国連"] },
   { id: "wb-world", name: "世界銀行（国際政策）", topic: "world", kind: "org", publisher: "世界銀行", type: "worldbank", url: "https://search.worldbank.org/api/v2/wds?format=json&rows=20&srt=docdt&order=desc&qterm=global+trade+policy+climate+governance", baseTags: ["貿易・政策", "国際機関"] },
+  { id: "ms-research", name: "Microsoft Research", topic: "tech", kind: "research", publisher: "Microsoft Research", type: "rss", url: "https://www.microsoft.com/en-us/research/feed/", baseTags: ["AI研究", "開発基盤"] },
+  { id: "google-research", name: "Google Research", topic: "tech", kind: "research", publisher: "Google Research", type: "rss", url: "https://research.google/blog/rss/", baseTags: ["AI研究", "モデル"] },
+  { id: "apple-ml", name: "Apple Machine Learning", topic: "tech", kind: "research", publisher: "Apple ML", type: "rss", url: "https://machinelearning.apple.com/rss.xml", baseTags: ["AI研究", "オンデバイス"] },
+  { id: "aws-blog", name: "AWS Blog", topic: "tech", kind: "engineering", publisher: "AWS", type: "rss", url: "https://aws.amazon.com/blogs/aws/feed/", baseTags: ["クラウド", "インフラ"] },
+  { id: "cloudflare-blog", name: "Cloudflare Blog", topic: "tech", kind: "engineering", publisher: "Cloudflare", type: "rss", url: "https://blog.cloudflare.com/rss/", baseTags: ["インフラ", "セキュリティ"] },
+  { id: "netflix-tech", name: "Netflix TechBlog", topic: "tech", kind: "engineering", publisher: "Netflix", type: "rss", url: "https://netflixtechblog.com/feed", baseTags: ["ソフトウェア", "インフラ"] },
+  { id: "mit-news", name: "MIT News", topic: "tech", kind: "research", publisher: "MIT News", type: "rss", url: "https://news.mit.edu/rss/feed", baseTags: ["研究", "科学"] },
+  { id: "digital-jp", name: "デジタル庁", topic: "tech", kind: "government", publisher: "デジタル庁", type: "rss", url: "https://www.digital.go.jp/rss/news.xml", baseTags: ["政策", "日本"] },
+  { id: "bis", name: "BIS", topic: "economy", kind: "org", publisher: "国際決済銀行（BIS）", type: "rss", url: "https://www.bis.org/doclist/all_pressrels.rss", baseTags: ["金融政策", "国際機関"] },
+  { id: "bls", name: "BLS", topic: "economy", kind: "government", publisher: "米労働統計局（BLS）", type: "rss", url: "https://www.bls.gov/feed/bls_latest.rss", baseTags: ["物価", "雇用"] },
+  { id: "bbc-business", name: "BBC Business", topic: "economy", kind: "press", publisher: "BBC", type: "rss", url: "https://feeds.bbci.co.uk/news/business/rss.xml", baseTags: ["市場・経営", "国際経済"] },
+  { id: "guardian-business", name: "Guardian Business", topic: "economy", kind: "press", publisher: "Guardian", type: "rss", url: "https://www.theguardian.com/business/rss", baseTags: ["市場・経営", "欧州"] },
+  { id: "cnbc", name: "CNBC", topic: "economy", kind: "press", publisher: "CNBC", type: "rss", url: "https://www.cnbc.com/id/100003114/device/rss/rss.html", baseTags: ["市場・経営", "米国経済"] },
+  { id: "marketwatch", name: "MarketWatch", topic: "economy", kind: "press", publisher: "MarketWatch", type: "rss", url: "https://feeds.content.dowjones.io/public/rss/mw_topstories", baseTags: ["市場・経営", "米国経済"] },
+  { id: "ft", name: "Financial Times", topic: "economy", kind: "press", publisher: "FT", type: "rss", url: "https://www.ft.com/rss/home", baseTags: ["市場・経営", "国際経済"] },
+  { id: "wsj-world", name: "WSJ World News", topic: "world", kind: "press", publisher: "WSJ", type: "rss", url: "https://feeds.a.dj.com/rss/RSSWorldNews.xml", baseTags: ["国際情勢", "米国"] },
+  { id: "bbc-world", name: "BBC World", topic: "world", kind: "press", publisher: "BBC", type: "rss", url: "https://feeds.bbci.co.uk/news/world/rss.xml", baseTags: ["国際情勢"] },
+  { id: "guardian-world", name: "Guardian World", topic: "world", kind: "press", publisher: "Guardian", type: "rss", url: "https://www.theguardian.com/world/rss", baseTags: ["国際情勢", "欧州"] },
+  { id: "aljazeera", name: "Al Jazeera", topic: "world", kind: "press", publisher: "Al Jazeera", type: "rss", url: "https://www.aljazeera.com/xml/rss/all.xml", baseTags: ["国際情勢", "中東"] },
+  { id: "dw-world", name: "DW World", topic: "world", kind: "press", publisher: "DW", type: "rss", url: "https://rss.dw.com/rdf/rss-en-world", baseTags: ["国際情勢", "欧州"] },
+  { id: "nhk", name: "NHKニュース", topic: "world", kind: "press", publisher: "NHK", type: "rss", url: "https://www.nhk.or.jp/rss/news/cat0.xml", baseTags: ["日本", "国際情勢"] },
+  { id: "who", name: "WHO", topic: "world", kind: "org", publisher: "WHO", type: "rss", url: "https://www.who.int/rss-feeds/news-english.xml", baseTags: ["保健", "国際機関"] },
+  { id: "nasa", name: "NASA", topic: "world", kind: "government", publisher: "NASA", type: "rss", url: "https://www.nasa.gov/rss/dyn/breaking_news.rss", baseTags: ["宇宙", "科学"] },
+  { id: "wto", name: "WTO", topic: "world", kind: "org", publisher: "WTO", type: "rss", url: "https://www.wto.org/library/rss/latest_news_e.xml", baseTags: ["貿易・政策", "国際機関"] },
 ];
 
 export function decodeEntities(text) {
@@ -138,7 +162,7 @@ export function parseFeedXml(xmlText, source, issueDate = jstDate()) {
     items.push({
       title: title.slice(0, 180),
       url,
-      summary: summary.slice(0, 600),
+      summary: summary.slice(0, 1500),
       publishedAt,
       topic: source.topic,
       kind: source.kind,
@@ -379,16 +403,19 @@ export function formatClaim(rawClaim, title = "", doc = {}) {
 export async function translateWithGemini(docs, fetchImpl = fetch) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
-  const targets = docs.map((d, idx) => ({ idx, kind: d.kind, publisher: d.publisher, title: d.title, claim: d.claim })).filter(t => !isJapaneseText(t.title) || !isJapaneseText(t.claim));
+  const targets = docs.map((d, idx) => ({ idx, kind: d.kind, publisher: d.publisher, title: d.title, claim: d.claim, excerpt: (d.excerpt || "").slice(0, 1200) }));
   if (!targets.length) return docs;
   try {
     const prompt = [
-      "以下の一次情報ニュース一覧の title と claim を日本語に編集してください。",
+      "あなたは朝刊の編集者です。以下の記事一覧を、読者が原文を開かなくても要点・背景・影響まで把握できる日本語の朝刊記事に編集してください。入力の claim / excerpt は一次資料・報道の本文抜粋です。そこに書かれていない事実・数値を invent しないでください。",
       "ルール:",
-      `- kind === "research"（論文）: 正確な論文内容が伝わる簡潔な日本語タイトル（${MAX_PAPER_TITLE_LEN}文字以内）。`,
-      `- kind !== "research"（ニュース・公式発表）: 原文タイトルの直訳は禁止。読者が一目で「何が変わるのか・なぜ注目すべきか」を掴み興味を持てるキレのある日本語見出し（24〜${MAX_NEWS_TITLE_LEN}文字以内）に書き換えること。`,
-      `- claim: 見出しの単なる繰り返しを避け、具体的な事実・背景・影響が完結した1〜2文（60〜${MAX_CLAIM_LEN}文字以内）にまとめること。`,
-      '出力は JSON 配列 [{"idx":0,"title":"...","claim":"..."}] のみとしてください。',
+      `- title: 釣りタイトル禁止。ただし読者が「これは読むべきだ」と分かる具体性のある見出しにする。誰が・何を・どう変えたか、数値や固有名詞があれば入れる。直訳調・官僚調（〜について、〜に関するお知らせ）は避ける。24〜${MAX_NEWS_TITLE_LEN}文字。論文は内容が伝わる簡潔な題（${MAX_PAPER_TITLE_LEN}文字以内）。`,
+      "- claim: 確定事実。何が起きたか・決まったかを具体的な数値・日付・対象を含めて2〜3文（120〜300文字）。見出しの繰り返し禁止。",
+      "- background: 背景・概念。この出来事がなぜ今起きたか、前提となる経緯や用語の意味を2〜3文（120〜300文字）。「自動収集」「選出されました」のような制作過程の説明は絶対に書かない。",
+      "- insight: なぜ重要か。読者の仕事・投資・生活・理解にどう関わるか、次に何が変わりうるかを2文（80〜200文字）。当たり前の一般論禁止。",
+      "- limit: 未確認点・注意点。この記事だけでは分からないこと、続報で確認すべき点を1文。なければ「現時点で大きな未確認点はない」と書く。",
+      "- watch: 次に見る指標・出来事を2つ、短い名詞句で。",
+      '出力は JSON 配列 [{"idx":0,"title":"...","claim":"...","background":"...","insight":"...","limit":"...","watch":["...","..."]}] のみとしてください。',
       JSON.stringify(targets),
     ].join("\n");
     const res = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", {
@@ -412,12 +439,16 @@ export async function translateWithGemini(docs, fetchImpl = fetch) {
       const tr = byIdx.get(idx);
       if (!tr) return { ...doc, title: formatHeadline(doc.title, doc), claim: formatClaim(doc.claim, doc.title, doc) };
       const title = formatHeadline(typeof tr.title === "string" && tr.title.trim() ? tr.title.trim() : doc.title, doc);
-      const claim = formatClaim(typeof tr.claim === "string" && tr.claim.trim() ? tr.claim.trim() : doc.claim, title, doc);
+      const pick = (v, fallback, max) => (typeof v === "string" && v.trim() ? truncateClean(v.trim(), max) : fallback);
       return {
         ...doc,
         original_title: !isJapaneseText(doc.title) ? doc.title : doc.original_title,
         title,
-        claim,
+        claim: pick(tr.claim, formatClaim(doc.claim, title, doc), 320),
+        background: pick(tr.background, doc.background, 340),
+        insight: pick(tr.insight, doc.insight, 240),
+        limit: pick(tr.limit, doc.limit, 160),
+        watch_metrics: Array.isArray(tr.watch) && tr.watch.length ? tr.watch.slice(0, 3).map(String) : doc.watch_metrics,
       };
     });
   } catch {
@@ -538,9 +569,6 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
     };
 
     tryPick(byInterest, interestTarget, pickedInterest, "interest", true);
-    if (pickedInterest.length < interestTarget && byInterest.every(item => usedIds.has(item.url) || (sourceCap.get(item.publisher) || 0) >= maxPerSource)) {
-      tryPick(byInterest, interestTarget, pickedInterest, "interest", false);
-    }
 
     const remaining = pool.filter(item => !usedIds.has(item.url));
     const byExplore = [...remaining].sort((a, b) =>
@@ -550,8 +578,10 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
     );
     const pickedExplore = [];
     tryPick(byExplore, exploreTarget, pickedExplore, "explore", true);
-    if (pickedExplore.length < exploreTarget && byExplore.every(item => usedIds.has(item.url) || (sourceCap.get(item.publisher) || 0) >= maxPerSource)) {
-      tryPick(byExplore, exploreTarget, pickedExplore, "explore", false);
+    // Fill any shortfall from the full pool, still respecting the publisher cap:
+    // diversity beats hitting exactly perTopic stories.
+    if (pickedInterest.length + pickedExplore.length < targetCount) {
+      tryPick(byInterest, targetCount - pickedExplore.length, pickedInterest, "interest", true);
     }
 
     const merged = [];
@@ -608,7 +638,7 @@ export function assignRelativeGrades(documents) {
       .map((doc, idx) => ({ doc, idx, obj: objectiveImpactScore(doc) }))
       .sort((a, b) => b.obj - a.obj || ((b.doc.scores?.severity || 0) - (a.doc.scores?.severity || 0)) || a.idx - b.idx);
 
-    const sCount = n >= 5 ? Math.max(1, Math.round(n * 0.2)) : (n >= 1 ? 1 : 0);
+    const sCount = n >= 8 ? 2 : (n >= 1 ? 1 : 0);
     const aCount = n >= 4 ? Math.max(1, Math.round(n * 0.3)) : (n >= 2 ? 1 : 0);
     const bCount = n >= 4 ? Math.max(1, Math.round(n * 0.3)) : (n >= 3 ? 1 : 0);
 
@@ -617,7 +647,7 @@ export function assignRelativeGrades(documents) {
       let baseScore = 64;
       if (rankIdx < sCount) {
         grade = "S";
-        baseScore = 92 - rankIdx * 3;
+        baseScore = 97 - rankIdx * 2;
       } else if (rankIdx < sCount + aCount) {
         grade = "A";
         baseScore = 83 - (rankIdx - sCount) * 2;
@@ -671,10 +701,10 @@ export function toEditionDocument(item, issueDate = jstDate()) {
     selection_mode: item.selection_mode || "interest",
     title: item.title,
     claim,
-    insight: `${item.publisher}の一次情報（${item.subfield}／${item.tags.join("・")}）。原文と発表日を確認し、関連トピックの継続追跡に活用できます。`,
-    limit: "自動収集・日本語要約された一次ソースです。数値・条件・背景の詳細は必ず原文リンクで確認してください。",
+    insight: `${item.subfield}（${item.tags.join("・")}）の動きとして、${item.publisher}の発表内容が今後の前提をどう変えるかが焦点です。`,
+    limit: "続報で数値・条件の確定内容を確認する必要があります。",
     url: item.url,
-    excerpt: item.summary ? item.summary.slice(0, 160) : item.title,
+    excerpt: item.summary ? item.summary.slice(0, 1200) : item.title,
     fit: [
       item.topic === "tech" ? clamp(item.interestScore + 15) : 45,
       item.kind === "research" ? 85 : 68,
@@ -688,7 +718,7 @@ export function toEditionDocument(item, issueDate = jstDate()) {
     evidence: [
       { publisher: item.publisher, url: item.url, result: "support" },
     ],
-    background: `${topics[item.topic]}領域（${item.subfield}）における${item.publisher}の公開情報。自動収集パイプラインにより${item.selection_mode === "explore" ? "探索枠（未知・重要）" : "関心枠"}として選出されました。`,
+    background: item.summary && item.summary.length >= 40 ? item.summary.slice(0, 340) : `${item.subfield}をめぐる${item.publisher}の最新の動きです。`,
     ...(terms.length ? { terms } : {}),
     watch_metrics: [
       `${item.publisher}による続報・公式ドキュメント更新`,
@@ -852,7 +882,7 @@ export async function buildEdition({
   documents = assignRelativeGrades(documents);
   const edition = {
     issueDate,
-    source_bias_note: `自動収集・日本語要約版（成功ソース ${succeededSources.length}/${sources.length}）。原則48時間以内の記事のみ掲載${Object.values(summaryByTopic).some(s => s.relaxedFreshness) ? "（一部トピックは候補不足のため72時間まで緩和）" : ""}。数値・条件の詳細は必ず原文リンクで確認してください。`,
+    source_bias_note: `自動収集・日本語要約版（成功ソース ${succeededSources.length}/${sources.length}）。原則48時間以内の記事のみ掲載${Object.values(summaryByTopic).some(s => s.relaxedFreshness) ? "（一部トピックは候補不足のため72時間まで緩和）" : ""}。各記事の要点・背景・重要性は一次資料と報道の本文をもとに編集しています。数値の最終確認は原文リンクでどうぞ。`,
     documents,
   };
 

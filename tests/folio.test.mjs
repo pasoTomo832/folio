@@ -612,7 +612,7 @@ test("PWA manifest, PNG icons, sw.js cache, docs, workflows, and public privacy 
 
 
 test("phase0: freshness gate, publisher cap, archive exclusion, and no headline truncation", () => {
-    const subjects = ["quantum compilers", "harbor logistics", "glacier sensors", "orchard robotics", "telescope arrays", "battery recycling", "submarine cables", "volcano monitoring", "textile automation", "wetland restoration", "satellite navigation", "fusion diagnostics", "coral mapping", "railway signaling", "drought forecasting", "protein folding", "urban transit", "wildfire detection"];
+  const subjects = ["quantum compilers", "harbor logistics", "glacier sensors", "orchard robotics", "telescope arrays", "battery recycling", "submarine cables", "volcano monitoring", "textile automation", "wetland restoration", "satellite navigation", "fusion diagnostics", "coral mapping", "railway signaling", "drought forecasting", "protein folding", "urban transit", "wildfire detection"];
   let subjectIndex = 0;
   const mk = (i, publisher, publishedAt, extra = {}) => ({
     title: `${publisher} announces ${subjects[subjectIndex++ % subjects.length]} program ${i}`,
@@ -1013,4 +1013,20 @@ test("v1.2 features: serverless URL/QR sync (with full QR decoder round-trip), P
   assert.equal(getObsidianAutoExport(store), true);
   setObsidianAutoExport(false, store);
   assert.equal(getObsidianAutoExport(store), false);
+});
+
+test("phase1-2: broad sources, strict publisher cap, no boilerplate detail text", async () => {
+  const { SOURCES } = await import("../scripts/build-edition.mjs");
+  assert.ok(SOURCES.length >= 40, `expected 40+ sources, got ${SOURCES.length}`);
+  for (const topic of ["tech", "economy", "world"]) {
+    assert.ok(SOURCES.filter(s => s.topic === topic).length >= 10, `${topic} needs 10+ sources`);
+  }
+  const doc = toEditionDocument({
+    title: "Test announcement", url: "https://example.org/x", summary: "A detailed summary that explains the background and the concrete numbers involved in this announcement for readers.",
+    publishedAt: "2026-12-20", topic: "tech", kind: "engineering", publisher: "Example",
+    tags: ["AI基盤"], subfield: "基盤・運用", interestScore: 80, importanceScore: 80, daysOld: 0,
+  }, "2026-12-20");
+  assert.equal(doc.background.includes("自動収集"), false);
+  assert.equal(doc.insight.includes("原文と発表日を確認"), false);
+  assert.equal(doc.limit.includes("自動収集"), false);
 });
