@@ -15,7 +15,7 @@
       "subfield": "ソフトウェア",
       "kind": "engineering",
       "publisher": "OpenAI",
-      "grade": "S",
+      "grade": "A",
       "selection_mode": "interest",
       "title": "ChatGPT でインテリジェント UI を構築した方法",
       "claim": "OpenAI が新しい応答形式、サーバー側コンパイラー、クライアント ランタイム、プラットフォーム ネイティブ レンダラーを使用して、ChatGPT でインテリジェント UI を構築した方法を学びましょう。",
@@ -33,9 +33,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 98,
-        "severity": 97,
-        "urgency": 96
+        "reach": 85,
+        "severity": 83,
+        "urgency": 82
       },
       "evidence": [
         {
@@ -65,7 +65,7 @@
       "subfield": "モデル・研究",
       "kind": "government",
       "publisher": "デジタル庁",
-      "grade": "S",
+      "grade": "A",
       "selection_mode": "interest",
       "title": "アナログ規制見直しを進めるダイアローグ「RegTech ミート」11月の開催実績に資料を掲載しました",
       "claim": "アナログ規制見直しを進めるダイアローグ「RegTech ミート」11月の開催実績に資料を掲載しました",
@@ -83,9 +83,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 97,
-        "severity": 95,
-        "urgency": 94
+        "reach": 83,
+        "severity": 81,
+        "urgency": 80
       },
       "evidence": [
         {
@@ -130,9 +130,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 85,
-        "severity": 83,
-        "urgency": 82
+        "reach": 81,
+        "severity": 79,
+        "urgency": 78
       },
       "evidence": [
         {
@@ -159,10 +159,10 @@
       "subfield": "モデル・研究",
       "kind": "research",
       "publisher": "Hugging Face / arXiv",
-      "grade": "A",
+      "grade": "B",
       "selection_mode": "explore",
       "title": "PhyState：RGBから物理学に基づく4D潜在世界モデルへ",
-      "claim": "PhyStateは、RGBから物理学に基づいた4Dの未来を予測するワールドモデルです。PhyStateは、ピクセルを予測するのではなく、物体が3D空間のどこに位置するか、どのくらいの速さで移動するか、いつ衝突するかを予測します。私たちの主なアイデアは、4D知覚のために事前訓練された視覚エンコーダーからコンパクトな潜在空間を構築し、それを転がして多様な未来を生成することです。予測された潜在変数から、以下をデコードします。",
+      "claim": "PhyStateは、RGBから物理学に基づいた4Dの未来を予測するワールドモデルです。PhyStateは、ピクセルを予測するのではなく、物体が3D空間のどこに位置するか、どのくらいの速さで移動するか、いつ衝突するかを予測します。",
       "insight": "モデル・研究（論文・AI研究）の動きとして、Hugging Face / arXivの発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
       "url": "https://arxiv.org/abs/2612.28870",
@@ -177,9 +177,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 83,
-        "severity": 81,
-        "urgency": 80
+        "reach": 76,
+        "severity": 74,
+        "urgency": 73
       },
       "evidence": [
         {
@@ -188,7 +188,7 @@
           "result": "support"
         }
       ],
-      "background": "私たちの主なアイデアは、4D知覚用の事前訓練された視覚エンコーダーからコンパクトな潜在空間を構築し、それを転がして多様な未来を生成することです。予測された潜在変数から、4D知覚モデルを用いて将来の3Dポイントの軌跡、速度、および衝突をデコードします。優れた潜在変数とは、知覚と予測の両方をうまく行うものでなければなりません。",
+      "background": "私たちの主なアイデアは、4D知覚用の事前学習済み視覚エンコーダーからコンパクトな潜在空間を構築し、それを転がして多様な未来を生成することです。予測された潜在変数から、4D知覚モデルを用いて、将来の3Dポイントの軌跡、速度、および衝突をデコードします。優れた潜在変数は、知覚と予測の両方をうまく行う必要があります。",
       "terms": [
         {
           "term": "VLM",
@@ -213,7 +213,7 @@
       "subfield": "モデル・研究",
       "kind": "engineering",
       "publisher": "Hugging Face",
-      "grade": "A",
+      "grade": "B",
       "selection_mode": "explore",
       "title": "Granite Switch 4.1.2: Granite Switch によるフロンティア モデルの拡張",
       "claim": "Granite Switch 4.1.2: Granite Switch によるフロンティア モデルの拡張",
@@ -231,9 +231,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 81,
-        "severity": 79,
-        "urgency": 78
+        "reach": 74,
+        "severity": 72,
+        "urgency": 71
       },
       "evidence": [
         {
@@ -280,9 +280,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 76,
-        "severity": 74,
-        "urgency": 73
+        "reach": 72,
+        "severity": 70,
+        "urgency": 69
       },
       "evidence": [
         {
@@ -310,7 +310,7 @@
       "subfield": "モデル・研究",
       "kind": "research",
       "publisher": "MIT News",
-      "grade": "B",
+      "grade": "C",
       "selection_mode": "interest",
       "title": "量子磁気センサーにより、GPS が拒否された環境でもナビゲーションが可能になります",
       "claim": "リンカーン研究所で開発され、地球の磁場に依存し、最近産業界に移転された技術は、GPS が拒否された状況でも正確なナビゲーションを提供できる可能性があります。",
@@ -328,9 +328,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 74,
-        "severity": 72,
-        "urgency": 71
+        "reach": 68,
+        "severity": 66,
+        "urgency": 65
       },
       "evidence": [
         {
@@ -358,7 +358,7 @@
       "subfield": "ソフトウェア",
       "kind": "research",
       "publisher": "MIT News",
-      "grade": "B",
+      "grade": "C",
       "selection_mode": "interest",
       "title": "MIT AeroAstro の卒業生がエンジニアリングのリーダーシップを発揮する学生をプロジェクト管理に推進",
       "claim": "独立活動期間中の毎年 1 月に、コース 16 の卒業生はニューハンプシャー州の人里離れた保養所に戻り、自分たちのキャリアを形成したコースをサポートします。",
@@ -376,9 +376,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 72,
-        "severity": 70,
-        "urgency": 69
+        "reach": 66,
+        "severity": 64,
+        "urgency": 63
       },
       "evidence": [
         {
@@ -409,7 +409,7 @@
       "grade": "C",
       "selection_mode": "explore",
       "title": "結合離散拡散",
-      "claim": "離散拡散言語モデルは多くのトークンを並行して生成できますが、通常は 1 つのステップ内で各トークンを個別にサンプリングします。ステップ数が低いと品質が大幅に低下するため、共同トークン配布の扱いやすいモデルが動機付けられます。結合離散拡散 (JoDD) を導入します。これは、モデル化するために凍結拡散バックボーンに小さな線形チェーン条件付きランダム フィールド (CRF) ヘッドを追加します。",
+      "claim": "離散拡散言語モデルは多くのトークンを並行して生成できますが、通常は 1 つのステップ内で各トークンを個別にサンプリングします。",
       "insight": "モデル・研究（論文・AI研究）の動きとして、Hugging Face / arXivの発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
       "url": "https://arxiv.org/abs/2612.29437",
@@ -424,9 +424,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 68,
-        "severity": 66,
-        "urgency": 65
+        "reach": 64,
+        "severity": 62,
+        "urgency": 61
       },
       "evidence": [
         {
@@ -472,9 +472,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 66,
-        "severity": 64,
-        "urgency": 63
+        "reach": 63,
+        "severity": 61,
+        "urgency": 60
       },
       "evidence": [
         {
@@ -503,7 +503,7 @@
       "subfield": "企業・市場",
       "kind": "government",
       "publisher": "米FRB",
-      "grade": "S",
+      "grade": "A",
       "selection_mode": "interest",
       "title": "連邦準備制度理事会および連邦公開市場委員会が、12月8日～9日のFOMC会合における経済予測を発表",
       "claim": "連邦準備制度理事会（FRB）と連邦公開市場委員会（FOMC）が、12月8日～9日のFOMC会合における経済予測を発表",
@@ -521,9 +521,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 98,
-        "severity": 97,
-        "urgency": 96
+        "reach": 85,
+        "severity": 83,
+        "urgency": 82
       },
       "evidence": [
         {
@@ -551,7 +551,7 @@
       "subfield": "金融・物価",
       "kind": "government",
       "publisher": "米FRB",
-      "grade": "S",
+      "grade": "A",
       "selection_mode": "interest",
       "title": "2026年10月19日および10月28日の理事会割引率会議議事録",
       "claim": "2026年10月19日および10月28日の理事会割引率会議議事録",
@@ -569,9 +569,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 97,
-        "severity": 95,
-        "urgency": 94
+        "reach": 83,
+        "severity": 81,
+        "urgency": 80
       },
       "evidence": [
         {
@@ -580,7 +580,7 @@
           "result": "support"
         }
       ],
-      "background": "2026年10月19日および10月28日の理事会割引率会議議事録",
+      "background": "2026年10月19日および10月28日の理事会割引率会議の議事録",
       "watch_metrics": [
         "米FRBによる続報・公式ドキュメント更新",
         "金融政策に関する他機関・競合の反応"
@@ -619,9 +619,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 85,
-        "severity": 83,
-        "urgency": 82
+        "reach": 81,
+        "severity": 79,
+        "urgency": 78
       },
       "evidence": [
         {
@@ -651,10 +651,10 @@
       "subfield": "経済・産業",
       "kind": "press",
       "publisher": "Guardian",
-      "grade": "A",
+      "grade": "B",
       "selection_mode": "explore",
       "title": "AI がサイバーセキュリティを一変させる中、「バグ賞金稼ぎ」が急速に変化する業界を乗り切る",
-      "claim": "「ソフトウェア管理者」は、増え続けるバグが大規模なサイバーセキュリティ侵害につながることを懸念 2025 年、ダニエル・ステンバーグのようなソフトウェア管理者は、懸念すべき傾向について説明し始めました。それは、スロップレポートの増加です。これらは AI によって生成されたサイバーセキュリティの脆弱性の発見であり、技術的にはもっともらしいが、結局はナンセンスでした。サイバーセキュリティでは、メンテナは重要な役割を果たします",
+      "claim": "「ソフトウェア管理者」は、増え続けるバグが大規模なサイバーセキュリティ侵害につながることを懸念しています 2025 年、ダニエル・ステンバーグのようなソフトウェア管理者は、スロップの増加という憂慮すべき傾向について説明し始めました。",
       "insight": "経済・産業（開発基盤・セキュリティ・市場・経営・欧州）の動きとして、Guardianの発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
       "url": "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters",
@@ -669,9 +669,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 83,
-        "severity": 81,
-        "urgency": 80
+        "reach": 76,
+        "severity": 74,
+        "urgency": 73
       },
       "evidence": [
         {
@@ -688,6 +688,60 @@
       "original_title": "As AI upends cybersecurity, ‘bug bounty’ hunters navigate a rapidly changing industry"
     },
     {
+      "id": "economy-259289d4b0",
+      "topics": [
+        "economy"
+      ],
+      "tags": [
+        "市場・経営",
+        "欧州"
+      ],
+      "subfield": "経済・産業",
+      "kind": "press",
+      "publisher": "Guardian",
+      "grade": "B",
+      "selection_mode": "explore",
+      "title": "AIは数百万人の労働者を置き換えると言われています。いまだにプリンターを動作させることができません | Gene Marks",
+      "claim": "予測や予報は、数回のクリックを得ようとしたり、自らの議題を進めようとしたりする人間や企業によって行われます。数週間前、フィラデルフィアのある退職した教授が、配達ロボットの邪魔をしたとして罰金を科されました。",
+      "insight": "経済・産業（市場・経営・欧州）の動きとして、Guardianの発表内容が今後の前提をどう変えるかが焦点です。",
+      "limit": "続報で数値・条件の確定内容を確認する必要があります。",
+      "url": "https://www.theguardian.com/business/2026/dec/19/ai-workers-job-replacement",
+      "excerpt": "Predictions and forecasts are made by humans and companies looking to get a few clicks or advance their agendas A few weeks ago, a retired professor in Philadelphia was ticketed for interfering with a delivery robot on a city street, and it wasn’t the first time. She is protesting against the “corporations that displace human delivery workers in order to enrich their own bottom line”. She’s not wrong. Some corporations are replacing people with technology. And, if you believe the predictions, the future looks kind of terrifying for the typical worker. Continue reading...",
+      "fit": [
+        45,
+        68,
+        79
+      ],
+      "publishedAt": "2026-12-19",
+      "eventDate": "2026-12-19",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 74,
+        "severity": 72,
+        "urgency": 71
+      },
+      "evidence": [
+        {
+          "publisher": "Guardian",
+          "url": "https://www.theguardian.com/business/2026/dec/19/ai-workers-job-replacement",
+          "result": "support"
+        }
+      ],
+      "background": "一部の企業は、人をテクノロジーに置き換えています。そして、予測を信じるならば、一般的な労働者にとって未来は一種恐ろしいものに見えます。",
+      "terms": [
+        {
+          "term": "フィジカルAI",
+          "definition": "ロボットや工場設備など物理世界のセンサー・制御と連動して動くAI基盤。"
+        }
+      ],
+      "watch_metrics": [
+        "Guardianによる続報・公式ドキュメント更新",
+        "市場・経営に関する他機関・競合の反応"
+      ],
+      "original_title": "AI is supposed to replace millions of workers. I still can’t get my printer to work | Gene Marks"
+    },
+    {
       "id": "economy-1d6bece14d",
       "topics": [
         "economy"
@@ -700,7 +754,7 @@
       "subfield": "金融・物価",
       "kind": "press",
       "publisher": "CNBC",
-      "grade": "A",
+      "grade": "B",
       "selection_mode": "interest",
       "title": "今後の休暇短縮取引週で注目している 3 つの大きな点",
       "claim": "FRBが推奨するインフレ指標が発表される予定だ。さらに、住宅市場と労働市場に関する最新情報も入手できます。",
@@ -718,9 +772,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 81,
-        "severity": 79,
-        "urgency": 78
+        "reach": 72,
+        "severity": 70,
+        "urgency": 69
       },
       "evidence": [
         {
@@ -737,25 +791,25 @@
       "original_title": "3 big things we're watching in the holiday-shortened trading week ahead"
     },
     {
-      "id": "economy-2a73090f43",
+      "id": "economy-4812e7d200",
       "topics": [
         "economy"
       ],
       "tags": [
         "市場・経営",
-        "米国経済"
+        "国際経済"
       ],
       "subfield": "経済・産業",
       "kind": "press",
-      "publisher": "MarketWatch",
-      "grade": "B",
+      "publisher": "FT",
+      "grade": "C",
       "selection_mode": "interest",
-      "title": "私の兄は破産しました。私の両親は85万ドルの家を彼に割引価格で売ります。反対するのは利己的でしょうか？",
-      "claim": "「父は糖尿病、母は関節炎を患っており、どちらも介護保険に加入していません。」",
-      "insight": "経済・産業（市場・経営・米国経済）の動きとして、MarketWatchの発表内容が今後の前提をどう変えるかが焦点です。",
+      "title": "「ドゥームズデイ」はディズニーの高齢化したアベンジャーズを救うのに十分な大ヒットとなったのだろうか？",
+      "claim": "ハリウッドのスタジオがスーパーヒーローシリーズからの収益に依存し続けることができるかどうかについては疑問が残る",
+      "insight": "経済・産業（市場・経営・国際経済）の動きとして、FTの発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
-      "url": "https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories",
-      "excerpt": "“My father has diabetes, my mother has arthritis, and neither has long-term-care insurance.”",
+      "url": "https://www.ft.com/content/a9297b37-50b7-476b-9e6e-a853bba8138c?syn-25a6b1a6=1",
+      "excerpt": "Questions remain over whether the Hollywood studio can continue to rely on revenue from the superhero franchise",
       "fit": [
         45,
         68,
@@ -766,23 +820,23 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 76,
-        "severity": 74,
-        "urgency": 73
+        "reach": 68,
+        "severity": 66,
+        "urgency": 65
       },
       "evidence": [
         {
-          "publisher": "MarketWatch",
-          "url": "https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories",
+          "publisher": "FT",
+          "url": "https://www.ft.com/content/a9297b37-50b7-476b-9e6e-a853bba8138c?syn-25a6b1a6=1",
           "result": "support"
         }
       ],
-      "background": "「父は糖尿病、母は関節炎を患っており、どちらも介護保険に加入していません。」",
+      "background": "ハリウッドのスタジオがスーパーヒーローシリーズからの収益に依存し続けることができるかどうかについては疑問が残る",
       "watch_metrics": [
-        "MarketWatchによる続報・公式ドキュメント更新",
+        "FTによる続報・公式ドキュメント更新",
         "市場・経営に関する他機関・競合の反応"
       ],
-      "original_title": "My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?"
+      "original_title": "Is ‘Doomsday’ a big enough hit to save Disney’s ageing Avengers?"
     },
     {
       "id": "economy-1950d23673",
@@ -796,10 +850,10 @@
       "subfield": "経済・産業",
       "kind": "press",
       "publisher": "FT",
-      "grade": "B",
+      "grade": "C",
       "selection_mode": "interest",
       "title": "米国の諜報機関が、セルビアで発生した致命的な爆発事件の背後にロシアを指摘",
-      "claim": "セルビアは12月27日の大統領選挙を控え、爆発について伝統的な同盟国であるロシアを非難することに消極的だ。",
+      "claim": "12月27日の大統領選挙を控え、セルビアは伝統的な同盟国であるロシアを爆発の責任者として非難することに消極的だ。",
       "insight": "経済・産業（市場・経営・国際経済）の動きとして、FTの発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
       "url": "https://www.ft.com/content/62bc5695-3346-4886-86ac-966604afb562?syn-25a6b1a6=1",
@@ -814,9 +868,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 74,
-        "severity": 72,
-        "urgency": 71
+        "reach": 66,
+        "severity": 64,
+        "urgency": 63
       },
       "evidence": [
         {
@@ -825,60 +879,12 @@
           "result": "support"
         }
       ],
-      "background": "セルビアは、12月27日の大統領選挙を前に、爆発について伝統的な同盟国であるロシアを非難することに消極的だ。",
+      "background": "12月27日の大統領選挙を控え、セルビアは伝統的な同盟国であるロシアを爆発の責任者として非難することに消極的だ。",
       "watch_metrics": [
         "FTによる続報・公式ドキュメント更新",
         "市場・経営に関する他機関・競合の反応"
       ],
       "original_title": "US intelligence points to Russia in deadly Serbian blast"
-    },
-    {
-      "id": "economy-567edfb815",
-      "topics": [
-        "economy"
-      ],
-      "tags": [
-        "市場・経営",
-        "国際経済"
-      ],
-      "subfield": "経済・産業",
-      "kind": "press",
-      "publisher": "FT",
-      "grade": "B",
-      "selection_mode": "explore",
-      "title": "イランがどう反撃したか",
-      "claim": "米国とイスラエルの攻撃により、テヘランは甚大な被害を受けた。しかし、これらが彼らがまだ戦っている理由です",
-      "insight": "経済・産業（市場・経営・国際経済）の動きとして、FTの発表内容が今後の前提をどう変えるかが焦点です。",
-      "limit": "続報で数値・条件の確定内容を確認する必要があります。",
-      "url": "https://ig.ft.com/iran-fightback?syn-25a6b1a6=1",
-      "excerpt": "The US and Israeli assaults have left Tehran badly damaged. But these are the reasons it is still fighting",
-      "fit": [
-        45,
-        68,
-        91
-      ],
-      "publishedAt": "2026-12-20",
-      "eventDate": "2026-12-20",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 72,
-        "severity": 70,
-        "urgency": 69
-      },
-      "evidence": [
-        {
-          "publisher": "FT",
-          "url": "https://ig.ft.com/iran-fightback?syn-25a6b1a6=1",
-          "result": "support"
-        }
-      ],
-      "background": "米国とイスラエルの攻撃により、テヘランは甚大な被害を受けた。しかし、これらが彼らがまだ戦っている理由です",
-      "watch_metrics": [
-        "FTによる続報・公式ドキュメント更新",
-        "市場・経営に関する他機関・競合の反応"
-      ],
-      "original_title": "How Iran fought back"
     },
     {
       "id": "economy-e53cf84bf1",
@@ -895,8 +901,8 @@
       "publisher": "BBC",
       "grade": "C",
       "selection_mode": "explore",
-      "title": "これほど多くのサイバー攻撃が発生したことはありません。サイバー攻撃が多発している理由",
-      "claim": "過去2か月間にハッキングが急増し、サービスや大手ブランドが同様に被害を受けています。",
+      "title": "これほど多くのサイバー攻撃を見たことがありません。これが彼らが起こっている理由です",
+      "claim": "過去 2 か月間でハッキングが爆発的に増加し、サービスと大手ブランドが同様に被害を受けています。",
       "insight": "経済・産業（セキュリティ・市場・経営・国際経済）の動きとして、BBCの発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
       "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
@@ -911,9 +917,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 68,
-        "severity": 66,
-        "urgency": 65
+        "reach": 64,
+        "severity": 62,
+        "urgency": 61
       },
       "evidence": [
         {
@@ -922,7 +928,7 @@
           "result": "support"
         }
       ],
-      "background": "過去2か月間でハッキングが急増し、サービスや大手ブランドが被害を受けています。",
+      "background": "過去 2 か月間でハッキングが爆発的に増加し、サービスと大手ブランドが同様に被害を受けています。",
       "watch_metrics": [
         "BBCによる続報・公式ドキュメント更新",
         "セキュリティに関する他機関・競合の反応"
@@ -960,9 +966,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 66,
-        "severity": 64,
-        "urgency": 63
+        "reach": 63,
+        "severity": 61,
+        "urgency": 60
       },
       "evidence": [
         {
@@ -994,7 +1000,7 @@
       "grade": "S",
       "selection_mode": "interest",
       "title": "第22次制裁パッケージ：EUは制裁をさらに3年間延長し、ロシアの金融ネットワーク、収入源、EUへのアクセスを遮断",
-      "claim": "同理事会は第22次経済・個別制限措置を採択し、ロシア経済の主要部門を標的にし、ウクライナに対する侵略戦争を遂行するロシアの能力をさらに損なうことでロシアへの圧力を強化した。ロシアの国際的孤立を強める。そして既存の制限措置の執行を強化する。",
+      "claim": "同理事会は第22次経済・個別制限措置を採択し、経済の主要部門を標的にし、ロシアの戦争遂行能力をさらに損なうことでロシアへの圧力を強化した。",
       "insight": "国際・外交（欧州・市場・経営・政策）の動きとして、EU理事会の発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
       "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu",
@@ -1020,7 +1026,7 @@
           "result": "support"
         }
       ],
-      "background": "同理事会は第22次経済・個別制限措置を採択し、ロシア経済の主要部門を標的にし、ウクライナに対する侵略戦争を遂行するロシアの能力をさらに損なうことでロシアへの圧力を強化した。ロシアの国際的孤立を強める。既存の制限の強化を強化する",
+      "background": "同理事会は第22次経済・個別制限措置を採択し、ロシア経済の主要部門を標的にし、ウクライナに対する侵略戦争を遂行するロシアの能力をさらに損なうことでロシアへの圧力を強化した。ロシアの国際的孤立を強める。そして既存の執行を強化します。",
       "terms": [
         {
           "term": "EU理事会",
@@ -1046,68 +1052,14 @@
       "subfield": "国際・外交",
       "kind": "government",
       "publisher": "EU理事会",
-      "grade": "S",
+      "grade": "A",
       "selection_mode": "interest",
-      "title": "2026年12月16日の欧州理事会会合後の記者会見におけるアントニオ・コスタ議長の発言",
-      "claim": "2026年12月16日の欧州理事会会合終了後に開催された記者会見で、アントニオ・コスタ議長は、ウクライナに関する議論の主な結果と「一つのヨーロッパ、一つの市場」アジェンダの進捗状況のレビューを発表しました。",
+      "title": "2026年12月16日の欧州理事会会合後の記者会見におけるアントニオ・コスタ大統領の発言",
+      "claim": "2026年12月16日の欧州理事会会合終了後に開催された記者会見で、アントニオ・コスタ議長は、ウクライナに関する議論の主な結果と、「One。",
       "insight": "国際・外交（欧州・市場・経営・政策）の動きとして、EU理事会の発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
       "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026",
       "excerpt": "During the press conference held after at the end of the European Council meeting of 16 December 2026, President António Costa presented the main results of the discussions on Ukraine and the progress review of the “One Europe, One Market” agenda.",
-      "fit": [
-        45,
-        68,
-        98
-      ],
-      "publishedAt": "2026-12-21",
-      "eventDate": "2026-12-21",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 97,
-        "severity": 95,
-        "urgency": 94
-      },
-      "evidence": [
-        {
-          "publisher": "EU理事会",
-          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026",
-          "result": "support"
-        }
-      ],
-      "background": "2026年12月16日の欧州理事会会合終了後に開催された記者会見で、アントニオ・コスタ議長は、ウクライナに関する議論の主な結果と「一つのヨーロッパ、一つの市場」アジェンダの進捗状況の評価を発表しました。",
-      "terms": [
-        {
-          "term": "EU理事会",
-          "definition": "EU加盟国政府の閣僚で構成され、欧州議会とともにEU法案を採択する意思決定機関。"
-        }
-      ],
-      "watch_metrics": [
-        "EU理事会による続報・公式ドキュメント更新",
-        "欧州に関する他機関・競合の反応"
-      ],
-      "original_title": "Remarks by President António Costa at the press conference following the European Council meeting of 16 December 2026"
-    },
-    {
-      "id": "world-77be7e047a",
-      "topics": [
-        "world"
-      ],
-      "tags": [
-        "国際情勢",
-        "欧州"
-      ],
-      "subfield": "国際・外交",
-      "kind": "press",
-      "publisher": "DW",
-      "grade": "A",
-      "selection_mode": "explore",
-      "title": "ウクライナのホロドモール生存者102歳、飢餓で家族を失ったことを思い出す",
-      "claim": "およそ400万人が死亡したウクライナの飢餓「ホロドモール」から90年以上が経過した。ミハイロ・ルデンコさん（102歳）は、飢えと死、そして家族がやっと生き残ったことを今でも覚えている。",
-      "insight": "国際・外交（国際情勢・欧州）の動きとして、DWの発表内容が今後の前提をどう変えるかが焦点です。",
-      "limit": "続報で数値・条件の確定内容を確認する必要があります。",
-      "url": "https://www.dw.com/en/ukrainian-holodomor-survivor-102-remembers-losing-family-to-famine/a-80266975?maca=en-rss-en-world-4025-rdf",
-      "excerpt": "It's been more than 90 years since the Holodomor in Ukraine, a famine that killed almost 4 million people. Mykhailo Rudenko, 102, can still recall the hunger and death, and how his family only just survived.",
       "fit": [
         45,
         68,
@@ -1124,17 +1076,23 @@
       },
       "evidence": [
         {
-          "publisher": "DW",
-          "url": "https://www.dw.com/en/ukrainian-holodomor-survivor-102-remembers-losing-family-to-famine/a-80266975?maca=en-rss-en-world-4025-rdf",
+          "publisher": "EU理事会",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026",
           "result": "support"
         }
       ],
-      "background": "およそ400万人が死亡したウクライナの飢餓「ホロドモール」から90年以上が経過した。ミハイロ・ルデンコさん（102歳）は、飢えと死、そして家族がやっと生き残ったことを今でも覚えている。",
-      "watch_metrics": [
-        "DWによる続報・公式ドキュメント更新",
-        "国際情勢に関する他機関・競合の反応"
+      "background": "2026年12月16日の欧州理事会会合終了後に開催された記者会見で、アントニオ・コスタ議長は、ウクライナに関する議論の主な結果と、「一つのヨーロッパ、一つの市場」アジェンダの進捗状況の評価を発表しました。",
+      "terms": [
+        {
+          "term": "EU理事会",
+          "definition": "EU加盟国政府の閣僚で構成され、欧州議会とともにEU法案を採択する意思決定機関。"
+        }
       ],
-      "original_title": "Ukrainian Holodomor survivor, 102, remembers losing family to famine"
+      "watch_metrics": [
+        "EU理事会による続報・公式ドキュメント更新",
+        "欧州に関する他機関・競合の反応"
+      ],
+      "original_title": "Remarks by President António Costa at the press conference following the European Council meeting of 16 December 2026"
     },
     {
       "id": "world-7982955d9a",
@@ -1153,11 +1111,11 @@
       "grade": "A",
       "selection_mode": "interest",
       "title": "オーストラリアがさらなるサイバー攻撃に備える中、内務省、アルディ、Kマートもサイバー攻撃の最新被害に",
-      "claim": "AIを利用したハッキン​​グを巡る余波が続く中、サイバーセキュリティーを担当する政府部門が一部のオンラインフォームとポータルをオフラインにする ニュース速報メール、無料アプリ、デイリーニュースポッドキャストを入手 オーストラリアの企業や組織へのサイバー攻撃が続いているため、内務省は一部のサービスをオフラインにし、その中にはKマートとアルディも含まれる。政府のデパ",
+      "claim": "AIを利用したハッキン​​グをめぐる余波が続く中、サイバーセキュリティを担当する政府部門は一部のオンラインフォームとポータルをオフラインにしている ニュース速報メール、無料アプリ、または毎日のニュースポッドキャストを入手してください。",
       "insight": "デジタル政策（セキュリティ・エネルギー・気候・国際情勢・欧州）の動きとして、Guardianの発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
       "url": "https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more",
-      "excerpt": "Government department responsible for cybersecurity takes some online forms and portals offline as fallout over AI-fuelled hacks continues Get our breaking news email , free app or daily news podcast The home affairs department has taken some services offline as cyber-attacks continue to hit Australian businesses and organisations, with Kmart and Aldi among the latest affected. The government department, which is responsible for cyber and critical infrastructure resilience and security, posted a notice on its website on Sunday morning apologised for the inconvenience and said home affairs was: “responding to a cyber incident affecting a limited number of non-core online services”. Continue reading...",
+      "excerpt": "Government department responsible for cybersecurity takes some online forms and portals offline as fallout over AI-fuelled hacks continues Get our breaking news email , free app or daily news podcast The home affairs department has taken some services offline as cyber-attacks continue to hit Australian businesses and organisations, with Kmart and Aldi among the latest affected. The government department, which is responsible for cyber and critical infrastructure resilience and security, posted a notice on its website on Sunday morning apologised for the inconvenience and said home affairs was “responding to a cyber incident affecting a limited number of non-core online services”. Continue reading...",
       "fit": [
         45,
         68,
@@ -1179,7 +1137,7 @@
           "result": "support"
         }
       ],
-      "background": "AIを利用したハッキン​​グをめぐる余波が続く中、サイバーセキュリティを担当する政府部門が一部のオンラインフォームとポータルをオフラインにしている ニュース速報メール、無料アプリ、デイリーニュースポッドキャストを入手 オーストラリアの企業や組織に対するサイバー攻撃が続いているため、内務省は一部のサービスをオフラインにしている。",
+      "background": "AIを利用したハッキン​​グをめぐる余波が続く中、サイバーセキュリティを担当する政府部門が一部のオンラインフォームとポータルをオフラインにしている ニュース速報メール、無料アプリ、デイリーニュースポッドキャストを入手 オーストラリアの企業や組織がサイバー攻撃に見舞われ続けているため、内務省は一部のサービスをオフラインにした。",
       "terms": [
         {
           "term": "UNDRR",
@@ -1242,24 +1200,25 @@
       "original_title": "What’s the cost of US troops in S Korea? Why Trump wants Seoul to pay more"
     },
     {
-      "id": "world-399748b67a",
+      "id": "world-d2f5f57717",
       "topics": [
         "world"
       ],
       "tags": [
-        "国際情勢"
+        "国際情勢",
+        "中東"
       ],
       "subfield": "国際・外交",
       "kind": "press",
-      "publisher": "BBC",
+      "publisher": "Al Jazeera",
       "grade": "B",
-      "selection_mode": "interest",
-      "title": "ヒズボラ支持者数万人がベイルート中心部で大規模な抗議デモを実施",
-      "claim": "武装集団の支持者による抗議行動は、ほぼ20年ぶりのレバノン政府との最悪の衝突のさなかに行われています。",
-      "insight": "国際・外交（国際情勢）の動きとして、BBCの発表内容が今後の前提をどう変えるかが焦点です。",
+      "selection_mode": "explore",
+      "title": "レバノンでの国連任務の終了は何を意味するのでしょうか?",
+      "claim": "国連平和維持軍は段階的にレバノンから撤退する予定だが、シリアでの国連任務は延長された。",
+      "insight": "国際・外交（国際情勢・中東）の動きとして、Al Jazeeraの発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
-      "url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
-      "excerpt": "The protest by the armed group's supporters comes amid the worst confrontation with the Lebanese state in almost two decades.",
+      "url": "https://www.aljazeera.com/video/inside-story/2026/12/20/what-will-the-end-of-the-un-mission-in-lebanon-mean?traffic_source=rss",
+      "excerpt": "United Nations peacekeepers are to leave Lebanon in a phased withdrawal, but the UN mission in Syria has been extended.",
       "fit": [
         45,
         68,
@@ -1276,38 +1235,37 @@
       },
       "evidence": [
         {
-          "publisher": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/inside-story/2026/12/20/what-will-the-end-of-the-un-mission-in-lebanon-mean?traffic_source=rss",
           "result": "support"
         }
       ],
-      "background": "武装集団の支持者による抗議行動は、ほぼ20年ぶりのレバノン政府との最悪の衝突のさなかに行われています。",
+      "background": "国連平和維持軍は段階的にレバノンから撤退する予定だが、シリアでの国連任務は延長された。",
       "watch_metrics": [
-        "BBCによる続報・公式ドキュメント更新",
+        "Al Jazeeraによる続報・公式ドキュメント更新",
         "国際情勢に関する他機関・競合の反応"
       ],
-      "original_title": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut"
+      "original_title": "What will the end of the UN mission in Lebanon mean?"
     },
     {
-      "id": "world-16014884ba",
+      "id": "world-399748b67a",
       "topics": [
         "world"
       ],
       "tags": [
-        "国際情勢",
-        "欧州"
+        "国際情勢"
       ],
       "subfield": "国際・外交",
       "kind": "press",
-      "publisher": "DW",
+      "publisher": "BBC",
       "grade": "B",
-      "selection_mode": "explore",
-      "title": "ウクライナ、クリミア橋への新たな攻撃で交通が完全に遮断されたと発表",
-      "claim": "ウクライナは、最近の攻撃によりロシアとロシア占領下のクリミア間の交通網が完全に遮断されるのに役立ったと主張している。",
-      "insight": "国際・外交（国際情勢・欧州）の動きとして、DWの発表内容が今後の前提をどう変えるかが焦点です。",
+      "selection_mode": "interest",
+      "title": "ヒズボラ支持者数万人がベイルート中心部で大規模な抗議活動を実施",
+      "claim": "武装集団の支持者による抗議行動は、ほぼ20年ぶりのレバノン政府との最悪の衝突のさなかに行われています。",
+      "insight": "国際・外交（国際情勢）の動きとして、BBCの発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
-      "url": "https://www.dw.com/en/ukraine-says-fresh-strikes-on-crimean-bridge-have-fully-cut-transport/a-80268329?maca=en-rss-en-world-4025-rdf",
-      "excerpt": "Ukraine says its latest attacks have helped fully cut transport links between Russia and Russian-occupied Crimea.",
+      "url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
+      "excerpt": "The protest by the armed group's supporters comes amid the worst confrontation with the Lebanese state in almost two decades.",
       "fit": [
         45,
         68,
@@ -1324,17 +1282,64 @@
       },
       "evidence": [
         {
-          "publisher": "DW",
-          "url": "https://www.dw.com/en/ukraine-says-fresh-strikes-on-crimean-bridge-have-fully-cut-transport/a-80268329?maca=en-rss-en-world-4025-rdf",
+          "publisher": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
           "result": "support"
         }
       ],
-      "background": "ウクライナは、最近の攻撃によりロシアとロシア占領下のクリミア間の交通網が完全に遮断されるのに役立ったと主張している。",
+      "background": "武装集団の支持者による抗議行動は、ほぼ20年ぶりのレバノン政府との最悪の衝突のさなかに行われています。",
       "watch_metrics": [
-        "DWによる続報・公式ドキュメント更新",
+        "BBCによる続報・公式ドキュメント更新",
         "国際情勢に関する他機関・競合の反応"
       ],
-      "original_title": "Ukraine says fresh strikes on Crimean Bridge have fully cut transport"
+      "original_title": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut"
+    },
+    {
+      "id": "world-a7b457124a",
+      "topics": [
+        "world"
+      ],
+      "tags": [
+        "日本",
+        "国際情勢"
+      ],
+      "subfield": "国際・外交",
+      "kind": "press",
+      "publisher": "NHK",
+      "grade": "B",
+      "selection_mode": "explore",
+      "title": "【最新】関東甲信 雪のピーク過ぎる 路面凍結 交通影響に注意",
+      "claim": "前線を伴う低気圧の影響で、関東甲信の山沿いでは雪が強まり、20日は、東京の都心など各地で初雪が観測されました。 関東甲信の雪のピークは過ぎましたが、厳しい冷え込みで路面が凍結している可能性もあり、通勤",
+      "insight": "国際・外交（日本・国際情勢）の動きとして、NHKの発表内容が今後の前提をどう変えるかが焦点です。",
+      "limit": "続報で数値・条件の確定内容を確認する必要があります。",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261220de94758",
+      "excerpt": "前線を伴う低気圧の影響で、関東甲信の山沿いでは雪が強まり、20日は、東京の都心など各地で初雪が観測されました。 関東甲信の雪のピークは過ぎましたが、厳しい冷え込みで路面が凍結している可能性もあり、通勤",
+      "fit": [
+        45,
+        68,
+        98
+      ],
+      "publishedAt": "2026-12-21",
+      "eventDate": "2026-12-21",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 72,
+        "severity": 70,
+        "urgency": 69
+      },
+      "evidence": [
+        {
+          "publisher": "NHK",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261220de94758",
+          "result": "support"
+        }
+      ],
+      "background": "前線を伴う低気圧の影響で、関東甲信の山沿いでは雪が強まり、20日は、東京の都心など各地で初雪が観測されました。 関東甲信の雪のピークは過ぎましたが、厳しい冷え込みで路面が凍結している可能性もあり、通勤",
+      "watch_metrics": [
+        "NHKによる続報・公式ドキュメント更新",
+        "日本に関する他機関・競合の反応"
+      ]
     },
     {
       "id": "world-c6dcc55277",
@@ -1347,7 +1352,7 @@
       "subfield": "国際・外交",
       "kind": "press",
       "publisher": "BBC",
-      "grade": "B",
+      "grade": "C",
       "selection_mode": "interest",
       "title": "プーチン大統領のクリミア橋への新たな攻撃で鉄道交通が停止、ウクライナが発表",
       "claim": "当局が構造物の損傷を検査しているため、橋を渡るサービスは停止されている。",
@@ -1365,9 +1370,9 @@
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
-        "reach": 72,
-        "severity": 70,
-        "urgency": 69
+        "reach": 68,
+        "severity": 66,
+        "urgency": 65
       },
       "evidence": [
         {
@@ -1384,7 +1389,7 @@
       "original_title": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says"
     },
     {
-      "id": "world-a7b457124a",
+      "id": "world-4f8bb6a687",
       "topics": [
         "world"
       ],
@@ -1397,59 +1402,12 @@
       "publisher": "NHK",
       "grade": "C",
       "selection_mode": "explore",
-      "title": "【最新情報】東京都心で初雪 関東南部平地積雪か 交通影響注意",
-      "claim": "前線を伴う低気圧の影響で、関東甲信の山沿いでは雪が強まり、20日は東京の都心など各地で初雪が観測されました。このあと朝にかけては関東南部の平地で雪が積もるおそれがあるほか、路面が凍結する可能性もありま…",
+      "title": "陸自隊員死亡「私的な訓練」夜間含め断続的に暴行か 経緯捜査",
+      "claim": "陸上自衛隊の25歳の隊員が死亡した事件で、「私的な訓練」と称した集まりが行われていた4日間、死亡した隊員に対し夜間を含め断続的に暴行が行われた疑いがあることが捜査関係者への取材で分かりました。警察は隊",
       "insight": "国際・外交（日本・国際情勢）の動きとして、NHKの発表内容が今後の前提をどう変えるかが焦点です。",
       "limit": "続報で数値・条件の確定内容を確認する必要があります。",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261220de94758",
-      "excerpt": "前線を伴う低気圧の影響で、関東甲信の山沿いでは雪が強まり、20日は東京の都心など各地で初雪が観測されました。このあと朝にかけては関東南部の平地で雪が積もるおそれがあるほか、路面が凍結する可能性もありま…",
-      "fit": [
-        45,
-        68,
-        98
-      ],
-      "publishedAt": "2026-12-21",
-      "eventDate": "2026-12-21",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 68,
-        "severity": 66,
-        "urgency": 65
-      },
-      "evidence": [
-        {
-          "publisher": "NHK",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261220de94758",
-          "result": "support"
-        }
-      ],
-      "background": "前線を伴う低気圧の影響で、関東甲信の山沿いでは雪が強まり、20日は東京の都心など各地で初雪が観測されました。このあと朝にかけては関東南部の平地で雪が積もるおそれがあるほか、路面が凍結する可能性もありま…",
-      "watch_metrics": [
-        "NHKによる続報・公式ドキュメント更新",
-        "日本に関する他機関・競合の反応"
-      ]
-    },
-    {
-      "id": "world-3d2a859e50",
-      "topics": [
-        "world"
-      ],
-      "tags": [
-        "国際情勢",
-        "中東"
-      ],
-      "subfield": "国際・外交",
-      "kind": "press",
-      "publisher": "Al Jazeera",
-      "grade": "C",
-      "selection_mode": "interest",
-      "title": "占領下のヨルダン川西岸地区におけるイスラエル軍の襲撃で60人以上のパレスチナ人が逮捕",
-      "claim": "逮捕は、同地域全体で入植者による一連の攻撃と重なり、フランスは「テロ行為」を非難しています。",
-      "insight": "国際・外交（国際情勢・中東）の動きとして、Al Jazeeraの発表内容が今後の前提をどう変えるかが焦点です。",
-      "limit": "続報で数値・条件の確定内容を確認する必要があります。",
-      "url": "https://www.aljazeera.com/news/2026/12/20/more-than-60-palestinians-arrested-in-israeli-raids-on-occupied-west-bank?traffic_source=rss",
-      "excerpt": "The arrests coincided with a string of settler attacks across the territory, as France condemns 'acts of terror'.",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261220de94756",
+      "excerpt": "陸上自衛隊の25歳の隊員が死亡した事件で、「私的な訓練」と称した集まりが行われていた4日間、死亡した隊員に対し夜間を含め断続的に暴行が行われた疑いがあることが捜査関係者への取材で分かりました。警察は隊",
       "fit": [
         45,
         68,
@@ -1466,17 +1424,64 @@
       },
       "evidence": [
         {
-          "publisher": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/20/more-than-60-palestinians-arrested-in-israeli-raids-on-occupied-west-bank?traffic_source=rss",
+          "publisher": "NHK",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261220de94756",
           "result": "support"
         }
       ],
-      "background": "逮捕は、この地域全体で起こった一連の入植者による攻撃と重なっており、フランスは「テロ行為」を非難している。",
+      "background": "陸上自衛隊の25歳の隊員が死亡した事件で、「私的な訓練」と称した集まりが行われていた4日間、死亡した隊員に対し夜間を含め断続的に暴行が行われた疑いがあることが捜査関係者への取材で分かりました。警察は隊",
       "watch_metrics": [
-        "Al Jazeeraによる続報・公式ドキュメント更新",
+        "NHKによる続報・公式ドキュメント更新",
+        "日本に関する他機関・競合の反応"
+      ]
+    },
+    {
+      "id": "world-d457871117",
+      "topics": [
+        "world"
+      ],
+      "tags": [
+        "国際情勢",
+        "欧州"
+      ],
+      "subfield": "国際・外交",
+      "kind": "press",
+      "publisher": "Guardian",
+      "grade": "C",
+      "selection_mode": "interest",
+      "title": "オーストラリアの5つの州にクリスマス前の熱波警報、気温は40度を超える見込み",
+      "claim": "ニューサウスウェールズ州、ビクトリア州、ワシントン州、SA州、タスマニア州は今週、うだるような暑さになる予定で、火曜日のメルボルンの天気予報は摂氏41度です。 ニュース速報メール、無料アプリ、または毎日のニュースポッドキャストを入手してください。 オーストラリアの大部分が災害に直面するでしょう。",
+      "insight": "国際・外交（国際情勢・欧州）の動きとして、Guardianの発表内容が今後の前提をどう変えるかが焦点です。",
+      "limit": "続報で数値・条件の確定内容を確認する必要があります。",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/21/pre-christmas-heatwave-warnings-for-five-australian-states-with-temperatures-set-to-climb-past-40c",
+      "excerpt": "NSW, Victoria, WA, SA and Tasmania set to swelter this week, with a weather forecast of 41C for Melbourne on Tuesday Get our breaking news email , free app or daily news podcast Large parts of Australia will face a sweltering lead-up to Christmas as the Bureau of Meteorology issued heatwave warnings for New South Wales, Victoria, Tasmania, South Australia and Western Australia. On Tuesday, Melbourne residents can expect a 41C day ahead of relief and a cool change on Wednesday. Temperatures in the low 40Cs are expected across Victoria on Tuesday before easing on Wednesday, including in Bendigo, Ballarat, Horsham and Traralgon. Continue reading...",
+      "fit": [
+        45,
+        68,
+        98
+      ],
+      "publishedAt": "2026-12-21",
+      "eventDate": "2026-12-21",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 64,
+        "severity": 62,
+        "urgency": 61
+      },
+      "evidence": [
+        {
+          "publisher": "Guardian",
+          "url": "https://www.theguardian.com/australia-news/2026/dec/21/pre-christmas-heatwave-warnings-for-five-australian-states-with-temperatures-set-to-climb-past-40c",
+          "result": "support"
+        }
+      ],
+      "background": "火曜日にはビクトリア州全域で気温が40度前半に達し、水曜日にはベンディゴ、バララット、ホーシャム、トララルゴンなどで気温が下がると予想されている。",
+      "watch_metrics": [
+        "Guardianによる続報・公式ドキュメント更新",
         "国際情勢に関する他機関・競合の反応"
       ],
-      "original_title": "More than 60 Palestinians arrested in Israeli raids on occupied West Bank"
+      "original_title": "Pre-Christmas heatwave warnings for five Australian states, with temperatures set to climb past 40C"
     }
   ]
 }
