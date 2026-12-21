@@ -9,7 +9,8 @@ import { initial, runSample, emptyInterestWeights, applyFeedback, rankStories, b
 import { discover, classify, selectCandidates } from "../dist/discovery.mjs";
 import { courses, readingProgress, paperUrlKey, resolvePaperUrl, setPaperUrlOverride } from "../dist/papers.mjs";
 import { buildVerificationPrompt, formatObsidianMarkdown, obsidianFilename, normalizeURL, OBSIDIAN_INBOX_PATH, getObsidianInboxPath, setObsidianInboxPath, getObsidianAutoExport, setObsidianAutoExport } from "../dist/notebook.mjs";
-import { parseFeedXml, dedupeCandidates, selectEditionStories, toEditionDocument, buildEdition, isJapaneseText, localizeDocuments, formatHeadline, updateEditionArchive, decodeEntities, MAX_NEWS_TITLE_LEN, MAX_PAPER_TITLE_LEN, MAX_CLAIM_LEN } from "../scripts/build-edition.mjs";
+import { parseFeedXml, dedupeCandidates, selectEditionStories, toEditionDocument, buildEdition, isJapaneseText, localizeDocuments, formatHeadline, formatClaim, formatLogicText, updateEditionArchive, decodeEntities, MAX_NEWS_TITLE_LEN, MAX_PAPER_TITLE_LEN, MAX_CLAIM_LEN } from "../scripts/build-edition.mjs";
+import { parseDateToJst, dateFromUrl, parseFeedXml } from "../scripts/build-edition.mjs";
 import { syncNotesToObsidian, resolveObsidianOutDir } from "../scripts/sync-obsidian.mjs";
 import {
   THEMES, normalizeTheme, resolveEffectiveTheme,
@@ -1027,4 +1028,24 @@ test("phase1-2: broad sources, strict publisher cap, no boilerplate detail text"
   assert.equal(doc.background.includes("自動収集"), false);
   assert.equal(doc.insight.includes("原文と発表日を確認"), false);
   assert.equal(doc.limit.includes("自動収集"), false);
+  // No template filler at the source: empty sections stay empty
+  // and the UI hides them, instead of repeating one sentence.
+  assert.equal(doc.insight, "");
+  assert.equal(doc.limit, "");
+  assert.deepEqual(doc.watch_metrics, []);
+  assert.equal(doc.background, "");
+  // Logic notation: sentence periods become arrows, no ellipsis.
+  assert.equal(formatClaim("低気圧が接近した。関東で雪が強まる。"), "低気圧が接近した → 関東で雪が強まる");
+  assert.equal(formatLogicText("背景の経緯である。なぜ今かというと制度が変わったためである。").includes("。"), false);
+  assert.equal(formatClaim("途中で切れた文章…").includes("…"), false);
+});
+
+test("unconfirmed publish date is excluded, URL date wins over feed date", () => {
+  assert.equal(parseDateToJst("", "2026-12-20"), null);
+  assert.equal(parseDateToJst("not a date", "2026-12-20"), null);
+  assert.equal(dateFromUrl("https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm"), "2026-11-24");
+  const xml = `<rss><channel><item><title>Old minutes</title><link>https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm</link><description>x</description><pubDate>Sat, 20 Dec 2026 00:00:00 GMT</pubDate></item><item><title>No date story</title><link>https://example.com/a</link><description>y</description></item></channel></rss>`;
+  const items = parseFeedXml(xml, { topic: "economy", kind: "government", publisher: "FRB", baseTags: [] }, "2026-12-20");
+  assert.equal(items[0].publishedAt, "2026-11-24");
+  assert.equal(items[1].publishedAt, null);
 });
