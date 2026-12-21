@@ -141,13 +141,18 @@ function extractLink(block) {
 }
 
 export function parseDateToJst(raw, fallbackDate) {
-  if (!raw) return fallbackDate;
+  if (!raw) return null;
   const trimmed = String(raw).trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed > fallbackDate ? fallbackDate : trimmed;
   const parsed = Date.parse(trimmed);
-  if (!Number.isFinite(parsed)) return fallbackDate;
+  if (!Number.isFinite(parsed)) return null;
   const dateStr = jstDate(new Date(parsed));
   return dateStr > fallbackDate ? fallbackDate : dateStr;
+}
+
+export function dateFromUrl(url) {
+  const m = String(url || "").match(/(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])/);
+  return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
 }
 
 export function parseFeedXml(xmlText, source, issueDate = jstDate()) {
@@ -164,7 +169,9 @@ export function parseFeedXml(xmlText, source, issueDate = jstDate()) {
       .replace(/^arXiv:\S+\s+Announce Type:\s*[\w-]+\s+Abstract:\s*/i, "")
       .trim();
     const dateRaw = firstTagContent(block, ["pubDate", "published", "updated", "dc:date", "date"]);
-    const publishedAt = parseDateToJst(dateRaw, issueDate);
+    const feedDate = parseDateToJst(dateRaw, issueDate);
+    const urlDate = dateFromUrl(url);
+    const publishedAt = [feedDate, urlDate].filter(Boolean).sort()[0] || null;
     if (!title || !url || !isSupportedLanguage(title)) continue;
     items.push({
       title: title.replace(/…+/g, "").replace(/\.\.\./g, "。").slice(0, 180),
@@ -401,12 +408,29 @@ export function formatHeadline(rawTitle, doc = {}) {
   return truncateClean(t, limit);
 }
 
-export function formatClaim(rawClaim, title = "", doc = {}) {
-  let c = String(rawClaim || "").replace(/\s+/g, " ").trim()
+// Article text uses logic symbols instead of sentence periods:
+// ➡ major consequence / turn, → small sequence / cause,
+// ↔ contrast, ∵ reason, ∴ conclusion. The semantic symbols
+// (➡/↔/∵/∴) are chosen by the editorial layer; the no-LLM
+// fallback can only mark plain sequence, so it uses → and
+// never invents a contrast or conclusion it cannot verify.
+export function formatLogicText(rawText, maxLen = MAX_CLAIM_LEN) {
+  const t = String(rawText || "").replace(/\s+/g, " ").trim()
+    .replace(/…+/g, "").replace(/\.{3,}/g, "")
     .replace(/議会と議会|市議会と議会/g, "EU理事会と欧州議会")
     .replace(/モデル\s*トレイ/g, "モデル学習");
-  if (!c) return `${doc.publisher || "一次機関"}による公式発表。詳細は原文リンクで確認できます。`;
-  return truncateClean(c, MAX_CLAIM_LEN);
+  if (!t) return "";
+  return truncateClean(t, maxLen)
+    .replace(/。\s*(?=\S)/g, " → ")
+    .replace(/。+$/g, "")
+    .replace(/\s*→\s*$/g, "")
+    .trim();
+}
+
+export function formatClaim(rawClaim, title = "", doc = {}) {
+  const c = formatLogicText(rawClaim, MAX_CLAIM_LEN);
+  if (!c) return `${doc.publisher || "一次機関"}による公式発表 → 詳細は原文リンクで確認`;
+  return c;
 }
 
 export async function translateWithGemini(docs, fetchImpl = fetch) {
@@ -420,9 +444,9 @@ export async function translateWithGemini(docs, fetchImpl = fetch) {
       "ルール:",
       `- title: 釣りタイトル禁止。ただし読者が「これは読むべきだ」と分かる具体性のある見出しにする。誰が・何を・どう変えたか、数値や固有名詞があれば入れる。直訳調・官僚調（〜について、〜に関するお知らせ）は避ける。24〜${MAX_NEWS_TITLE_LEN}文字。論文は内容が伝わる簡潔な題（${MAX_PAPER_TITLE_LEN}文字以内）。`,
       "- claim: 確定事実。何が起きたか・決まったかを数値・日付・対象込みで。文区切りは「。」でなく記号で論理関係を示す: ➡大きな帰結・本筋の転換、→小さな順接・因果、↔逆接・対比、∵理由、∴結論。末尾の「。」なし。1秒で関係が分かる形。見出しの繰り返し禁止。",
-      "- background: 背景・概念。この出来事がなぜ今起きたか、前提となる経緯や用語の意味を2〜3文（120〜300文字）。「自動収集」「選出されました」のような制作過程の説明は絶対に書かない。",
-      "- insight: なぜ重要か。読者の仕事・投資・生活・理解にどう関わるか、次に何が変わりうるかを2文（80〜200文字）。当たり前の一般論禁止。",
-      "- limit: 未確認点・注意点。この記事だけでは分からないこと、続報で確認すべき点を1文。なければ「現時点で大きな未確認点はない」と書く。",
+      "- background: 背景・概念。この出来事がなぜ今起きたか、前提となる経緯や用語の意味を120〜300文字。前提知識ゼロの読者が興味を持てる水準で。文区切りは「。」でなく記号で論理関係を示す: ➡大きな帰結・本筋の転換、→小さな順接・因果、↔逆接・対比、∵理由、∴結論。末尾の「。」なし。「自動収集」「選出されました」のような制作過程の説明は絶対に書かない。",
+      "- insight: なぜ重要か。読者の仕事・投資・生活・理解にどう関わるか、次に何が変わりうるかを80〜200文字。記号表記はbackgroundと同じ、末尾の「。」なし。当たり前の一般論禁止。",
+      "- limit: 未確認点・注意点。この記事だけでは分からないこと、続報で確認すべき点を短く。末尾の「。」なし。なければ空文字にする。",
       "- watch: 次に見る指標・出来事を2つ、短い名詞句で。",
       '出力は JSON 配列 [{"idx":0,"title":"...","claim":"...","background":"...","insight":"...","limit":"...","watch":["...","..."]}] のみとしてください。',
       JSON.stringify(targets),
@@ -448,7 +472,7 @@ export async function translateWithGemini(docs, fetchImpl = fetch) {
       const tr = byIdx.get(idx);
       if (!tr) return { ...doc, title: formatHeadline(doc.title, doc), claim: formatClaim(doc.claim, doc.title, doc) };
       const title = formatHeadline(typeof tr.title === "string" && tr.title.trim() ? tr.title.trim() : doc.title, doc);
-      const pick = (v, fallback, max) => (typeof v === "string" && v.trim() ? truncateClean(v.trim(), max) : fallback);
+      const pick = (v, fallback, max) => (typeof v === "string" && v.trim() ? formatLogicText(v.trim(), max) : fallback);
       return {
         ...doc,
         original_title: !isJapaneseText(doc.title) ? doc.title : doc.original_title,
@@ -485,7 +509,7 @@ export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
     const batch = docs.slice(i, i + 5);
     const done = await Promise.all(batch.map(async doc => {
       const origTitle = doc.title;
-      const fallbackClaim = `${doc.publisher}による一次発表・公開資料：「${origTitle}」。`;
+      const fallbackClaim = `${doc.publisher}による一次発表・公開資料：「${origTitle}」`;
       const isFallbackClaim = doc.claim === fallbackClaim;
       const needsTitle = !isJapaneseText(doc.title);
       const needsClaim = !isFallbackClaim && !isJapaneseText(doc.claim);
@@ -499,7 +523,7 @@ export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
         ? sentences.slice(2, 5).join(" ")
         : (doc.background && !isJapaneseText(doc.background) && doc.background.length >= 40 ? doc.background : null);
       if (!needsTitle && !needsClaim && !claimSource && !bgSource) {
-        return { ...doc, title: formatHeadline(doc.title, doc), claim: formatClaim(doc.claim, doc.title, doc) };
+        return { ...doc, title: formatHeadline(doc.title, doc), claim: formatClaim(doc.claim, doc.title, doc), background: formatLogicText(doc.background, 340) };
       }
       const [jaTitle, jaClaim, jaBackground] = await Promise.all([
         needsTitle ? translateTextToJa(doc.title, fetchImpl) : Promise.resolve(doc.title),
@@ -509,7 +533,7 @@ export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
       ]);
       const finalTitle = formatHeadline(jaTitle || doc.title, doc);
       const rawFinalClaim = isFallbackClaim && !(jaClaim && isJapaneseText(jaClaim))
-        ? `${doc.publisher}の公式公開資料。背景と詳細は原文リンクから一次確認できます。`
+        ? `${doc.publisher}の公式公開資料 → 背景と詳細は原文リンクから一次確認`
         : (jaClaim || doc.claim);
       const finalClaim = formatClaim(rawFinalClaim, finalTitle, doc);
       return {
@@ -517,7 +541,7 @@ export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
         ...(needsTitle && finalTitle !== origTitle ? { original_title: origTitle } : {}),
         title: finalTitle,
         claim: finalClaim,
-        ...(jaBackground && isJapaneseText(jaBackground) ? { background: truncateClean(jaBackground, 340) } : {}),
+        ...(jaBackground && isJapaneseText(jaBackground) ? { background: formatLogicText(jaBackground, 340) } : { background: formatLogicText(doc.background, 340) }),
       };
     }));
     localized.push(...done);
@@ -548,6 +572,7 @@ export function selectEditionStories(candidates, profile = DEFAULT_PROFILE, opti
     .filter(item => !blocked.has(String(item.publisher || "").toLowerCase()))
     .filter(item => !excludeUrls.has(normalizeCandidateUrl(item.url)))
     .filter(item => !excludeTitleKeys.has(normalizeTitleKey(item.title)))
+    .filter(item => /^\d{4}-\d{2}-\d{2}$/.test(item.publishedAt || ""))
     .map(item => {
       const subfield = item.subfield || inferSubfield(item.title, item.summary || "", item.topic);
       const tags = Array.isArray(item.tags) && item.tags.length ? item.tags.slice(0, 4) : inferTags(item.title, item.summary || "", item.baseTags);
@@ -720,7 +745,15 @@ export function toEditionDocument(item, issueDate = jstDate()) {
   const grade = severity >= 86 ? "S" : severity >= 78 ? "A" : severity >= 70 ? "B" : "C";
   const claim = item.summary && item.summary.length >= 24
     ? truncateClean(item.summary, 220)
-    : `${item.publisher}による一次発表・公開資料：「${item.title}」。`;
+    : `${item.publisher}による一次発表・公開資料：「${item.title}」`;
+  // Background must add information, not repeat the claim. Use only
+  // summary sentences past the ones the claim is built from; when
+  // there are none, leave it empty and let the UI hide the section.
+  const summarySentences = String(item.summary || "").replace(/\s+/g, " ").trim()
+    .split(/(?<=[.!?。])\s+/).filter(s => s.length > 20);
+  const background = summarySentences.length > 2
+    ? formatLogicText(summarySentences.slice(2, 5).join(" "), 340)
+    : "";
   const pubDate = /^\d{4}-\d{2}-\d{2}$/.test(item.publishedAt || "") ? item.publishedAt : issueDate;
   const dayDiff = (Date.parse(issueDate) - Date.parse(pubDate)) / 86400000;
   const safeDate = (dayDiff < 0 || dayDiff > 30) ? issueDate : pubDate;
@@ -737,8 +770,11 @@ export function toEditionDocument(item, issueDate = jstDate()) {
     selection_mode: item.selection_mode || "interest",
     title: item.title,
     claim,
-    insight: `${item.subfield}（${item.tags.join("・")}）の動きとして、${item.publisher}の発表内容が今後の前提をどう変えるかが焦点です。`,
-    limit: "続報で数値・条件の確定内容を確認する必要があります。",
+    // No template filler: without the editorial layer these stay
+    // empty and the UI hides the sections instead of printing
+    // the same sentence for every story.
+    insight: "",
+    limit: "",
     url: item.url,
     excerpt: item.summary ? truncateClean(stripByline(item.summary), 1200) : item.title,
     fit: [
@@ -754,12 +790,9 @@ export function toEditionDocument(item, issueDate = jstDate()) {
     evidence: [
       { publisher: item.publisher, url: item.url, result: "support" },
     ],
-    background: item.summary && item.summary.length >= 40 ? truncateClean(item.summary, 340) : `${item.subfield}をめぐる${item.publisher}の最新の動きです。`,
+    background,
     ...(terms.length ? { terms } : {}),
-    watch_metrics: [
-      `${item.publisher}による続報・公式ドキュメント更新`,
-      `${item.tags[0] || item.subfield}に関する他機関・競合の反応`,
-    ],
+    watch_metrics: [],
   };
 }
 
@@ -786,7 +819,7 @@ async function fetchSource(source, issueDate, fetchImpl = fetch) {
       title: String(x.paper.title || "").replace(/\s+/g, " ").trim(),
       url: `https://arxiv.org/abs/${x.paper.id}`,
       summary: String(x.paper.summary || "").replace(/\s+/g, " ").trim().slice(0, 600),
-      publishedAt: parseDateToJst(x.paper.publishedAt, issueDate),
+      publishedAt: parseDateToJst(x.paper.publishedAt, issueDate) || issueDate,
       topic: source.topic,
       kind: source.kind,
       publisher: source.publisher,
@@ -805,7 +838,7 @@ async function fetchSource(source, issueDate, fetchImpl = fetch) {
         title: String(x.display_title).replace(/\s+/g, " ").trim().slice(0, 180),
         url: x.url || x.pdfurl,
         summary: String(x.abstracts?.["cdata!"] || x.subsc || x.docty || "").replace(/\s+/g, " ").trim().slice(0, 600),
-        publishedAt: parseDateToJst((x.docdt || "").slice(0, 10), issueDate),
+        publishedAt: parseDateToJst((x.docdt || "").slice(0, 10), issueDate) || issueDate,
         topic: source.topic,
         kind: source.kind,
         publisher: source.publisher,
@@ -937,9 +970,16 @@ export async function buildEdition({
     await updateEditionArchive(edition);
   }
 
+  // The quality gate must count every template phrase and every
+  // text field the reader sees. A narrow regex once reported
+  // boilerplate=0 while insight/limit/watch templates remained.
+  const allText = d => [d.title, d.claim, d.background, d.insight, d.limit, ...(d.watch_metrics || [])].join(" ");
   const quality = {
-    boilerplate: documents.filter(d => /自動収集|選出されました/.test(`${d.background} ${d.insight} ${d.limit}`)).length,
-    ellipsis: documents.filter(d => /…/.test(`${d.title} ${d.claim}`)).length,
+    boilerplate: documents.filter(d => /自動収集|選出されました|今後の前提をどう変えるかが焦点|続報で数値・条件の確定内容|最新の動きです|による続報・公式ドキュメント更新|に関する他機関・競合の反応|背景解説が登録されていません/.test(allText(d))).length,
+    ellipsis: documents.filter(d => /…|\.{3,}/.test(allText(d))).length,
+    periods: documents.filter(d => /。/.test([d.title, d.claim, d.background, d.insight, d.limit].join(" "))).length,
+    duplicateBackground: documents.filter(d => d.background && d.claim && (d.background.startsWith(d.claim.slice(0, 40)) || d.claim.startsWith(d.background.slice(0, 40)))).length,
+    emptyBackground: documents.filter(d => !d.background).length,
     sGrade: documents.filter(d => d.grade === "S").length,
     maxPublisher: Math.max(0, ...Object.values(documents.reduce((m, d) => (m[d.publisher] = (m[d.publisher] || 0) + 1, m), {}))),
   };
@@ -955,7 +995,7 @@ if (isMain) {
     for (const [topic, stats] of Object.entries(report.summaryByTopic)) {
       console.log(`  - ${topic} (${topics[topic]}): ${stats.selected} stories (interest ${stats.interest} / explore ${stats.explore}, candidates ${stats.candidates})`);
     }
-    console.log(`Quality: boilerplate=${report.quality.boilerplate} ellipsis=${report.quality.ellipsis} S=${report.quality.sGrade} maxPublisher=${report.quality.maxPublisher}`);
+    console.log(`Quality: boilerplate=${report.quality.boilerplate} ellipsis=${report.quality.ellipsis} periods=${report.quality.periods} duplicateBackground=${report.quality.duplicateBackground} emptyBackground=${report.quality.emptyBackground} S=${report.quality.sGrade} maxPublisher=${report.quality.maxPublisher}`);
     console.log(`Succeeded sources (${report.succeededSources.length}): ${report.succeededSources.map(s => `${s.name}(${s.count})`).join(", ")}`);
     if (report.failedSources.length) {
       console.log(`Failed sources (${report.failedSources.length}):`);

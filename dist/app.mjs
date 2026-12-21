@@ -591,8 +591,7 @@ function inspectTabBody(r, tab) {
   if (tab === "why") {
     const terms = Array.isArray(d.terms) ? d.terms : [];
     return `<div ${panelAttrs}>
-      <h3>前提知識・背景</h3>
-      <p>${d.background ? html(d.background) : "この記事には背景解説が登録されていません。"}</p>
+      ${d.background ? `<h3>前提知識・背景</h3><p>${html(d.background)}</p>` : ""}
       ${d.formula ? `<h3>構造式</h3><div class="formula-box"><code>${html(d.formula)}</code></div>` : ""}
       ${terms.length ? `<h3>専門用語</h3><dl class="terms-dl">${terms.map(t => `<dt>${html(t.term)}</dt><dd>${html(t.definition)}</dd>`).join("")}</dl>` : ""}
     </div>`;
@@ -607,15 +606,15 @@ function inspectTabBody(r, tab) {
       <small>個人影響度 ${r.personal_score} / 100 · 社会影響度 ${r.impact_score} / 100（編集評価）</small>
     </div>`;
   }
-  const metricsList = Array.isArray(d.watch_metrics) ? d.watch_metrics : [];
+  const metricsList = (Array.isArray(d.watch_metrics) ? d.watch_metrics : [])
+    .filter(m => !/による続報・公式ドキュメント更新|に関する他機関・競合の反応/.test(m));
   const checked = getWatchChecks(d.id);
   const draft = watchMemoDrafts.get(d.id) || "";
   const alreadySaved = isSavedStory(d.url);
   const activeReminder = watchReminders.find(item => item.docId === d.id && item.status === "active");
   const remainDays = activeReminder ? daysBetween(jstDate(), activeReminder.dueDate) : 0;
   return `<div ${panelAttrs}>
-    <h3>今後追うべき指標</h3>
-    ${metricsList.length ? `<div class="watch-list" data-watch-doc="${html(d.id)}">${metricsList.map((m, i) => `<label class="watch-item"><input type="checkbox" data-watch-idx="${i}"${checked.includes(i) ? " checked" : ""}><span>${html(m)}</span></label>`).join("")}</div>` : "<p>追跡指標は登録されていません。</p>"}
+    ${metricsList.length ? `<h3>今後追うべき指標</h3><div class="watch-list" data-watch-doc="${html(d.id)}">${metricsList.map((m, i) => `<label class="watch-item"><input type="checkbox" data-watch-idx="${i}"${checked.includes(i) ? " checked" : ""}><span>${html(m)}</span></label>`).join("")}</div>` : ""}
     <div class="watch-remind-box">
       <div class="watch-remind-head"><strong>Watch 指標のふりかえり予約（1タップ）</strong>${activeReminder ? `<span class="watch-remind-badge">${remainDays <= 0 ? "期日到来" : `あと ${remainDays} 日`} · ${html(activeReminder.dueDate)}</span>` : ""}</div>
       <div class="watch-preset-row">
