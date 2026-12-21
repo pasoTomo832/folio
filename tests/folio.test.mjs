@@ -10,7 +10,7 @@ import { discover, classify, selectCandidates } from "../dist/discovery.mjs";
 import { courses, readingProgress, paperUrlKey, resolvePaperUrl, setPaperUrlOverride } from "../dist/papers.mjs";
 import { buildVerificationPrompt, formatObsidianMarkdown, obsidianFilename, normalizeURL, OBSIDIAN_INBOX_PATH, getObsidianInboxPath, setObsidianInboxPath, getObsidianAutoExport, setObsidianAutoExport } from "../dist/notebook.mjs";
 import { parseFeedXml, dedupeCandidates, selectEditionStories, toEditionDocument, buildEdition, isJapaneseText, localizeDocuments, formatHeadline, formatClaim, formatLogicText, updateEditionArchive, decodeEntities, MAX_NEWS_TITLE_LEN, MAX_PAPER_TITLE_LEN, MAX_CLAIM_LEN } from "../scripts/build-edition.mjs";
-import { parseDateToJst, dateFromUrl, parseFeedXml } from "../scripts/build-edition.mjs";
+import { parseDateToJst, dateFromUrl } from "../scripts/build-edition.mjs";
 import { syncNotesToObsidian, resolveObsidianOutDir } from "../scripts/sync-obsidian.mjs";
 import {
   THEMES, normalizeTheme, resolveEffectiveTheme,
