@@ -490,6 +490,98 @@ export async function translateWithGemini(docs, fetchImpl = fetch) {
   }
 }
 
+// --- No-key background backfill -------------------------------------------
+// Root cause of emptyBackground (24/30 on 2026-12-22): toEditionDocument
+// and the fallback below only build background from RSS summary
+// sentences [2..5], and most feeds ship 1-2 sentence summaries. When
+// the Gemini editorial layer is unavailable (key unset/failing), the
+// only remaining primary-source text is the article page itself, so
+// for selected docs whose background is still empty we fetch that one
+// page and reuse its own sentences (meta description / lead
+// paragraphs) that do not duplicate the claim. No invented text, no
+// template filler: any failure leaves background empty as before.
+// This runs only in the no-key path below, so a working Gemini layer
+// still wins and no article pages are fetched in that case.
+const ARTICLE_BOILERPLATE = /cookie|subscribe|sign up|sign in|log in|copyright|all rights reserved|share this|related articles|advertisement|privacy policy|terms of (use|service)|クッキー|プライバシー|著作権|関連記事|会員登録|ログイン|広告/i;
+
+export function extractArticleText(html) {
+  const raw = String(html || "").slice(0, 400000);
+  const metas = [];
+  for (const m of raw.matchAll(/<meta\b[^>]*>/gi)) {
+    const tag = m[0];
+    const key = (tag.match(/(?:property|name)\s*=\s*["']([^"']+)["']/i) || [])[1] || "";
+    if (!/^(og:description|twitter:description|description)$/i.test(key)) continue;
+    const content = (tag.match(/content\s*=\s*["']([^"']+)["']/i) || [])[1];
+    if (content) metas.push(decodeEntities(content).replace(/\s+/g, " ").trim());
+  }
+  const body = raw
+    .replace(/<(script|style|nav|header|footer|aside|noscript|svg|form|button)\b[\s\S]*?<\/\1>/gi, " ");
+  const paragraphs = [];
+  for (const m of body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const text = stripHtml(m[1]);
+    const minLen = isJapaneseText(text) ? 30 : 50;
+    if (text.length < minLen || ARTICLE_BOILERPLATE.test(text)) continue;
+    if (/^(by|published|updated|share|follow)\b/i.test(text)) continue;
+    paragraphs.push(text);
+    if (paragraphs.length >= 8) break;
+  }
+  return [...new Set([...metas, ...paragraphs])].join(" ");
+}
+
+function overlapTokens(text) {
+  const s = String(text || "").toLowerCase();
+  if (isJapaneseText(s)) {
+    const chars = s.replace(/[^\u3040-\u30ff\u4e00-\u9fff]/g, "");
+    const grams = new Set();
+    for (let i = 0; i + 1 < chars.length; i++) grams.add(chars.slice(i, i + 2));
+    return grams;
+  }
+  return new Set(s.match(/[a-z][a-z0-9-]{3,}/g) || []);
+}
+
+export function pickBackgroundSource(articleText, doc = {}) {
+  const known = overlapTokens(`${doc.title || ""} ${doc.claim || ""} ${doc.excerpt || ""}`);
+  const sentences = String(articleText || "").replace(/\s+/g, " ").trim()
+    .split(/(?<=[.!?])\s+|(?<=。)/)
+    .map(x => x.trim())
+    .filter(x => x.length > 20 && !ARTICLE_BOILERPLATE.test(x) && !/…|\.{3,}/.test(x));
+  const picked = [];
+  for (const sentence of sentences) {
+    const tokens = overlapTokens(sentence);
+    if (tokens.size >= 5) {
+      let shared = 0;
+      for (const t of tokens) if (known.has(t)) shared++;
+      // Same fact restated (lead paragraph / meta usually repeats the
+      // claim): skip it, background must add information.
+      if (shared / tokens.size > 0.65) continue;
+    }
+    if (picked.some(prev => prev === sentence)) continue;
+    picked.push(sentence);
+    if (picked.length >= 3 || picked.join(" ").length >= 500) break;
+  }
+  const joined = picked.join(" ").trim();
+  return joined.length >= 40 ? joined.slice(0, 700) : null;
+}
+
+export async function fetchArticleBackgroundSource(doc, fetchImpl = fetch) {
+  try {
+    const url = new URL(doc?.url || "");
+    if (!/^https?:$/.test(url.protocol) || /\.pdf$/i.test(url.pathname)) return null;
+    const res = await fetchImpl(url.href, {
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      headers: { "User-Agent": "FolioBot/1.0 (+https://github.com/)", Accept: "text/html" },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return null;
+    const type = res.headers?.get?.("content-type") || "";
+    if (type && !/text\/html|application\/xhtml|text\/plain/i.test(type)) return null;
+    return pickBackgroundSource(extractArticleText(await res.text()), doc);
+  } catch {
+    return null; // paywall / timeout / bot block: stay empty, never crash the edition
+  }
+}
+
 export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
   if (process.env.GEMINI_API_KEY) {
     const edited = [];
@@ -519,9 +611,15 @@ export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
       const sentences = String(doc.excerpt || "").replace(/\s+/g, " ").trim()
         .split(/(?<=[.!?。])\s+/).filter(s => s.length > 20);
       const claimSource = isFallbackClaim && sentences.length ? sentences.slice(0, 2).join(" ") : null;
-      const bgSource = sentences.length > 2
+      let bgSource = sentences.length > 2
         ? sentences.slice(2, 5).join(" ")
         : (doc.background && !isJapaneseText(doc.background) && doc.background.length >= 40 ? doc.background : null);
+      // Still empty (short RSS summary): backfill from the article
+      // page itself. Only these docs are fetched, in the existing
+      // batches of 5, each with its own timeout.
+      if (!bgSource && !doc.background) {
+        bgSource = await fetchArticleBackgroundSource(doc, fetchImpl);
+      }
       if (!needsTitle && !needsClaim && !claimSource && !bgSource) {
         return { ...doc, title: formatHeadline(doc.title, doc), claim: formatClaim(doc.claim, doc.title, doc), background: formatLogicText(doc.background, 340) };
       }
@@ -536,12 +634,18 @@ export async function localizeDocuments(docs, { fetchImpl = fetch } = {}) {
         ? `${doc.publisher}の公式公開資料 → 背景と詳細は原文リンクから一次確認`
         : (jaClaim || doc.claim);
       const finalClaim = formatClaim(rawFinalClaim, finalTitle, doc);
+      const formattedBackground = jaBackground && isJapaneseText(jaBackground)
+        ? formatLogicText(jaBackground, 340) : formatLogicText(doc.background, 340);
+      // Last guard against claim duplication after translation.
+      const finalBackground = formattedBackground && finalClaim
+        && (formattedBackground.startsWith(finalClaim.slice(0, 40)) || finalClaim.startsWith(formattedBackground.slice(0, 40)))
+        ? "" : formattedBackground;
       return {
         ...doc,
         ...(needsTitle && finalTitle !== origTitle ? { original_title: origTitle } : {}),
         title: finalTitle,
         claim: finalClaim,
-        ...(jaBackground && isJapaneseText(jaBackground) ? { background: formatLogicText(jaBackground, 340) } : { background: formatLogicText(doc.background, 340) }),
+        background: finalBackground,
       };
     }));
     localized.push(...done);
