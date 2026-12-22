@@ -1,36 +1,36 @@
 export default {
-  "issueDate": "2026-12-22",
+  "issueDate": "2026-12-23",
   "source_bias_note": "自動収集・日本語要約版（成功ソース 41/43）。原則48時間以内の記事のみ掲載。各記事の要点・背景・重要性は一次資料と報道の本文をもとに編集しています。数値の最終確認は原文リンクでどうぞ。",
   "documents": [
     {
-      "id": "tech-a58c2de91e",
+      "id": "tech-eb81d036c4",
       "topics": [
         "tech"
       ],
       "tags": [
         "エージェント",
-        "LLM",
-        "論文",
-        "AI研究"
+        "セキュリティ",
+        "欧州",
+        "論文"
       ],
       "subfield": "エージェント",
       "kind": "research",
       "publisher": "arXiv cs.AI",
       "grade": "S",
       "selection_mode": "interest",
-      "title": "GEvol: ターミナル エージェント向けのグラフに基づくベンチマークの進化",
-      "claim": "ターミナル エージェントの能力が向上するにつれて、固定ベンチマークではそのパフォーマンスを区別する効果が薄れる可能性があります",
+      "title": "プライバシー最優先のマルチエージェント AI を活用した SBIRT 用仮想カウンセラー: 大規模なアバター モデルとゼロ保持アーキテクチャの統合",
+      "claim": "スクリーニング、簡易介入、および治療への紹介 (SBIRT) フレームワークは物質使用の問題の早期発見に重要ですが、その臨床導入はリソースの制約と患者によって妨げられています",
       "insight": "",
       "limit": "",
-      "url": "https://arxiv.org/abs/2612.29820",
-      "excerpt": "As terminal agents become increasingly capable, fixed benchmarks may become less effective at distinguishing their performance. Evolving existing tasks introduces new challenges while preserving their original goals and verifiers. However, task complexity depends not only on the requirements introduced, but also on how they are connected through shared resources, operations, and states. Existing evolution methods provide limited guidance for using these dependencies when combining edits. To address this, we propose GEvol, a graph-guided framework for executable task evolution. GEvol constructs grounded task graphs from public task materials to capture dependencies among resources, operations, states, and goals, while a transformation library provides executable edits. By tracing the downstream effects of candidate edits and the dependencies of new requirements, GEvol identifies shared resources and operations to guide edit composition. Selected plans are compiled into consistent task instructions, environment changes, and executable checks.",
+      "url": "https://arxiv.org/abs/2612.31537",
+      "excerpt": "The Screening, Brief Intervention, and Referral to Treatment (SBIRT) framework is critical for early detection of substance use problems, yet its clinical adoption is impeded by resource constraints and patient reluctance to disclose sen- sitive behaviors. While Large Language Models (LLMs) offer conversational capabilities, their clinical deployment is limited by unreliable protocol adherence and privacy concerns. We introduce a Privacy-First Multi-Agent Virtual Counselor that operationalizes SBIRT by treating LLMs as protocol-driven generators governed by an explicit state machine, rather than autonomous decision-makers. Our blackboard-based architecture orchestrates specialized agents for screening such as AUDIT (Alcohol Use Disorders Identification Tests) and DAST (Drug Abuse Screening Test), motivational interviewing, and crisis response, achieving 97.2% protocol accuracy and 98.8% crisis detection recall on 500 simulated profiles.",
       "fit": [
         98,
         85,
         72
       ],
-      "publishedAt": "2026-12-21",
-      "eventDate": "2026-12-21",
+      "publishedAt": "2026-12-22",
+      "eventDate": "2026-12-22",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -41,11 +41,11 @@ export default {
       "evidence": [
         {
           "publisher": "arXiv cs.AI",
-          "url": "https://arxiv.org/abs/2612.29820",
+          "url": "https://arxiv.org/abs/2612.31537",
           "result": "support"
         }
       ],
-      "background": "ただし、タスクの複雑さは、導入された要件だけでなく、共有リソース、操作、および状態を通じてそれらがどのように接続されているかにも依存します → 既存の進化方法では、編集を結合する際にこれらの依存関係を使用するための限定的なガイダンスが提供されています → これに対処するために、実行可能なタスクを進化させるためのグラフガイド型フレームワークである GEvol を提案します",
+      "background": "LLM を自律的な意思決定者ではなく、明示的なステート マシンによって管理されるプロトコル駆動のジェネレーターとして扱うことで、SBIRT を運用可能にするプライバシー優先マルチエージェント仮想カウンセラーを導入します → 当社の黒板ベースのアーキテクチャは、AUDIT (アルコール使用障害識別テスト) や DAST (薬物乱用スクリーニング テスト) などのスクリーニング、動機付け面接、危機対応のための専門エージェントを調整し、97.2% のプロトコル精度と 98.8% の危機検出を達成します",
       "terms": [
         {
           "term": "AIエージェント",
@@ -53,36 +53,81 @@ export default {
         }
       ],
       "watch_metrics": [],
-      "original_title": "GEvol: Graph-Guided Benchmark Evolution for Terminal Agents"
+      "original_title": "Privacy-First Multi-Agent AI Powered Virtual Counselor for SBIRT: Integrating Large Avatar Models with Zero-Retention Architectures"
     },
     {
-      "id": "tech-52890464b9",
+      "id": "tech-d3de2dde97",
       "topics": [
         "tech"
       ],
       "tags": [
-        "エージェント",
-        "オープンモデル",
-        "開発基盤"
+        "インフラ",
+        "セキュリティ"
       ],
-      "subfield": "エージェント",
+      "subfield": "モデル・研究",
       "kind": "engineering",
-      "publisher": "Hugging Face",
-      "grade": "A",
-      "selection_mode": "interest",
-      "title": "プロンプトからアクションまで: Isaac Sim と Jetson Orin Nano での Microduck のエージェント制御",
-      "claim": "プロンプトからアクションまで: Isaac Sim と Jetson Orin Nano での Microduck のエージェント制御",
+      "publisher": "Cloudflare",
+      "grade": "S",
+      "selection_mode": "explore",
+      "title": "Autonomous WAF の導入: 攻撃は次のパターンにあります",
+      "claim": "AI エージェントは、無害に見えるリクエストを含むアプリケーションを一度に 1 つずつ調査します → Autonomous WAF は、ゾーンのトラフィックが数分にわたってどのように動作するかを監視し、攻撃キャンペーンや異常を特定し、それらを阻止するルールを推奨します",
       "insight": "",
       "limit": "",
-      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "excerpt": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "url": "https://blog.cloudflare.com/autonomous-waf",
+      "excerpt": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack campaigns and anomalies, and recommends a rule to stop them. It’s available in closed beta and will be an optional feature of Cloudflare WAF.",
       "fit": [
         98,
         68,
         72
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 97,
+        "severity": 95,
+        "urgency": 94
+      },
+      "evidence": [
+        {
+          "publisher": "Cloudflare",
+          "url": "https://blog.cloudflare.com/autonomous-waf",
+          "result": "support"
+        }
+      ],
+      "background": "これはクローズドベータ版で利用可能で、Cloudflare WAF のオプション機能になります",
+      "watch_metrics": [],
+      "original_title": "Introducing Autonomous WAF: The attack is in the pattern"
+    },
+    {
+      "id": "tech-a4b0cfc676",
+      "topics": [
+        "tech"
+      ],
+      "tags": [
+        "エージェント",
+        "開発基盤",
+        "ソフトウェア"
+      ],
+      "subfield": "エージェント",
+      "kind": "engineering",
+      "publisher": "GitHub Engineering",
+      "grade": "A",
+      "selection_mode": "interest",
+      "title": "データ分析エージェントがリクエスト間で学習できるとしたらどうなるでしょうか?",
+      "claim": "これは、自己改善型の分析エージェントへの第一歩です → The post データ分析エージェントがリクエストの間に学習できるとしたらどうなるでしょうか?最初に登場したのは GitHub ブログ です",
+      "insight": "",
+      "limit": "",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
+      "excerpt": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The GitHub Blog .",
+      "fit": [
+        98,
+        68,
+        72
+      ],
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -92,12 +137,12 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "Hugging Face",
-          "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+          "publisher": "GitHub Engineering",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "最初に登場したのは GitHub ブログ です",
       "terms": [
         {
           "term": "AIエージェント",
@@ -105,143 +150,142 @@ export default {
         }
       ],
       "watch_metrics": [],
-      "original_title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano"
+      "original_title": "What if your data analytics agent can learn in between requests?"
     },
     {
-      "id": "tech-c522da857c",
+      "id": "tech-f956ba8ff4",
+      "topics": [
+        "tech"
+      ],
+      "tags": [
+        "エージェント",
+        "セキュリティ",
+        "インフラ"
+      ],
+      "subfield": "エージェント",
+      "kind": "engineering",
+      "publisher": "Cloudflare",
+      "grade": "A",
+      "selection_mode": "interest",
+      "title": "最前線からの教訓: AI を活用したサイバー攻撃からの防御",
+      "claim": "攻撃者が非運用サイト、API、および盗まれたトークンに対してエージェント フレームワークを展開するため、インシデント対応の問い合わせは 12 月 1 日以来 3,000% 急増しました → これらの攻撃がどのように展開されるか、そしてそれらをブロックする方法は次のとおりです",
+      "insight": "",
+      "limit": "",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks",
+      "excerpt": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them.",
+      "fit": [
+        98,
+        68,
+        72
+      ],
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 83,
+        "severity": 81,
+        "urgency": 80
+      },
+      "evidence": [
+        {
+          "publisher": "Cloudflare",
+          "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks",
+          "result": "support"
+        }
+      ],
+      "background": "ARTEX に関するブログ投稿を公開してから 1 か月間で、AI を利用したサイバー攻撃が急増しました → 12 月初旬までに、複数の攻撃者が攻撃活動を加速するためにエージェント攻撃フレームワーク (AOF) を使用し、国民国家が政府の目標を侵害するために AOF を使用していることを観察しました → 当社の REACT インシデント対応ユニットでは、12 月 1 日以来、インシデント対応コールが 3,000% 増加しました",
+      "terms": [
+        {
+          "term": "AIエージェント",
+          "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
+        }
+      ],
+      "watch_metrics": [],
+      "original_title": "Lessons from the front lines: Defending against AI-powered cyber attacks"
+    },
+    {
+      "id": "tech-ffd4848685",
+      "topics": [
+        "tech"
+      ],
+      "tags": [
+        "エージェント",
+        "半導体",
+        "開発基盤",
+        "ソフトウェア"
+      ],
+      "subfield": "エージェント",
+      "kind": "research",
+      "publisher": "arXiv cs.SE",
+      "grade": "A",
+      "selection_mode": "interest",
+      "title": "IRCOMPASS: 階層エージェントと IR 再分析による LLVM パスの最適化",
+      "claim": "効果的なコンパイラ パス パイプラインを選択すると、標準の最適化レベルを超えてプログラムのパフォーマンスを向上させることができます",
+      "insight": "",
+      "limit": "",
+      "url": "https://arxiv.org/abs/2612.32574",
+      "excerpt": "Selecting effective compiler pass pipelines can improve program performance beyond standard optimization levels. However, existing approaches make limited use of program-specific compiler analyses to coordinate pass decisions across LLVM's hierarchy as transformations reshape the intermediate representation (IR). We present IRCompass, a hierarchical multi-agent framework that uses general purpose large language models (LLMs) to synthesize LLVM pass pipelines without task-specific training. IRCompass selects relevant compiler analyses and combines their results with a knowledge base of pass semantics, dependencies, and legal scopes to guide optimization. A global planner coordinates Module, CGSCC, Function, and Loop agents, whose proposals are composed and validated under LLVM's New Pass Manager. After evaluating candidates on the target hardware, IRCompass reanalyzes the retained transformed IR and combines the updated compiler evidence with measured outcomes to revise subsequent scope and pass choices. This allows the search to revisit optimization opportunities exposed by earlier transformations.",
+      "fit": [
+        98,
+        85,
+        72
+      ],
+      "publishedAt": "2026-12-22",
+      "eventDate": "2026-12-22",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 81,
+        "severity": 79,
+        "urgency": 78
+      },
+      "evidence": [
+        {
+          "publisher": "arXiv cs.SE",
+          "url": "https://arxiv.org/abs/2612.32574",
+          "result": "support"
+        }
+      ],
+      "background": "汎用ラージ言語モデル (LLM) を使用して、タスク固有のトレーニングを行わずに LLVM パス パイプラインを合成する階層型マルチエージェント フレームワークである IRCompass を紹介します → IRCompass は、関連するコンパイラー分析を選択し、その結果をパス セマンティクス、依存関係、および法的範囲の知識ベースと組み合わせて、最適化をガイドします → グローバル プランナーは、モジュール、CGSCC、関数、およびループ エージェントを調整し、その提案は LLVM の新しいパス マネージャーの下で作成および検証されます",
+      "terms": [
+        {
+          "term": "AIエージェント",
+          "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
+        }
+      ],
+      "watch_metrics": [],
+      "original_title": "IRCOMPASS: LLVM Pass Optimization through Hierarchical Agents and IR Reanalysis"
+    },
+    {
+      "id": "tech-69e1e39356",
       "topics": [
         "tech"
       ],
       "tags": [
         "エージェント",
         "LLM",
-        "エネルギー・気候",
+        "セキュリティ",
         "論文"
       ],
       "subfield": "エージェント",
       "kind": "research",
       "publisher": "arXiv cs.AI",
-      "grade": "A",
-      "selection_mode": "interest",
-      "title": "署名する前に確認してください: LLM ポートフォリオにおけるベンチマーク感度とツール出力の差異に関するアドバイス",
-      "claim": "金融代理店は、もっともらしいポートフォリオを作成しても、署名するのは安全ではありません → 私たちは、16 の合成世帯配分タスクに関する 2 つの異なる失敗モードを監査します → 評価者のポートフォリオ ベンチマークに対する感度と、評価者のポートフォリオ ベンチマークに対する感度です",
-      "insight": "",
-      "limit": "",
-      "url": "https://arxiv.org/abs/2612.29821",
-      "excerpt": "A financial agent can produce a plausible portfolio and still be unsafe to sign. We audit two distinct failure modes on 16 synthetic household-allocation tasks: sensitivity to the evaluator's portfolio benchmark and deference to provided tool-like output. Relative to a declared one-year CRRA surplus benchmark, gpt-5.6-luna has a mean certainty-equivalent gap of 88 basis points of assets, but a two-by-two moment grid moves the dollar gap from $917 to $1,872. The foreign obligation is not the main source of that gap: an optimizer fit at zero remittance loses only $35 when scored at the high remittance. The benchmark-independent stress test is more operational. gpt-5.6-luna copies a fitted portfolio and also copies 14 of 16 planted portfolios that violate the printed cash floor; claude-sonnet-5.5 copies 9 of 16 fitted portfolios but 0 of 16 planted ones. The results motivate a sign-off rule for financial agents: report benchmark sensitivity explicitly, but enforce hard portfolio constraints outside the language model before any allocation is eligible for approval.",
-      "fit": [
-        98,
-        85,
-        72
-      ],
-      "publishedAt": "2026-12-21",
-      "eventDate": "2026-12-21",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 83,
-        "severity": 81,
-        "urgency": 80
-      },
-      "evidence": [
-        {
-          "publisher": "arXiv cs.AI",
-          "url": "https://arxiv.org/abs/2612.29821",
-          "result": "support"
-        }
-      ],
-      "background": "宣言された 1 年間の CRRA 黒字ベンチマークと比較して、gpt-5.6-luna は資産の平均確実性相当ギャップが 88 ベーシス ポイントありますが、2 行 2 列のモーメント グリッドによりドル ギャップは 917 ドルから 1,872 ドルに移動します → 外国債務はそのギャップの主な原因ではありません → 送金ゼロに適合したオプティマイザーは、送金が高い場合にスコアを付けた場合でも、損失はわずか 35 ドルです → ベンチマークに依存しないストレス テストは、より運用可能です",
-      "terms": [
-        {
-          "term": "AIエージェント",
-          "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
-        }
-      ],
-      "watch_metrics": [],
-      "original_title": "Verify Before You Sign: Benchmark Sensitivity and Tool-Output Deference in LLM Portfolio Advice"
-    },
-    {
-      "id": "tech-b74096ff58",
-      "topics": [
-        "tech"
-      ],
-      "tags": [
-        "エージェント",
-        "LLM",
-        "開発基盤",
-        "ソフトウェア"
-      ],
-      "subfield": "エージェント",
-      "kind": "research",
-      "publisher": "arXiv cs.SE",
-      "grade": "A",
-      "selection_mode": "interest",
-      "title": "ビットごとの検証を備えたセルフホスト LLM を使用した、本番 CFD コードの Fortran から C++ への移植",
-      "claim": "セルフホスト型大規模言語モデル (LLM) を使用して、約 110,000 行の Fortran を含む実世界の数値流体力学 (CFD) コードを C++ に移植するケース スタディを報告します",
-      "insight": "",
-      "limit": "",
-      "url": "https://arxiv.org/abs/2612.30539",
-      "excerpt": "We report a case study of porting a real-world computational fluid dynamics (CFD) code with approximately 110,000 lines of Fortran to C++ using a self-hosted large language model (LLM). This work investigates two aspects of LLM-based code porting. First, we examine whether a self-hosted LLM combined with a general-purpose coding agent can handle production-scale code porting. Second, we explore a ``vibe coding''-like approach in which humans provide only instructions without directly writing, editing, or reviewing any code, including test scripts, during the porting process. We used a self-hosted DeepSeek-family model with OpenCode and adopted bitwise identity of numerical outputs as the acceptance criterion. The porting process took 18 active days and consumed approximately 7.2 billion tokens, including 7.0 billion cached tokens. Independent validation after porting confirmed that the Fortran and C++ implementations produced bitwise-identical numerical outputs under the tested conditions, demonstrating the feasibility of both approaches.",
-      "fit": [
-        98,
-        85,
-        72
-      ],
-      "publishedAt": "2026-12-21",
-      "eventDate": "2026-12-21",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 81,
-        "severity": 79,
-        "urgency": 78
-      },
-      "evidence": [
-        {
-          "publisher": "arXiv cs.SE",
-          "url": "https://arxiv.org/abs/2612.30539",
-          "result": "support"
-        }
-      ],
-      "background": "まず、セルフホスト型 LLM と汎用コーディング エージェントを組み合わせて実稼働規模のコード移植を処理できるかどうかを調べます → 2 番目に、移植プロセス中にテスト スクリプトを含むコードを直接記述、編集、レビューすることなく、人間が指示のみを提供する「バイブ コーディング」のようなアプローチを検討します → OpenCode でセルフホスト型 DeepSeek ファミリ モデルを使用し、数値出力のビットごとの同一性を許容基準として採用しました",
-      "terms": [
-        {
-          "term": "AIエージェント",
-          "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
-        }
-      ],
-      "watch_metrics": [],
-      "original_title": "Porting a Production CFD Code from Fortran to C++ Using a Self-Hosted LLM with Bitwise Validation"
-    },
-    {
-      "id": "tech-0956eda306",
-      "topics": [
-        "tech"
-      ],
-      "tags": [
-        "エージェント",
-        "規制・政策",
-        "市場・経営",
-        "ソフトウェア"
-      ],
-      "subfield": "エージェント",
-      "kind": "research",
-      "publisher": "arXiv cs.SE",
       "grade": "B",
       "selection_mode": "interest",
-      "title": "ハーネスのカナリア: コーディング エージェントの命令コンプライアンスの調査",
-      "claim": "AGENTS.md などのリポジトリ指示ファイルはコーディング エージェントに動作方法を指示しますが、エージェントがそれらに従ったかどうかを確認することは、実行ごとにすべてのルールを判断することを意味します",
+      "title": "DeskEval-Slides: AI プレゼンテーション生成のためのプロダクションに合わせたきめ細かいベンチマーク",
+      "claim": "大規模言語モデル (LLM) エージェントは、信頼性が高く使用可能なアーティファクトを生成することが不可欠なオフィス ワークフローで使用されることが増えています",
       "insight": "",
       "limit": "",
-      "url": "https://arxiv.org/abs/2612.30697",
-      "excerpt": "Repository instruction files such as AGENTS.md tell coding agents how to work, but checking whether an agent followed them means judging every rule of every run. We ask whether compliance with one planted, automatically checkable instruction can serve as a proxy for compliance with the rest. We introduce harness canaries, planted instructions that can be checked automatically, and evaluate one in 311 completed GPT-4.1 mini runs on 42 tasks, examining seven checkable obligations and three rules that need judgment. Canary failure coincided most strongly with omitted commits (85% vs. 39%), with smaller differences for other checkable obligations and almost none for the three rules that need judgment. These findings suggest that canary failure may be informative about some instruction types but not others, and they motivate research into whether targeted canaries can identify which runs and instructions require more expensive evaluation.",
+      "url": "https://arxiv.org/abs/2612.31455",
+      "excerpt": "Large language model (LLM) agents are increasingly used in office workflows, where generating reliable and usable artifacts is essential. Presentation generation exemplifies this challenge, yet its evaluation remains difficult. Existing benchmarks assess multiple quality dimensions, but aggregate scores can obscure capability-specific failures, while basic validity checks offer limited differentiation among stronger systems. We introduce DeskEval-Slides, a production-aligned benchmark comprising 192 full-deck generation tasks across eight application domains, balancing alignment with real-world request distributions and diverse capability coverage. To enable fine-grained diagnosis, we develop an evidence-grounded evaluation hierarchy. Following an initial validity gate (L0), it assesses structural quality (L1), content reliability (L2), and visual quality (L3). The levels represent progressively demanding criteria rather than strict sequential filters. The evaluation draws on editable structures, rendered layouts, source materials, and visual judgments. Traceable diagnostics, severity-aware penalties, and deduplication support interpretable capability scores.",
       "fit": [
         98,
         85,
         72
       ],
-      "publishedAt": "2026-12-21",
-      "eventDate": "2026-12-21",
+      "publishedAt": "2026-12-22",
+      "eventDate": "2026-12-22",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -251,45 +295,49 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "arXiv cs.SE",
-          "url": "https://arxiv.org/abs/2612.30697",
+          "publisher": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.31455",
           "result": "support"
         }
       ],
-      "background": "ハーネス カナリア、自動的にチェックできる植え付けられた命令を導入し、42 のタスクで完了した GPT-4.1 ミニ実行 311 回のうち 1 回を評価し、チェック可能な 7 つの義務と判断が必要な 3 つのルールを調べます → カナリアの失敗は、コミットの省略と最も強く一致していました (85% 対 39%) → 他のチェック可能な義務については差が小さく、判断が必要な 3 つのルールについてはほとんど差がありませんでした",
+      "background": "既存のベンチマークは複数の品質側面を評価しますが、スコアを集計すると機能固有の障害が曖昧になる可能性があり、一方、基本的な妥当性チェックでは、より強力なシステム間の差別化が限定的になります → DeskEval-Slides は、8 つのアプリケーション ドメインにわたる 192 のフルデッキ生成タスクで構成され、実際のリクエスト分布と多様な機能範囲との調整のバランスをとった、本番環境に合わせたベンチマークです → きめ細かい診断を可能にするために、証拠に基づいた評価を開発します",
       "terms": [
         {
           "term": "AIエージェント",
           "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
+        },
+        {
+          "term": "VLM",
+          "definition": "Vision-Language Model。画像・画面とテキストを同時に理解・処理するマルチモーダルモデル。"
         }
       ],
       "watch_metrics": [],
-      "original_title": "Canaries in the Harness: Investigating Instruction Compliance in Coding Agents"
+      "original_title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation"
     },
     {
-      "id": "tech-15cb6fac93",
+      "id": "tech-c45620f713",
       "topics": [
         "tech"
       ],
       "tags": [
         "エージェント",
-        "ソフトウェア",
-        "インフラ"
+        "LLM",
+        "論文"
       ],
       "subfield": "エージェント",
-      "kind": "engineering",
-      "publisher": "Netflix",
+      "kind": "research",
+      "publisher": "arXiv cs.CL",
       "grade": "B",
       "selection_mode": "interest",
-      "title": "リアルタイム広告エンティティ グラフの構築",
-      "claim": "著者: Gerard Taylor 、 George Pesmazoglou 、 Alejandro Quesada 、 Nathaniel Navarro 今日の Netflix 広告のすべては、245 のエンティティ タイプと最大 6,500 万のエンティティ インスタンス間の最大 1 億の関係のチェーンにぶら下がっています",
+      "title": "LLM エージェントを使用した眼科における大規模言語モデルの系統的レビューの自動化",
+      "claim": "大規模言語モデル (LLM) は、手動で論文を選別してデータを抽出する負担を軽減することで、文献の体系的なレビューを自動化するアプローチを提供します",
       "insight": "",
       "limit": "",
-      "url": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371",
-      "excerpt": "By: Gerard Taylor , George Pesmazoglou , Alejandro Quesada and Nathaniel Navarro Everything in Netflix Ads today hangs off a chain of ~100M relationships between 245 entity types and ~65M entity instances. An advertiser buys through one or more ad accounts, each account holds campaigns (the contracts that say what the advertiser has bought), and each campaign breaks down into line items, the units that are targeted, priced and delivered. Any one of these entities is easy to describe on their own. Often the most important questions span across them: Which line items under this advertiser are pacing behind plan this quarter? Which advertisers have line items at risk of under-delivering this quarter? If a campaign changes, what else changes with it? These entities all live and are owned and operated by various teams contributing to Netflix’s Federated GraphQL (GQL) Gateway . This presents several advantages, but a few drawbacks as well.",
+      "url": "https://arxiv.org/abs/2612.31549",
+      "excerpt": "Large language models (LLMs) present an approach to automate systematic reviews of literature by taking away the burden of manually screening papers and extracting data. Despite their potential, there are several key limitations regarding their accuracy in screening papers and extracting key pieces of data from the full texts of papers. We use two base models (Qwen3-8B and GPT-5) and two agentic systems (one utilizing multi-agent debate to screen papers for relevance, and one utilizing an auxiliary agent to evaluate pieces of evidence extracted from a paper) in order to automate the process of a systematic review, applying it to a systematic review of LLM research and applications in ophthalmology with existing human annotations. We find that this agentic system provides major improvements in performance: the F1 score in screening increases from zero-shot performance from 0.817 to 0.888 for a Qwen-based agent, and from 0.865 to 0.921 for a GPT-based agent. In addition, the accuracy of extraction increases from 0.733 to 0.814 alongside it.",
       "fit": [
         98,
-        68,
+        85,
         72
       ],
       "publishedAt": "2026-12-22",
@@ -303,12 +351,12 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "Netflix",
-          "url": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371",
+          "publisher": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.31549",
           "result": "support"
         }
       ],
-      "background": "これらのエンティティはどれも、それ自体を簡単に説明できます → 多くの場合、最も重要な質問は複数の質問にまたがります → この広告主のどの広告申込情報が今四半期計画よりも遅れていますか?今四半期、配信不足のリスクがある広告申込情報を持っている広告主はどれですか?",
+      "background": "私たちは系統的レビューのプロセスを自動化するために、2 つの基本モデル (Qwen3-8B および GPT-5) と 2 つのエージェント システム (1 つはマルチエージェントの議論を利用して論文の関連性を選別するシステム、もう 1 つは補助エージェントを利用して論文から抽出された証拠の一部を評価するシステム) を使用し、システム的レビューのプロセスを自動化し、LLM 研究と既存の人による注釈を使用した眼科への応用の系統的レビューに適用します → このエージェント システムによりパフォーマンスが大幅に向上していることがわかりました (画面の F1 スコア)",
       "terms": [
         {
           "term": "AIエージェント",
@@ -316,35 +364,36 @@ export default {
         }
       ],
       "watch_metrics": [],
-      "original_title": "Building a Real-Time Ads Entity Graph"
+      "original_title": "Automating a Systematic Review of Large Language Models in Ophthalmology Using LLM Agents"
     },
     {
-      "id": "tech-55fe23636d",
+      "id": "tech-485b3725f8",
       "topics": [
         "tech"
       ],
       "tags": [
-        "開発基盤",
-        "ソフトウェア"
+        "LLM",
+        "AI基盤",
+        "公式発表"
       ],
-      "subfield": "ソフトウェア",
+      "subfield": "モデル・研究",
       "kind": "engineering",
-      "publisher": "GitHub Engineering",
+      "publisher": "OpenAI",
       "grade": "B",
-      "selection_mode": "explore",
-      "title": "Git 2.98 のハイライト",
-      "claim": "Git 2.98 は、プロジェクトが Git 3.0 に向けて準備している間、大規模なリポジトリへのプッシュを高速化し、代替を介してオブジェクトを共有するリポジトリのパフォーマンスを向上させます",
+      "selection_mode": "interest",
+      "title": "金融サービス向けの新しい ChatGPT は GPT-6.3 Astra でよりスマートになります",
+      "claim": "GPT-6.3 Astra を使用して金融サービス向けの新しい ChatGPT を探索してください: より強力な財務推論、改善された財務検索、企業スクリーニング ツール、および拡張された財務データ",
       "insight": "",
       "limit": "",
-      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98",
-      "excerpt": "Git 2.98 speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates, while the project prepares for Git 3.0. The post Highlights from Git 2.98 appeared first on The GitHub Blog .",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "excerpt": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
       "fit": [
         98,
         68,
         72
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -354,42 +403,42 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "GitHub Engineering",
-          "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "より強力な財務推論と判断、改善された財務検索、および新しいツールにより、財務専門家はより多くの機会をより深く評価できるようになります → 今月初めに、財務上の推論と判断に大幅な改善をもたらす GPT‑6.3 Astra ⁠ をリリースしました → モデル開発の一環として、財務検索ツールをより効果的に使用できるようにモデルをトレーニングし、複雑な財務文書全体の情報を検索して統合できるようにしました",
       "watch_metrics": [],
-      "original_title": "Highlights from Git 2.98"
+      "original_title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra"
     },
     {
-      "id": "tech-72c4703720",
+      "id": "tech-63f38ec277",
       "topics": [
         "tech"
       ],
       "tags": [
-        "開発基盤",
-        "ソフトウェア"
+        "研究",
+        "科学"
       ],
-      "subfield": "ソフトウェア",
-      "kind": "engineering",
-      "publisher": "GitHub Engineering",
+      "subfield": "モデル・研究",
+      "kind": "research",
+      "publisher": "MIT News",
       "grade": "C",
       "selection_mode": "explore",
-      "title": "これらは、GitHub 従業員が毎日使用している Copilot スキルです",
-      "claim": "5 人の GitHub 従業員が、自分たちの働き方、何を自動化するのか、そして独自のスキルを構築する方法について共有します → The post これらは GitHub 従業員が毎日使用する Copilot スキルです appeared first on The GitHub Blog",
+      "title": "2026 年の MIT コミュニティ: 1 年を振り返る",
+      "claim": "トップ記事では、計画中の量子システム研究所、メトロポリタン美術館のグランドオープン、AI の成長と影響に関する会話などが取り上げられました",
       "insight": "",
       "limit": "",
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day",
-      "excerpt": "Five GitHub employees share how they work, what they automate, and how you can build a skill of your own. The post These are the Copilot skills GitHub employees use every day appeared first on The GitHub Blog .",
+      "url": "https://news.mit.edu/2026/mit-community-year-review-1222",
+      "excerpt": "Top stories highlighted the planned Quantum Systems Laboratory, the grand opening of the Met Warehouse, conversations about the growth and influence of AI, and more.",
       "fit": [
         98,
-        68,
+        85,
         72
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -399,42 +448,42 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "GitHub Engineering",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day",
+          "publisher": "MIT News",
+          "url": "https://news.mit.edu/2026/mit-community-year-review-1222",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "MIT ニュース オフィスの Web サイトでダウンロードできる画像は、クリエイティブ コモンズ表示、非営利、改変禁止ライセンスに基づいて、非営利団体、報道機関、および一般の人々に提供されています → 提供された画像は、サイズに合わせてトリミングする以外に変更することはできません → 画像を複製する場合はクレジットラインを使用する必要があります → 以下に提供されていない場合は、画像のクレジットを「MIT」に記載してください → 2026 年、MIT は Quant の発表により、量子科学技術に新たな取り組みを行いました",
       "watch_metrics": [],
-      "original_title": "These are the Copilot skills GitHub employees use every day"
+      "original_title": "MIT community in 2026: A year in review"
     },
     {
-      "id": "tech-67626c1120",
+      "id": "tech-dfb12c3f85",
       "topics": [
         "tech"
       ],
       "tags": [
-        "オープンモデル",
-        "開発基盤"
+        "AI研究",
+        "モデル"
       ],
       "subfield": "モデル・研究",
-      "kind": "engineering",
-      "publisher": "Hugging Face",
+      "kind": "research",
+      "publisher": "Google Research",
       "grade": "C",
       "selection_mode": "explore",
-      "title": "DFlash2 ドラフターを搭載したラップトップおよび携帯電話で最大 4.5 倍高速な LFM3",
-      "claim": "DFlash2 ドラフターを搭載したラップトップおよび携帯電話で最大 4.5 倍高速な LFM3",
+      "title": "Google ショッピングでの埋め込み不要のトピック発見",
+      "claim": "Google Researchによる一次発表・公開資料：「Embedding-free topic discovery in Google Shopping」",
       "insight": "",
       "limit": "",
-      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-      "excerpt": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping",
+      "excerpt": "Machine Intelligence",
       "fit": [
         98,
-        68,
+        85,
         72
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -444,88 +493,40 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "Hugging Face",
-          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+          "publisher": "Google Research",
+          "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "Google Research のスタッフ リサーチ サイエンティストである Alexander Knop 氏と、Google ショッピングのソフトウェア エンジニアである Aymane Lotfi 氏による LLM 主導の反復組織およびパーティショニング エンジン向け会話アーキテクチャは、LLM を使用した個別テキスト ドメイン内で完全に動作する、埋め込みのないトピック検出フレームワークです → ここでは、Google ショッピングの何百万ものクエリにわたって、プライバシーを保護する買い物客の意図インテリジェンスを強化する方法を紹介します → 人々は毎日 10 億回以上 Google で買い物をしています",
       "watch_metrics": [],
-      "original_title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters"
+      "original_title": "Embedding-free topic discovery in Google Shopping"
     },
     {
-      "id": "tech-28fa33cc19",
-      "topics": [
-        "tech"
-      ],
-      "tags": [
-        "半導体",
-        "LLM",
-        "欧州",
-        "論文"
-      ],
-      "subfield": "ハードウェア",
-      "kind": "research",
-      "publisher": "arXiv cs.CL",
-      "grade": "C",
-      "selection_mode": "interest",
-      "title": "TriAD: トライモードの自己回帰拡散言語モデル",
-      "claim": "標準の自己回帰 (AR) デコードでは、順方向パスごとにシーケンスごとに 1 つのトークンが生成され、スループットが制限されます",
-      "insight": "",
-      "limit": "",
-      "url": "https://arxiv.org/abs/2612.29567",
-      "excerpt": "Standard autoregressive (AR) decoding generates one token per sequence per forward pass, limiting throughput. Diffusion language models predict multiple tokens in parallel, but many AR-to-diffusion conversion methods rely on costly full fine-tuning. We investigate whether low-rank updates can recover diffusion performance on a frozen AR backbone. Approximating the weight updates via truncated singular value decomposition (SVD) preserves most of the benchmark performance of Fast-dLLM v2 and OPDLM but yields poor results on Dream-Base and Efficient-DLM. For the latter two models, refining the low-rank factors and normalization parameters on 300M tokens nearly restores their original diffusion performance. Motivated by these findings, we introduce \\textbf{TriAD}, which supports AR generation, standalone diffusion, and self-speculative decoding on a single frozen AR backbone. Starting from a pretrained AR checkpoint, we train only switchable low-rank adapters and separate normalization parameters. TriAD uses the unmodified AR model for both AR generation and draft verification.",
-      "fit": [
-        98,
-        85,
-        72
-      ],
-      "publishedAt": "2026-12-21",
-      "eventDate": "2026-12-21",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 64,
-        "severity": 62,
-        "urgency": 61
-      },
-      "evidence": [
-        {
-          "publisher": "arXiv cs.CL",
-          "url": "https://arxiv.org/abs/2612.29567",
-          "result": "support"
-        }
-      ],
-      "background": "凍結した AR バックボーン上で低ランク更新が拡散パフォーマンスを回復できるかどうかを調査します → 切り捨て特異値分解 (SVD) を介して重み更新を近似すると、Fast-dLLM v2 および OPDLM のベンチマーク パフォーマンスのほとんどが維持されますが、Dream-Base および Efficient-DLM では悪い結果が得られます → 後者の 2 つのモデルでは、3 億トークンの低ランク因子と正規化パラメーターを改良することで、元の拡散パフォーマンスをほぼ復元します",
-      "watch_metrics": [],
-      "original_title": "TriAD: A Tri-Mode Autoregressive-Diffusion Language Model"
-    },
-    {
-      "id": "economy-7827b5695f",
+      "id": "economy-0570a32005",
       "topics": [
         "economy"
       ],
       "tags": [
-        "経済安保",
         "規制・政策",
-        "市場・経営",
-        "企業開示"
+        "金融政策",
+        "日本経済"
       ],
-      "subfield": "企業・市場",
-      "kind": "ir",
-      "publisher": "米SEC",
+      "subfield": "経済・産業",
+      "kind": "government",
+      "publisher": "日本銀行",
       "grade": "A",
-      "selection_mode": "interest",
-      "title": "SEC、ブロード・ストリート・キャピタル・マーケッツ、そのCEO、ヘッド・トレーダー、SRNアドバイザーとその共同創設者を6,800万ドルの詐欺計画で告発",
-      "claim": "証券取引委員会は本日、ニュージャージー州ホルムデルに本拠を置くブロード・ストリート・キャピタル・マーケッツLLC、その創設者兼CEOのアンドリュー・アダリー、およびペンシルベニア州ハンティンドン・バレーに本拠を置く登録投資家を起訴した",
+      "selection_mode": "explore",
+      "title": "日本銀行政策委員会月報（令和8年11月号）",
+      "claim": "日本銀行政策委員会月報（令和8年11月号）",
       "insight": "",
       "limit": "",
-      "url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
-      "excerpt": "The Securities and Exchange Commission today charged Holmdel, New Jersey-based Broad Street Capital Markets LLC, its founder and CEO Andrew Adderly, as well as registered Huntingdon Valley, Pennsylvania-based investment adviser SRN Advisors LLC and its",
+      "url": "http://www.boj.or.jp/about/organization/policyboard/pb_geppo/pbgp2611.htm",
+      "excerpt": "日本銀行政策委員会月報（令和8年11月号）",
       "fit": [
         45,
         68,
-        98
+        91
       ],
       "publishedAt": "2026-12-22",
       "eventDate": "2026-12-22",
@@ -538,48 +539,42 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "米SEC",
-          "url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
+          "publisher": "日本銀行",
+          "url": "http://www.boj.or.jp/about/organization/policyboard/pb_geppo/pbgp2611.htm",
           "result": "support"
         }
       ],
       "background": "",
-      "terms": [
-        {
-          "term": "米SEC",
-          "definition": "米国証券取引委員会。上場企業の開示、投資顧問、証券市場の監視を担う規制当局。"
-        }
-      ],
-      "watch_metrics": [],
-      "original_title": "SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme"
+      "watch_metrics": []
     },
     {
-      "id": "economy-015b9db520",
+      "id": "economy-b71ca3b92d",
       "topics": [
         "economy"
       ],
       "tags": [
         "金融政策",
+        "財政",
         "日本経済"
       ],
-      "subfield": "経済・産業",
+      "subfield": "財政・マクロ",
       "kind": "government",
-      "publisher": "日本銀行",
+      "publisher": "財務省",
       "grade": "A",
       "selection_mode": "explore",
-      "title": "（金研ニュースレター）Economics of Payments XV conference",
-      "claim": "（金研ニュースレター）Economics of Payments XV conference",
+      "title": "流動性供給(第468回)入札において追加発行した国債の銘柄",
+      "claim": "流動性供給(第468回)入札において追加発行した国債の銘柄",
       "insight": "",
       "limit": "",
-      "url": "http://www.boj.or.jp/about/release_2026/rel261221a.htm",
-      "excerpt": "（金研ニュースレター）Economics of Payments XV conference",
+      "url": "https://www.mof.go.jp/jgbs/auction/calendar/nyusatsu/resul20261222a.htm",
+      "excerpt": "流動性供給(第468回)入札において追加発行した国債の銘柄",
       "fit": [
         45,
         68,
         91
       ],
-      "publishedAt": "2026-12-21",
-      "eventDate": "2026-12-21",
+      "publishedAt": "2026-12-22",
+      "eventDate": "2026-12-22",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -589,8 +584,8 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "日本銀行",
-          "url": "http://www.boj.or.jp/about/release_2026/rel261221a.htm",
+          "publisher": "財務省",
+          "url": "https://www.mof.go.jp/jgbs/auction/calendar/nyusatsu/resul20261222a.htm",
           "result": "support"
         }
       ],
@@ -598,7 +593,7 @@ export default {
       "watch_metrics": []
     },
     {
-      "id": "economy-2ce1b4d466",
+      "id": "economy-f72eb0b4ad",
       "topics": [
         "economy"
       ],
@@ -606,24 +601,24 @@ export default {
         "金融政策",
         "日本経済"
       ],
-      "subfield": "金融・物価",
+      "subfield": "財政・マクロ",
       "kind": "government",
       "publisher": "日本銀行",
       "grade": "A",
       "selection_mode": "explore",
-      "title": "（論文）金融研究所DPS：金融・財政の連関と意図せざる均衡",
-      "claim": "（論文）金融研究所DPS：金融・財政の連関と意図せざる均衡",
+      "title": "日本銀行が保有する国債の銘柄別残高",
+      "claim": "日本銀行による一次発表・公開資料：「日本銀行が保有する国債の銘柄別残高」",
       "insight": "",
       "limit": "",
-      "url": "http://www.boj.or.jp/research/imes/dps/dps261221b.htm",
-      "excerpt": "（論文）金融研究所DPS：金融・財政の連関と意図せざる均衡",
+      "url": "http://www.boj.or.jp/statistics/boj/other/mei/release/2026/mei261218.xlsx",
+      "excerpt": "日本銀行が保有する国債の銘柄別残高",
       "fit": [
         45,
         68,
         91
       ],
-      "publishedAt": "2026-12-21",
-      "eventDate": "2026-12-21",
+      "publishedAt": "2026-12-22",
+      "eventDate": "2026-12-22",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -634,7 +629,7 @@ export default {
       "evidence": [
         {
           "publisher": "日本銀行",
-          "url": "http://www.boj.or.jp/research/imes/dps/dps261221b.htm",
+          "url": "http://www.boj.or.jp/statistics/boj/other/mei/release/2026/mei261218.xlsx",
           "result": "support"
         }
       ],
@@ -642,33 +637,34 @@ export default {
       "watch_metrics": []
     },
     {
-      "id": "economy-1f238e0bfa",
+      "id": "economy-fb28eb836f",
       "topics": [
         "economy"
       ],
       "tags": [
-        "エージェント",
+        "半導体",
+        "経済安保",
         "市場・経営",
-        "米国経済"
+        "国際経済"
       ],
-      "subfield": "企業・市場",
+      "subfield": "経済・産業",
       "kind": "press",
-      "publisher": "CNBC",
+      "publisher": "FT",
       "grade": "B",
       "selection_mode": "interest",
-      "title": "市場は4回連続での上昇に転じそうだ。さらに、Amazonは外部のAIエージェントを導入している",
-      "claim": "投資クラブは平日毎日ホームストレッチをリリースします → 取引の最後の時間にちょうど間に合うように、午後の実用的なアップデートをお届けします",
+      "title": "米国の輸出制限でチップ株株が下落",
+      "claim": "月曜日に可決された法案により、米中間の貿易摩擦が再燃する恐れがある",
       "insight": "",
       "limit": "",
-      "url": "https://www.cnbc.com/investingclub/2026/12/21/the-market-looks-to-make-it-four-in-a-row-plus-amazon-lets-an-outside-ai-agent-in.html",
-      "excerpt": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+      "url": "https://www.ft.com/content/e067585f-172f-41df-9175-4821b3e83215?syn-25a6b1a6=1",
+      "excerpt": "Legislation passed on Monday threatens to reignite trade tensions between Washington and Beijing",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -678,49 +674,43 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "CNBC",
-          "url": "https://www.cnbc.com/investingclub/2026/12/21/the-market-looks-to-make-it-four-in-a-row-plus-amazon-lets-an-outside-ai-agent-in.html",
+          "publisher": "FT",
+          "url": "https://www.ft.com/content/e067585f-172f-41df-9175-4821b3e83215?syn-25a6b1a6=1",
           "result": "support"
         }
       ],
       "background": "",
-      "terms": [
-        {
-          "term": "AIエージェント",
-          "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
-        }
-      ],
       "watch_metrics": [],
-      "original_title": "The market looks to make it four in a row — plus, Amazon lets an outside AI agent in"
+      "original_title": "Chip stocks fall on US export curbs"
     },
     {
-      "id": "economy-e981422ba0",
+      "id": "economy-d4093173f9",
       "topics": [
         "economy"
       ],
       "tags": [
-        "エージェント",
+        "半導体",
         "市場・経営",
         "米国経済"
       ],
-      "subfield": "企業・市場",
+      "subfield": "経済・産業",
       "kind": "press",
-      "publisher": "MarketWatch",
+      "publisher": "CNBC",
       "grade": "B",
       "selection_mode": "interest",
-      "title": "アルファベットの株価はAIの矢継ぎ早な発売で待望の衝撃を受ける",
-      "claim": "Gemini Agent と新しい AI モデルの立ち上げは、Google が低迷する 2026 年の物語を反転させるのに役立っています",
+      "title": "Nvidiaの信用格付け、輸出違反の可能性と経営陣の監督不足を理由にS&Pにより引き下げ",
+      "claim": "エヌビディアの財務ファンダメンタルズは引き続き好調だが、「輸出規制違反の可能性や進行中の調査が信用の下振れリスクをもたらしている」とＳ＆Ｐは述べた",
       "insight": "",
       "limit": "",
-      "url": "https://www.marketwatch.com/story/alphabets-stock-gets-a-much-needed-jolt-from-rapid-fire-ai-launches-e8eedc5c?mod=mw_rss_topstories",
-      "excerpt": "The launch of Gemini Agent and new AI models is helping Google flip a sluggish 2026 narrative.",
+      "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+      "excerpt": "Nvidia's financial fundamentals remain strong but \"potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said.",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -730,49 +720,43 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "MarketWatch",
-          "url": "https://www.marketwatch.com/story/alphabets-stock-gets-a-much-needed-jolt-from-rapid-fire-ai-launches-e8eedc5c?mod=mw_rss_topstories",
+          "publisher": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
           "result": "support"
         }
       ],
       "background": "",
-      "terms": [
-        {
-          "term": "AIエージェント",
-          "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
-        }
-      ],
       "watch_metrics": [],
-      "original_title": "Alphabet’s stock gets a much-needed jolt from rapid-fire AI launches"
+      "original_title": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight"
     },
     {
-      "id": "economy-8c35ab384c",
+      "id": "economy-f1b75bf444",
       "topics": [
         "economy"
       ],
       "tags": [
-        "金融政策",
-        "規制・政策",
-        "欧州"
+        "半導体",
+        "市場・経営",
+        "米国経済"
       ],
-      "subfield": "金融・物価",
-      "kind": "government",
-      "publisher": "欧州中央銀行（ECB）",
+      "subfield": "経済・産業",
+      "kind": "press",
+      "publisher": "CNBC",
       "grade": "B",
-      "selection_mode": "explore",
-      "title": "フィリップ・R・レーン: 2026年12月の金融政策決定",
-      "claim": "レーン: 2026 年 12 月の金融政策決定",
+      "selection_mode": "interest",
+      "title": "論説: AIチップ輸出法案の脅威は中国の報復を引き起こす可能性が最も高い",
+      "claim": "議会はチップ輸出規制を強化する法案を可決した → 半導体製造ツールの制限は、2027年に中国がテクノロジーを超えた報復に拍車をかける可能性がある",
       "insight": "",
       "limit": "",
-      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
-      "excerpt": "Philip R. Lane: The December 2026 monetary policy decision",
+      "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html",
+      "excerpt": "Congress passed a bill to tighten chip export controls. Limits on chipmaking tools could spur China to retaliate beyond tech in 2027.",
       "fit": [
         45,
         68,
-        91
+        98
       ],
-      "publishedAt": "2026-12-21",
-      "eventDate": "2026-12-21",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -782,44 +766,44 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "欧州中央銀行（ECB）",
-          "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+          "publisher": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/22/chip-export-controls-china.html",
           "result": "support"
         }
       ],
       "background": "",
       "watch_metrics": [],
-      "original_title": "Philip R. Lane: The December 2026 monetary policy decision"
+      "original_title": "Op-ed: The AI chip exports bill threat most likely to trigger Chinese retaliation"
     },
     {
-      "id": "economy-d986da4552",
+      "id": "economy-08ba4f266d",
       "topics": [
         "economy"
       ],
       "tags": [
         "半導体",
-        "経済安保",
+        "規制・政策",
         "市場・経営",
         "米国経済"
       ],
       "subfield": "経済・産業",
       "kind": "press",
-      "publisher": "CNBC",
+      "publisher": "MarketWatch",
       "grade": "C",
       "selection_mode": "interest",
-      "title": "下院がAI輸出規制法案を可決、NVIDIAスキャンダルの影響でトランプ大統領に送付",
-      "claim": "Nvidia CEOのジェンスン・ファン氏のスキャンダルのさなか、議員らは中国による先進AIチップへのアクセスを取り締まる動きを改めて強めた",
+      "title": "マッチ法可決後、エヌビディアやその他のチップ株は下落する。中国の次の動きは大きな問題だ",
+      "claim": "アナリストらによると、中国は報復する前に、米国とその同盟国がこの規則をどの程度厳密に履行するかを見極めるのを待つ可能性がある",
       "insight": "",
       "limit": "",
-      "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-      "excerpt": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers renewed a push to crack down on China's access to advanced AI chips.",
+      "url": "https://www.marketwatch.com/story/nvidia-and-asml-stock-fall-after-congress-passes-the-match-act-why-beijing-may-hold-its-fire-e17ea024?mod=mw_rss_topstories",
+      "excerpt": "China may wait to see how strictly the rule is implemented by the U.S. and its allies before retaliating, analysts say.",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -829,69 +813,21 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "CNBC",
-          "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-          "result": "support"
-        }
-      ],
-      "background": "",
-      "watch_metrics": [],
-      "original_title": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout"
-    },
-    {
-      "id": "economy-29bd8fb742",
-      "topics": [
-        "economy"
-      ],
-      "tags": [
-        "半導体",
-        "経済安保",
-        "市場・経営",
-        "米国経済"
-      ],
-      "subfield": "経済・産業",
-      "kind": "press",
-      "publisher": "MarketWatch",
-      "grade": "C",
-      "selection_mode": "interest",
-      "title": "ワシントンは外国からのAIチップへのアクセスを制限する動きを見せている。 Nvidia と米中貿易停戦が何を意味するか",
-      "claim": "上院が週末に可決したことを受け、下院は輸出規制パッケージを承認した",
-      "insight": "",
-      "limit": "",
-      "url": "https://www.marketwatch.com/story/washingtons-on-track-to-curb-foreign-access-to-ai-chips-what-it-means-for-nvidia-and-the-u-s-china-trade-truce-a449ba26?mod=mw_rss_topstories",
-      "excerpt": "The House approved an export-controls package after the Senate gave its OK over the weekend.",
-      "fit": [
-        45,
-        68,
-        98
-      ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 66,
-        "severity": 64,
-        "urgency": 63
-      },
-      "evidence": [
-        {
           "publisher": "MarketWatch",
-          "url": "https://www.marketwatch.com/story/washingtons-on-track-to-curb-foreign-access-to-ai-chips-what-it-means-for-nvidia-and-the-u-s-china-trade-truce-a449ba26?mod=mw_rss_topstories",
+          "url": "https://www.marketwatch.com/story/nvidia-and-asml-stock-fall-after-congress-passes-the-match-act-why-beijing-may-hold-its-fire-e17ea024?mod=mw_rss_topstories",
           "result": "support"
         }
       ],
       "background": "",
       "watch_metrics": [],
-      "original_title": "Washington moves to curb foreign access to AI chips. What it means for Nvidia and the U.S.-China trade truce."
+      "original_title": "Nvidia and other chip stocks slide after the Match Act passes. China’s next move is the big question."
     },
     {
-      "id": "economy-8ae9760aaf",
+      "id": "economy-27c766ab67",
       "topics": [
         "economy"
       ],
       "tags": [
-        "半導体",
         "市場・経営",
         "国際経済"
       ],
@@ -900,19 +836,64 @@ export default {
       "publisher": "BBC",
       "grade": "C",
       "selection_mode": "interest",
-      "title": "Nvidiaスキャンダルを受けて米国議会がAIチップ輸出規制を可決",
-      "claim": "議員らはここ数週間、チップ技術をめぐる争いにおいて米国が中国に対して優位を維持していることへの懸念を強めている",
+      "title": "スーパーマーケットの野菜のお祭りセールが農家の激怒を引き起こす",
+      "claim": "農家は、コストの上昇に苦戦している一方で、店頭で野菜の袋が1ペンスで販売されていることに怒っている",
       "insight": "",
       "limit": "",
-      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-      "excerpt": "Lawmakers have been increasingly concerned in recent weeks about the US maintaining its edge over China in the battle for chip technology.",
+      "url": "https://www.bbc.co.uk/news/articles/cmdxxrky7xpeo?at_medium=RSS&at_campaign=rss",
+      "excerpt": "Farmers are angry store vegetable bags are being sold for 1p while they struggle with rising costs.",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 66,
+        "severity": 64,
+        "urgency": 63
+      },
+      "evidence": [
+        {
+          "publisher": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cmdxxrky7xpeo?at_medium=RSS&at_campaign=rss",
+          "result": "support"
+        }
+      ],
+      "background": "農家のラッセル・アボット氏は、今年はこれまで経験した中で最悪の売上だったと述べた 英国のスーパーマーケットでの野菜袋のわずか1ペンスでの販売は、顧客への直接販売に打撃を与え、食品の価値について誤ったメッセージを伝えているとして農家らから怒りの声が上がっている → サフォーク州でトレーラーで野菜を販売しているある農家は、売り上げが激減したとBBCに語り、「スーパーマーケットがやったことは小さな店を潰すことだ」と語った → モリソンズをはじめとするスーパーマーケット、",
+      "watch_metrics": [],
+      "original_title": "Festive 1p supermarket veg sale causes farmer fury"
+    },
+    {
+      "id": "economy-fef75610c3",
+      "topics": [
+        "economy"
+      ],
+      "tags": [
+        "市場・経営",
+        "米国経済"
+      ],
+      "subfield": "経済・産業",
+      "kind": "press",
+      "publisher": "MarketWatch",
+      "grade": "C",
+      "selection_mode": "interest",
+      "title": "39 歳の娘の収入は 115,000 ドルで、家賃なしで暮らしており、退職後の資金は 30,000 ドルあります。追いつくには遅すぎますか？",
+      "claim": "「彼女の雇用主は退職金制度を提供していません → 」",
+      "insight": "",
+      "limit": "",
+      "url": "https://www.marketwatch.com/story/she-has-no-plans-for-marriage-my-daughter-39-earns-115-000-lives-rent-free-but-only-has-30-000-for-retirement-what-should-she-do-923c358a?mod=mw_rss_topstories",
+      "excerpt": "“Her employer does not offer any retirement plan.”",
+      "fit": [
+        45,
+        68,
+        98
+      ],
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -922,17 +903,17 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+          "publisher": "MarketWatch",
+          "url": "https://www.marketwatch.com/story/she-has-no-plans-for-marriage-my-daughter-39-earns-115-000-lives-rent-free-but-only-has-30-000-for-retirement-what-should-she-do-923c358a?mod=mw_rss_topstories",
           "result": "support"
         }
       ],
       "background": "",
       "watch_metrics": [],
-      "original_title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal"
+      "original_title": "My daughter, 39, earns $115,000, lives rent-free — and has $30,000 for retirement. Is it too late to catch up?"
     },
     {
-      "id": "economy-e7df8f4849",
+      "id": "economy-e2ee024f4e",
       "topics": [
         "economy"
       ],
@@ -946,12 +927,12 @@ export default {
       "publisher": "FT",
       "grade": "C",
       "selection_mode": "interest",
-      "title": "米議員、中国へのAIチップ輸出の全面的規制に賛成票を投じる",
-      "claim": "超党派の法案支持はNVIDIAスキャンダルに対するトランプ政権の対応への非難だ",
+      "title": "米国のチップ輸出規制が Nvidia と世界に何を意味するか",
+      "claim": "強力な法案は、オランダ、日本、韓国を含む米国の同盟国を不安にさせる可能性がある",
       "insight": "",
       "limit": "",
-      "url": "https://www.ft.com/content/e517cb5f-6522-4c66-af47-6707fc99d8ae?syn-25a6b1a6=1",
-      "excerpt": "Bipartisan support for legislation is a rebuke to the Trump administration’s handling of the Nvidia scandal",
+      "url": "https://www.ft.com/content/3b0a28cf-fb16-4eca-b7cc-ad0a500ea35e?syn-25a6b1a6=1",
+      "excerpt": "Powerful package of legislation could unsettle American allies, including the Netherlands, Japan and South Korea",
       "fit": [
         45,
         68,
@@ -969,41 +950,41 @@ export default {
       "evidence": [
         {
           "publisher": "FT",
-          "url": "https://www.ft.com/content/e517cb5f-6522-4c66-af47-6707fc99d8ae?syn-25a6b1a6=1",
+          "url": "https://www.ft.com/content/3b0a28cf-fb16-4eca-b7cc-ad0a500ea35e?syn-25a6b1a6=1",
           "result": "support"
         }
       ],
       "background": "",
       "watch_metrics": [],
-      "original_title": "US lawmakers vote for sweeping controls on AI chip exports to China"
+      "original_title": "What US chip export controls will mean for Nvidia and the world"
     },
     {
-      "id": "world-cf270ad6e9",
+      "id": "world-b43c4263ed",
       "topics": [
         "world"
       ],
       "tags": [
-        "防災・気候",
-        "国連"
+        "宇宙",
+        "科学"
       ],
       "subfield": "国際・外交",
-      "kind": "org",
-      "publisher": "国連防災機関（UNDRR）",
+      "kind": "government",
+      "publisher": "NASA",
       "grade": "A",
       "selection_mode": "interest",
-      "title": "グローバルリスクコミュニケーションネットワーク",
-      "claim": "グローバル リスク コミュニケーション ネットワーク (GRCN) は、緊急事態の発生前、発生中、発生後のリスク伝達方法の改善に専念する研究者、専門家、実践者の世界的なコミュニティです",
+      "title": "NASA の黄金時代: 歴史的な 2026 年、月から火星まで",
+      "claim": "2026 年は NASA にとって歴史的な年でした → アルテミス II ミッションで、50 年以上ぶりに宇宙飛行士を月周回に送り、安全に帰還させたことは始まりにすぎません",
       "insight": "",
       "limit": "",
-      "url": "https://www.undrr.org/organization/global-risk-communication-network",
-      "excerpt": "The Global Risk Communication Network (GRCN) is a worldwide community of researchers, experts, and practitioners dedicated to improving how risks are communicated before, during, and after emergencies.",
+      "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars",
+      "excerpt": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and launched its next-generation Nancy Grace Roman Space []",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1013,42 +994,43 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "国連防災機関（UNDRR）",
-          "url": "https://www.undrr.org/organization/global-risk-communication-network",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "今年、NASA は人類初の月面基地を建設する計画も発表し、次世代のナンシー グレース ローマン スペースを打ち上げました []",
       "watch_metrics": [],
-      "original_title": "Global Risk Communication Network"
+      "original_title": "NASA’s Golden Age: Historic 2026, From Moon to Mars"
     },
     {
-      "id": "world-e32502071a",
+      "id": "world-e4d8872f9b",
       "topics": [
         "world"
       ],
       "tags": [
-        "国際情勢",
-        "中東"
+        "市場・経営",
+        "宇宙",
+        "科学"
       ],
       "subfield": "国際・外交",
-      "kind": "press",
-      "publisher": "Al Jazeera",
+      "kind": "government",
+      "publisher": "NASA",
       "grade": "A",
-      "selection_mode": "explore",
-      "title": "北朝鮮、核戦力強化に向け新たな措置を導入",
-      "claim": "金正恩朝鮮労働党委員長は、北朝鮮の核の地位は不可逆的であるとの立場を再確認した",
+      "selection_mode": "interest",
+      "title": "大マゼラン雲の中で宇宙へ",
+      "claim": "NASA のナンシー グレース ローマン宇宙望遠鏡によって撮影され、2026 年 12 月に公開されたこの画像では、大マゼラン雲 (LMC) が星とともに輝いています",
       "insight": "",
       "limit": "",
-      "url": "https://www.aljazeera.com/news/2026/12/21/north-korea-adopts-new-measures-to-strengthen-nuclear-arsenal?traffic_source=rss",
-      "excerpt": "Leader Kim Jong Un reaffirms stance that North's nuclear status is irreversible.",
+      "url": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud",
+      "excerpt": "The Large Magellanic Cloud (LMC) sparkles with stars in this image captured by NASA’s Nancy Grace Roman Space Telescope and released December 2026. The LMC, a satellite galaxy of our Milky Way, is so large and near that it spans a sky area twice as tall and 10 times wider than a full moon covers. []",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1058,21 +1040,22 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/21/north-korea-adopts-new-measures-to-strengthen-nuclear-arsenal?traffic_source=rss",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "NASA+ で無料で、NASA の Space Out でローマンの最初の画像を見てリラックスした旅をお楽しみください → Space Out は、宇宙と地球の超高解像度画像と穏やかな音楽を組み合わせたものです → 画像クレジット: NASA、STScI、カリフォルニア工科大学/IPAC → 画像処理: Joseph DePasquale (STScI)、Alyssa Pagan (STScI)、Robert Hurt (Caltech/IPAC)、Dario Fadda (STScI)、Maxime Rizzo (NASA Goddard)",
       "watch_metrics": [],
-      "original_title": "North Korea adopts new measures to strengthen nuclear arsenal"
+      "original_title": "Space Out in the Large Magellanic Cloud"
     },
     {
-      "id": "world-70e8a04e88",
+      "id": "world-e327dcc841",
       "topics": [
         "world"
       ],
       "tags": [
+        "エージェント",
         "国際情勢",
         "欧州"
       ],
@@ -1081,12 +1064,12 @@ export default {
       "publisher": "Guardian",
       "grade": "A",
       "selection_mode": "interest",
-      "title": "エジプトポップ界の帝王モハメド・ムニール氏死去、72歳",
-      "claim": "歌手のヒット曲には、ポップ、ジャズ、レゲエ、その他のジャンルの影響を受けたヌビアのメロディーとリズムがミックスされていました → エジプトの歌手モハメド・ムニールの独特の声と、ヌビアのメロディーと現代音楽の融合",
+      "title": "キューバのスパイだった元米国大使、国籍剥奪に同意",
+      "claim": "ビクトル・マヌエル・ロシャ氏の2024年の有罪判決は、米国外交史上最も長期にわたる裏切りの一つを明らかにした スパイとしてキューバのために数十年働いてきた元米国大使が、その職を剥奪されることに同意した",
       "insight": "",
       "limit": "",
-      "url": "https://www.theguardian.com/world/2026/dec/21/mohamed-mounir-singer-king-of-egyptian-pop-dies",
-      "excerpt": "Singer’s hits had a mix of Nubian melodies and rhythms influenced by pop, jazz, reggae and other genres The Egyptian singer Mohamed Mounir, whose distinctive voice and fusion of Nubian melodies with contemporary music made him one of the Arab world’s most influential performers, died on Monday aged 72. In a statement announcing his death, Egypt’s culture ministry described Mounir as a unique artist whose music had resonated across generations. Continue reading...",
+      "url": "https://www.theguardian.com/us-news/2026/dec/22/victor-manuel-rocha-ambassador-cuba-spy-citizenship",
+      "excerpt": "Victor Manuel Rocha’s 2024 conviction revealed one of the longest-running betrayals in US foreign service history A former US ambassador who spent decades working for Cuba as a spy has agreed to be stripped of his citizenship – while also withdrawing a sworn admission that he began working for the Cuban government before he became an American citizen. Victor Manuel Rocha, 76, a former American ambassador to Bolivia, has been serving a 15-year federal prison sentence after admitting in 2024 that he had worked as an agent for Cuba while he was working at the US state department. The Associated Press contributed reporting Continue reading...",
       "fit": [
         45,
         68,
@@ -1104,41 +1087,47 @@ export default {
       "evidence": [
         {
           "publisher": "Guardian",
-          "url": "https://www.theguardian.com/world/2026/dec/21/mohamed-mounir-singer-king-of-egyptian-pop-dies",
+          "url": "https://www.theguardian.com/us-news/2026/dec/22/victor-manuel-rocha-ambassador-cuba-spy-citizenship",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "AP通信が報道に貢献しました 続きを読む",
+      "terms": [
+        {
+          "term": "AIエージェント",
+          "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
+        }
+      ],
       "watch_metrics": [],
-      "original_title": "King of Egyptian pop Mohamed Mounir dies aged 72"
+      "original_title": "Ex-US ambassador who was spy for Cuba agrees to be stripped of citizenship"
     },
     {
-      "id": "world-f1f24c648d",
+      "id": "world-dfd84b20bf",
       "topics": [
         "world"
       ],
       "tags": [
-        "宇宙",
-        "科学"
+        "経済安保",
+        "国際情勢"
       ],
-      "subfield": "国際・外交",
-      "kind": "government",
-      "publisher": "NASA",
+      "subfield": "通商・経済安保",
+      "kind": "press",
+      "publisher": "BBC",
       "grade": "B",
       "selection_mode": "interest",
-      "title": "NASA、月面基地開発拡大の契約を締結",
-      "claim": "NASAは、ノースロップ・グラマンが開発したNASAのLID-1（月インフラデモンストレーション-1）ペイロードを月面基地の第1段階の一環として月の南極地域に配送する契約をボイジャー・テクノロジーズに締結した",
+      "title": "ストライキで17人死亡、フーシ派とイエメン政府が非難の応酬",
+      "claim": "フーシ派はサウジ航空機が民間人キャンプを爆撃したと主張しているが、政府はフーシ派の弾道ミサイルがその地域に命中したとしている",
       "insight": "",
       "limit": "",
-      "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development",
-      "excerpt": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as part of the first phase of Moon Base development. The contract, including two options, is valued at approximately $160 million for integration, testing, and delivering LID-1 to the lunar surface []",
+      "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
+      "excerpt": "The Houthis say Saudi aircraft bombed a camp of civilians, but the government says a Houthi ballistic missile hit the area.",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1148,42 +1137,43 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "NASA",
-          "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development",
+          "publisher": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "フーシ派が運営するテレビには多数の子供の遺体が映されている フーシ派が運営する保健省によると、イエメンの首都サヌアでのストライキで、子供を含む少なくとも17人が死亡、30人が負傷した → 報道官は、サウジ航空機がバニ・アル・ハリス北部地区の民間人キャンプを爆撃したと述べた → サウジ軍からは直ちにコメントは得られていない",
       "watch_metrics": [],
-      "original_title": "NASA Awards Contracts to Expand Moon Base Development"
+      "original_title": "Houthis and Yemen government trade blame after strike kills 17"
     },
     {
-      "id": "world-3aad59891c",
+      "id": "world-bedba2014f",
       "topics": [
         "world"
       ],
       "tags": [
-        "宇宙",
-        "科学"
+        "経済安保",
+        "国際情勢",
+        "欧州"
       ],
-      "subfield": "国際・外交",
-      "kind": "government",
-      "publisher": "NASA",
+      "subfield": "通商・経済安保",
+      "kind": "press",
+      "publisher": "Guardian",
       "grade": "B",
       "selection_mode": "interest",
-      "title": "NASA「Moon Joy」展示会でアルテミス II がオーランド旅行者と共有",
-      "claim": "フロリダ州オーランド国際空港への訪問者は、乗組員によって選択された画像をフィーチャーした新しい NASA 写真展示「Moon Joy」で、アルテミス II 宇宙飛行士の目を通して月を体験することができます",
+      "title": "英国、フォークランド諸島に対する「経済戦争」を巡りアルゼンチンの通商協定参加に拒否権発動の可能性",
+      "claim": "独占：英国はすでに太平洋パートナーシップの加盟国であり、ミレイ政府が島の経済と人々に対する脅威を止めることを望んでいる英国は、潜在的に太平洋貿易協定へのアルゼンチンの参加を阻止する構えだ",
       "insight": "",
       "limit": "",
-      "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers",
-      "excerpt": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA photography exhibit featuring images selected by the crew and accompanied by their personal reflections. NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch, along with CSA (Canadian Space Agency) astronaut []",
+      "url": "https://www.theguardian.com/uk-news/2026/dec/22/britain-may-veto-argentina-joining-trade-deal-over-economic-warfare-against-falklands",
+      "excerpt": "Exclusive: UK is already member of Pacific partnership and wants Milei’s government to stop threats against islands’ economy and people Britain is poised to block Argentina’s bid to join a Pacific trade deal potentially worth billions to its economy in response to the “economic warfare” being waged on the Falkland Islands. The use of a British veto over Argentina’s application is being considered by ministers as they seek to force president Javier Milei to back down on recent threats. Continue reading...",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1193,42 +1183,42 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "NASA",
-          "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers",
+          "publisher": "Guardian",
+          "url": "https://www.theguardian.com/uk-news/2026/dec/22/britain-may-veto-argentina-joining-trade-deal-over-economic-warfare-against-falklands",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "英国は2024年12月に環太平洋パートナーシップに関する包括的および先進協定（CPTPP）に参加し、5億人以上の市場への英国の輸出品の関税を引き上げた → アルゼンチンは今年6月に参加を申請したが、英国はオーストラリア、日本、メキシコを含むCPTPP加盟12カ国のうちの1つであり、新規申請者に対して拒否権を持っている → ホワイトホール関係者は、英国は「アルゼンチンがフォークランド諸島に経済戦争を仕掛けることを黙って許すつもりはない → ただ、そうするつもりはない」と語った",
       "watch_metrics": [],
-      "original_title": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers"
+      "original_title": "Britain may veto Argentina joining trade deal over ‘economic warfare’ against Falklands"
     },
     {
-      "id": "world-d8ec5c5be3",
+      "id": "world-c553ed0756",
       "topics": [
         "world"
       ],
       "tags": [
-        "国連",
-        "国際情勢"
+        "国際情勢",
+        "中東"
       ],
       "subfield": "国際・外交",
-      "kind": "org",
-      "publisher": "国連ニュース",
+      "kind": "press",
+      "publisher": "Al Jazeera",
       "grade": "B",
       "selection_mode": "explore",
-      "title": "世界ニュース概要: ザポリージャへの致命的な攻撃、ダルフールでのドローン攻撃、中国におけるMERS死亡への懸念",
-      "claim": "国連援助調整事務所（OCHA）は月曜日、ウクライナ南東部の都市ザポリージャへの過去3日間の攻撃で10人以上が死亡、70人以上が負傷したと発表した",
+      "title": "ネタニヤフ首相がFOXニュースで発言する中、アイゼンコット首相がフロリダに上陸",
+      "claim": "イスラエルの新首相ガディ・アイゼンコットがフロリダに到着し、邸宅のマール・ア・ラーゴでドナルド・トランプと会談した",
       "insight": "",
       "limit": "",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169043",
-      "excerpt": "More than 10 people have reportedly been killed and over 70 injured in attacks on the southeastern Ukrainian city of Zaporizhzhia over the past three days, the UN aid coordination office (OCHA) said on Monday.",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/eisenkot-lands-in-florida-as-netanyahu-takes-to-fox-news?traffic_source=rss",
+      "excerpt": "Israel’s new PM, Gadi Eisenkot, arrived in Florida to meet Donald Trump at his residence, Mar-a-Lago.",
       "fit": [
         45,
         68,
-        91
+        98
       ],
-      "publishedAt": "2026-12-21",
-      "eventDate": "2026-12-21",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1238,22 +1228,21 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "国連ニュース",
-          "url": "https://news.un.org/feed/view/en/story/2026/12/1169043",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/eisenkot-lands-in-florida-as-netanyahu-takes-to-fox-news?traffic_source=rss",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "ネタニヤフ首相がFOXニュースに応じる中、アイゼンコット氏がフロリダに上陸 イスラエルの新首相ガディ・アイゼンコット氏がドナルド・トランプ氏の邸宅マール・ア・ラーゴに会うためフロリダに到着した中、前任者のベンヤミン・ネタニヤフ氏がトランプ大統領のお気に入りの朝の番組の一つに出演し、イランに対する軍事行動を訴えた",
       "watch_metrics": [],
-      "original_title": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China"
+      "original_title": "Eisenkot lands in Florida as Netanyahu takes to Fox News"
     },
     {
-      "id": "world-775a19d81d",
+      "id": "world-4dfd70a8ca",
       "topics": [
         "world"
       ],
       "tags": [
-        "半導体",
         "国際情勢",
         "中東"
       ],
@@ -1261,20 +1250,20 @@ export default {
       "kind": "press",
       "publisher": "Al Jazeera",
       "grade": "C",
-      "selection_mode": "interest",
-      "title": "Nvidiaスキャンダルの中、米下院が中国へのAIチップ輸出強化を可決",
-      "claim": "新たな措置により、議会はAIチップの輸出に対する監視を強化し、企業に対し特定のチップの追跡を義務付けることになる",
+      "selection_mode": "explore",
+      "title": "ライブ：イスラエルのアイゼンコット氏がトランプ氏と会談、首相として初の外遊となる",
+      "claim": "アイゼンコット氏は初訪米でホワイトハウスとワシントンを経由せず、フロリダ州の自宅でトランプ氏と面会する",
       "insight": "",
       "limit": "",
-      "url": "https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal?traffic_source=rss",
-      "excerpt": "The new measures would give Congress greater oversight of AI chip exports and require companies to track certain chips.",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/22/live-israels-eisenkot-to-meet-trump-marking-first-foreign-trip-as-pm?traffic_source=rss",
+      "excerpt": "Eisenkot will meet Trump at his Florida home, bypassing the White House and Washington in first visit to the US.",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1285,41 +1274,42 @@ export default {
       "evidence": [
         {
           "publisher": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal?traffic_source=rss",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/22/live-israels-eisenkot-to-meet-trump-marking-first-foreign-trip-as-pm?traffic_source=rss",
           "result": "support"
         }
       ],
       "background": "",
       "watch_metrics": [],
-      "original_title": "US House votes to tighten AI chip exports to China amid Nvidia scandal"
+      "original_title": "Live: Israel’s Eisenkot to meet Trump, marking first foreign trip as PM"
     },
     {
-      "id": "world-a8e25a7f4e",
+      "id": "world-12cdacf2b5",
       "topics": [
         "world"
       ],
       "tags": [
-        "国際情勢",
-        "欧州"
+        "金融政策",
+        "日本",
+        "国際情勢"
       ],
-      "subfield": "国際・外交",
+      "subfield": "デジタル政策",
       "kind": "press",
-      "publisher": "Guardian",
+      "publisher": "NHK",
       "grade": "C",
-      "selection_mode": "explore",
-      "title": "アングロ・アメリカン鉱山の有毒物質がチリ川に流出、環境危機を引き起こす",
-      "claim": "鉱山会社は、アンデスの雪解け水が原因であるとして排出を停止し、水路へのさらなる流出を阻止するために取り組んでいると述べた 銅鉱山会社アングロ・アメリカンは、有毒物質による環境危機の拡大を食い止めるのに苦労している",
+      "selection_mode": "interest",
+      "title": "メガバンクが預金獲得へ中小企業向け金融サービスを強化",
+      "claim": "金利のある世界が本格化し、金融機関の間では個人だけでなく法人からも預金を獲得しようという競争が激しくなっていて、メガバンク3行はAIやデジタルも活用し中小企業との取引を増やすためのサービスを強化してい",
       "insight": "",
       "limit": "",
-      "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile",
-      "excerpt": "Miner says it has halted discharges that it blamed on Andes snowmelt and is working to stop more spills into waterway The copper miner Anglo American is struggling to contain a growing environmental crisis from a toxic spill that has contaminated a river in Chile, which it blamed on high levels of snowmelt in the Andes. The company said on Monday that its engineers had managed to stop discharges from its Los Bronces copper mine into a tributary of the Mapocho River, which flows through the country’s capital, Santiago. Continue reading...",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261223de96014",
+      "excerpt": "金利のある世界が本格化し、金融機関の間では個人だけでなく法人からも預金を獲得しようという競争が激しくなっていて、メガバンク3行はAIやデジタルも活用し中小企業との取引を増やすためのサービスを強化してい",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1329,41 +1319,41 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "Guardian",
-          "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile",
+          "publisher": "NHK",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261223de96014",
           "result": "support"
         }
       ],
       "background": "",
-      "watch_metrics": [],
-      "original_title": "Anglo American mine’s toxic spill into Chilean river creates environmental crisis"
+      "watch_metrics": []
     },
     {
-      "id": "world-5271806b2e",
+      "id": "world-d8aab5128b",
       "topics": [
         "world"
       ],
       "tags": [
-        "国際情勢"
+        "国際情勢",
+        "欧州"
       ],
       "subfield": "国際・外交",
       "kind": "press",
-      "publisher": "BBC",
+      "publisher": "DW",
       "grade": "C",
-      "selection_mode": "interest",
-      "title": "「苦しめられた都市」のウクライナ人、ロシアの攻撃で生活が一変するのを目の当たりにする",
-      "claim": "ザポリージャはウクライナの他の主要都市に比べて最前線に近く、近年致命的な攻撃が急増している",
+      "selection_mode": "explore",
+      "title": "レバノンとイスラエルが武装解除を進める中、ヒズボラの抗議活動が拡大",
+      "claim": "ヒズボラがレバノンの首相と大統領に辞任を要求する中、イラン支援組織に武装解除を強制しようとする政府の取り組みを巡り、両者の対立は激化している",
       "insight": "",
       "limit": "",
-      "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
-      "excerpt": "Zaporizhzhia is closer to the front line than any other major Ukrainian city, and has recently seen a sharp increase in deadly attacks.",
+      "url": "https://www.dw.com/en/hezbollah-s-protests-grow-as-lebanon-israel-push-disarmament/a-80277834?maca=en-rss-en-world-4025-rdf",
+      "excerpt": "As Hezbollah calls on Lebanon's prime minister and president to step down, the confrontation between the two sides intensifies over government efforts to force the Iran-backed group to disarm.",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1373,21 +1363,22 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
+          "publisher": "DW",
+          "url": "https://www.dw.com/en/hezbollah-s-protests-grow-as-lebanon-israel-push-disarmament/a-80277834?maca=en-rss-en-world-4025-rdf",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "ここ数週間で最大規模となるヒズボラの反政府デモは、レバノンの脆弱な治安状況を悪化させている → レバノンのナワフ・サラーム首相とジョセフ・アウン大統領に対するヒズボラ支持者15万人以上がベイルートで黄旗を振り、スローガンを叫んだ大規模集会の後、銃を持った男が発砲し、1人が死亡、数人が負傷したとレバノン保健当局が日曜日に発表した → レバノンでは12月初旬以来、親ヒズボラ集会の波が見られている",
       "watch_metrics": [],
-      "original_title": "Ukrainians in 'tormented city' see life upended by Russian strikes"
+      "original_title": "Hezbollah's protests grow as Lebanon, Israel push disarmament"
     },
     {
-      "id": "world-372f7bf9a7",
+      "id": "world-18b09a03e6",
       "topics": [
         "world"
       ],
       "tags": [
+        "規制・政策",
         "国際情勢"
       ],
       "subfield": "国際・外交",
@@ -1395,19 +1386,19 @@ export default {
       "publisher": "BBC",
       "grade": "C",
       "selection_mode": "interest",
-      "title": "アリストテレスがアレクサンダー大王を教えた学校で大きなモザイクが発掘される",
-      "claim": "ギリシャの文化大臣は、今回の発見は古典時代の「最も美しい」モザイクの一つであると述べた",
+      "title": "トランプ大統領、ホワイトハウス近くの歴史的建造物を自身の図書館財団に売却する契約を確認",
+      "claim": "批評家らは、2500万ドルの値札は赤十字本部の価値のほんの一部だと主張するが、トランプ政権は法律に従っていたと主張している",
       "insight": "",
       "limit": "",
-      "url": "https://www.bbc.co.uk/news/articles/c9j3356xl2rno?at_medium=RSS&at_campaign=rss",
-      "excerpt": "Greece's culture minister says the discovery is \"one of the most beautiful\" mosaics from the Classical era.",
+      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
+      "excerpt": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-22",
-      "eventDate": "2026-12-22",
+      "publishedAt": "2026-12-23",
+      "eventDate": "2026-12-23",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1418,13 +1409,13 @@ export default {
       "evidence": [
         {
           "publisher": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/c9j3356xl2rno?at_medium=RSS&at_campaign=rss",
+          "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
           "result": "support"
         }
       ],
-      "background": "",
+      "background": "ドナルド・トランプ大統領は、政権がワシントンDCにある歴史あるアメリカ赤十字社の本部をトランプ大統領図書館財団に売却することに同意したと述べた → 大統領は火曜日の声明で、主な目的はホワイトハウスの拡張だが、この合意は法的および倫理的な問題を引き起こしていると述べた → 報道によると、一般調達局（GSA）はこの不動産をトランプ財団に2500万ドル（2000万ポンド）で売却する予定だが、これは評価額の4分の1にも満たないものだったという",
       "watch_metrics": [],
-      "original_title": "Large mosaic unearthed at school where Aristotle taught Alexander the Great"
+      "original_title": "Trump confirms deal to sell historic building near White House to his library foundation"
     }
   ]
 };
