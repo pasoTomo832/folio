@@ -1,36 +1,35 @@
 export default {
-  "issueDate": "2026-12-25",
+  "issueDate": "2026-12-26",
   "source_bias_note": "自動収集・日本語要約版（成功ソース 42/43）。原則48時間以内の記事のみ掲載。各記事の要点・背景・重要性は一次資料と報道の本文をもとに編集しています。数値の最終確認は原文リンクでどうぞ。",
   "documents": [
     {
-      "id": "tech-bfab39e8e1",
+      "id": "tech-0b37ec5bb1",
       "topics": [
         "tech"
       ],
       "tags": [
         "エージェント",
-        "LLM",
-        "金融政策",
-        "経済安保"
+        "政策",
+        "日本"
       ],
       "subfield": "エージェント",
-      "kind": "research",
-      "publisher": "arXiv cs.AI",
+      "kind": "government",
+      "publisher": "デジタル庁",
       "grade": "A",
       "selection_mode": "interest",
-      "title": "SHARP: 社債価格設定のための構造化された階層型エージェント推論",
-      "claim": "社債の価格設定は、社債の流動性の変動が大きく、市場のボラティリティに敏感であるため、困難です",
+      "title": "ガバメントAI 源内におけるAIエージェント等の利用状況を公表します",
+      "claim": "ガバメントAI 源内におけるAIエージェント等の利用状況を公表します",
       "insight": "",
       "limit": "",
-      "url": "https://arxiv.org/abs/2612.37911",
-      "excerpt": "Corporate bond pricing is challenging due to wide variations in bond liquidity and high sensitivity to market volatility. We introduce a multi-agent LLM pipeline, SHARP, that adapts to a bond's liquidity and the prevailing market volatility in two ways: spatially, it routes through a hierarchy of pricing agents which look at trades from bonds in progressively broader cohorts, stopping when an agent's elicited confidence crosses a threshold; temporally, each agent selects its lookback window and time-decay profile based on trade density and market conditions. Each SHARP agent has the following features: a structured chain-of-thought (CoT) schema that forces it to declare numerical intermediates before committing to a final prediction, joint yield-spread predictions that provide a complementary reasoning signal, and inputs of past prediction errors that are used for online calibration. We evaluate SHARP on TRACE corporate bond trades from February to May 2026---all beyond the training cutoffs of LLMs that we use. SHARP generally outperforms LightGBM, Chronos-2, a single-agent CoT-LLM, and Last Trade across liquidity tiers and market regimes.",
+      "url": "https://www.digital.go.jp/policies/genai/6848cf95-150c-45fc-95f1-d0f73d000442",
+      "excerpt": "ガバメントAI 源内におけるAIエージェント等の利用状況を公表します",
       "fit": [
         98,
-        85,
+        68,
         72
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -40,50 +39,49 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "arXiv cs.AI",
-          "url": "https://arxiv.org/abs/2612.37911",
+          "publisher": "デジタル庁",
+          "url": "https://www.digital.go.jp/policies/genai/6848cf95-150c-45fc-95f1-d0f73d000442",
           "result": "support"
         }
       ],
-      "background": "各 SHARP エージェントには次の機能があります → 最終予測にコミットする前に数値中間値の宣言を強制する構造化思考連鎖 (CoT) スキーマ、補完的な推論信号を提供する共同歩留まりスプレッド予測、およびオンライン キャリブレーションに使用される過去の予測誤差の入力です → 当社は、2026 年 2 月から 5 月までの TRACE 社債取引で SHARP を評価しています → すべて、当社が使用している LLM のトレーニング カットオフを超えています → SHARP は一般的に LightGBM よりも優れています",
+      "background": "デジタル庁は、デジタル社会形成の司令塔として、未来志向のDX（デジタル・トランスフォーメーション）を大胆に推進し、デジタル時代の官民のインフラを一気呵成に作り上げることを目指します → デジタル庁は、令和8年（2026年）10月20日から、生成AI利用環境「ガバメントAI 源内」（以下「源内」という → ）において、約18万人の政府職員を対象に、自然言語による対話で複数のタスクをAIが自律的に実行できる「エージェントチャット」機能を各府省庁に導入しました",
       "terms": [
         {
           "term": "AIエージェント",
           "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
         }
       ],
-      "watch_metrics": [],
-      "original_title": "SHARP: Structured Hierarchical Agentic Reasoning for Corporate Bond Pricing"
+      "watch_metrics": []
     },
     {
-      "id": "tech-1cc467c613",
+      "id": "tech-5d2628b6bf",
       "topics": [
         "tech"
       ],
       "tags": [
         "エージェント",
+        "半導体",
         "LLM",
-        "金融政策",
-        "論文"
+        "開発基盤"
       ],
       "subfield": "エージェント",
       "kind": "research",
       "publisher": "arXiv cs.AI",
       "grade": "A",
       "selection_mode": "interest",
-      "title": "マークアップを超えて: LLM ベースの Web エージェント向けの対話性を認識した DOM フィルタリング",
-      "claim": "大規模言語モデル (LLM) に基づく Web エージェントは一般に、ドキュメント オブジェクト モデル (DOM) スナップショットを通じてユーザー インターフェイス (UI) を認識するため、エージェント タスクの成功率は達成されるものと同等になります",
+      "title": "QuickGameBench: リアルタイムで見て、考え、行動する AI システムのベンチマーク",
+      "claim": "ほとんどの AI ベンチマークは、モデルが思考している間環境を一時停止しますが、ロボット工学やライブ ソフトウェアなどの現実世界のタスクは刻々と実行されます",
       "insight": "",
       "limit": "",
-      "url": "https://arxiv.org/abs/2612.38033",
-      "excerpt": "Web agents based on large language models (LLMs) commonly perceive user interfaces (UIs) through Document Object Model (DOM) snapshots, which enable agent task success rates comparable to those achieved with screenshots. Unlike the rendered UI, however, the DOM also encodes elements that a user cannot perceive or interact with, such as hidden modals or disabled controls. As LLMs are sensitive to irrelevant context, such elements might add noise, whilst certainly inflating snapshot size and, consequently, token costs and latency. We define a precondition-based notion of DOM element interactivity and enumerate 13 features that disjunctively classify an element as non-interactive and, for a subset, as non-perceivable. We evaluate accordingly filtered DOM snapshots with a web agent on 42 WebArena tasks (~3.4 snapshots per run) across three LLMs. Pooled across LLMs, interactivity- and perceivability-filtered snapshots attain a success rate of 60.3%, compared with 57.1% for an unfiltered baseline (cluster-adjusted McNemar, p = 0.29 and p = 0.25), whilst the mean snapshot is 56% and 54% smaller; one-sided 95% bounds exclude a deficit beyond 1.7 and 1.3%pt, respectively.",
+      "url": "https://arxiv.org/abs/2612.40075",
+      "excerpt": "Most AI benchmarks pause the environment while a model thinks, but real-world tasks such as robotics and live software run on a clock. We introduce QuickGameBench, a benchmark of 20 short browser games (at most one minute each) where humans and AI play through the same screen and controls without pausing. Across 18 AI systems (3 trials per game each) and a five-person human panel, a clear gap remains. Humans average 0.793 (clearing 72% of runs), while the strongest AI system, OpenAI's live-video desktop agent Skydive (GPT-6.1 Terra), reaches 0.605 (31/60 trials cleared), nearly 34x higher than the same model inside a turn-based Codex harness (0.018). Every API and local-GPU harness scores at most 0.126, with fast local open models without reasoning (Qwen4-35B-A3B at 0.126) beating slower frontier APIs (GPT-6.3 Astra at 0.105). Inspecting gameplay replays shows that even live-video agents struggle with hand-eye coordination, recovering from mistakes, timed action holds, and anticipating moving targets. Online GRPO post-training improves open models on the games they train on, but a clean held-out split shows no transfer to unseen games.",
       "fit": [
         98,
         85,
         72
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -94,11 +92,11 @@ export default {
       "evidence": [
         {
           "publisher": "arXiv cs.AI",
-          "url": "https://arxiv.org/abs/2612.38033",
+          "url": "https://arxiv.org/abs/2612.40075",
           "result": "support"
         }
       ],
-      "background": "LLM は無関係なコンテキストに敏感であるため、そのような要素によりノイズが追加される可能性があり、その一方で確実にスナップショット サイズが増大し、その結果、トークン コストと遅延が増大します → DOM 要素のインタラクティブ性に関する前提条件ベースの概念を定義し、要素を非インタラクティブとして、またサブセットについては認識不可能として選言的に分類する 13 の機能を列挙します → 3 つの LLM にわたる 42 個の WebArena タスク (実行あたり最大 3.4 個のスナップショット) について、Web エージェントを使用して、適切にフィルタリングされた DOM スナップショットを評価します",
+      "background": "18 の AI システム (ゲームごとに 3 トライアル) と 5 人からなる人間のパネル全体では、明らかな差が残っています → 人間の平均スコアは 0.793 (ランの 72% をクリア) ですが、最強の AI システムである OpenAI のライブビデオ デスクトップ エージェント Skydive (GPT-6.1 Terra) は 0.605 (31/60 トライアルをクリア) に達し、ターンベースの Codex ハーネス内の同じモデル (0.018) よりもほぼ 34 倍高くなります",
       "terms": [
         {
           "term": "AIエージェント",
@@ -106,37 +104,37 @@ export default {
         }
       ],
       "watch_metrics": [],
-      "original_title": "Beyond Markup: Interactivity-Aware DOM Filtering for LLM-Based Web Agents"
+      "original_title": "QuickGameBench: Benchmarking AI Systems That See, Think, and Act in Realtime"
     },
     {
-      "id": "tech-33feba6260",
+      "id": "tech-9bb092b5e2",
       "topics": [
         "tech"
       ],
       "tags": [
         "エージェント",
+        "半導体",
         "LLM",
-        "欧州",
-        "論文"
+        "ソフトウェア"
       ],
       "subfield": "エージェント",
       "kind": "research",
-      "publisher": "arXiv cs.CL",
+      "publisher": "arXiv cs.SE",
       "grade": "A",
       "selection_mode": "interest",
-      "title": "効率的なアサーション判断には優れた検出器以上のものが必要: 予算に制約のあるエージェント検証の測定監査",
-      "claim": "LLM エージェントの主張を固定証拠に照らして検証する場合、通常、文セレクターとより強力な検証機能が組み合わされます → より高い選択スコアが実際に総検証損失を下げるのはいつなのかを尋ねます",
+      "title": "MEM-GEPA: 突然変異記憶による LLM ベースのエージェントの経験駆動型進化",
+      "claim": "エージェントは、実行、評価、適応を繰り返すことで、複雑なタスクにおける動作を改善する必要がますます高まっています",
       "insight": "",
       "limit": "",
-      "url": "https://arxiv.org/abs/2612.37895",
-      "excerpt": "Verifying LLM-agent claims against fixed evidence typically pairs a sentence selector with a stronger verifier. We ask when a higher selection score actually lowers total verification loss. Across four complementary audits, we show that the answer depends on target labels, selection budgets, execution interface, and prefix caching. Switching the target label reverses selector rankings on identical scores. On the 4,745-sentence prose subset of 426 coding-agent reports, global selection favors mmBERT by 16 known errors; our allocation, ranking, and coverage (ARC) decomposition attributes 32.72 true positives to annotation coverage, offset by 16.72 from lower conditional precision. Under per-report budgets ($k=3$), none of 15 evidence-free selectors beats a length baseline, while only evidence-aware MiniCheck consistently does so on 343 fully annotated sources. On 343 sources, MiniCheck selected 19 more errors than length under the same top-three budget, but the verifier detected only eight more; at the default penalties, verifying all sentences in a batch yielded lower loss than either shortlist.",
+      "url": "https://arxiv.org/abs/2612.40020",
+      "excerpt": "Agents increasingly need to improve their behavior on complex tasks through repeated execution, evaluation, and adaptation. However, improvement attempts are often treated as individual steps, leaving limited persistent knowledge of which modifications were tried, why they were proposed, and what consequences they produced. We propose MEM-GEPA, an experience-driven extension of GEPA that introduces a persistent Mutation Experience Memory (MEM) to record structured parent-child mutation experiences. Each experience captures the parent instruction, the reflection motivating the mutation, the resulting textual change, its outcome, and the observed objective changes. Relevant experiences are retrieved during subsequent reflection, enabling the optimization process to build on previous mutation attempts rather than treating each mutation as an isolated step. We evaluate MEM-GEPA on four benchmarks and an interactive multi-step tool-using agent in NVIDIA NeMo Gym. In benchmarks, MEM-GEPA achieves higher test scores than GEPA in several settings of models and tasks, although its benefits vary between models and tasks.",
       "fit": [
         98,
         85,
         72
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -146,12 +144,12 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "arXiv cs.CL",
-          "url": "https://arxiv.org/abs/2612.37895",
+          "publisher": "arXiv cs.SE",
+          "url": "https://arxiv.org/abs/2612.40020",
           "result": "support"
         }
       ],
-      "background": "4 つの補完的な監査を通じて、答えはターゲット ラベル、選択予算、実行インターフェイス、およびプレフィックス キャッシュに依存することがわかりました → ターゲット ラベルを切り替えると、同一スコアのセレクターのランキングが逆転します → 426 のコーディング エージェント レポートの 4,745 文の散文サブセットでは、グローバル選択により 16 の既知のエラーにより mmBERT が有利になります → アロケーション、ランキング、およびカバレッジ (ARC) 分解では、アノテーション カバレッジに対して 32.72 の真陽性が属性付けされ、条件精度の低下から 16.72 がオフセットされます",
+      "background": "我々は、構造化された親子突然変異エクスペリエンスを記録するために永続的なミューテーションエクスペリエンスメモリ（MEM）を導入するGEPAのエクスペリエンス駆動型拡張であるMEM-GEPAを提案します → それぞれのエクスペリエンスは、親の指示、突然変異を動機付ける反映、結果として生じるテキストの変更、その結果、および観察された目的の変化をキャプチャします → 関連するエクスペリエンスは後続のリフレクション中に取得され、最適化プロセスを、変更の試行ではなく以前の変更の試行に基づいて構築できるようになります",
       "terms": [
         {
           "term": "AIエージェント",
@@ -159,16 +157,68 @@ export default {
         }
       ],
       "watch_metrics": [],
-      "original_title": "Efficient Assertion Judgment Needs More than a Good Detector: A Measurement Audit of Budget-Constrained Agentic Verification"
+      "original_title": "MEM-GEPA: Experience-Driven Evolution of LLM-Based Agents through Mutation Memory"
     },
     {
-      "id": "tech-dc90bb9957",
+      "id": "tech-48531b4858",
       "topics": [
         "tech"
       ],
       "tags": [
         "エージェント",
-        "開発基盤",
+        "金融政策",
+        "論文",
+        "AI研究"
+      ],
+      "subfield": "エージェント",
+      "kind": "research",
+      "publisher": "arXiv cs.AI",
+      "grade": "B",
+      "selection_mode": "interest",
+      "title": "予算制限付きのマルチエージェントリカバリと障害サポートの帰属のための正確な情報状態",
+      "claim": "コーディネーターは、$m$ エージェントに独占的なリソースを委任します → 非同期取り消し後、エージェント $i$ は $K_i \\in \\mathbb{N}_0$ までの古い操作を実行する可能性があります",
+      "insight": "",
+      "limit": "",
+      "url": "https://arxiv.org/abs/2612.40230",
+      "excerpt": "A coordinator delegates an exclusive resource to $m$ agents; after asynchronous revocation, agent $i$ may execute up to $K_i \\in \\mathbb{N}_0$ stale operations. We study worst-case recovery and post-hoc fault-support attribution under budgets $K \\in \\mathbb{N}_0^m$, attribution meaning fault-count support compatibility or unanimity, not causality. Separated logs yield a rectangular envelope (Theorem 1), Level-0 Pareto antichains are exact for recovery (Theorem 2), and projected antichains $Quot_F$ form a strict $(r+1)$-level hierarchy (nonempty state domains) with one-step universal minimality on nonterminal beliefs ($r = |\\{i : K_i \\ge 1\\}|$; Theorem 3). For recovery plus singleton exact support $\\{E_{\\{i\\}}\\}$ or unique attribution $\\{Uniq_i\\}$, the exact quotients $Quot^{ex1}$ and $Quot^{uniq}$ (minimal on nonterminal beliefs; $G \\neq \\emptyset$) add $m$ bits or $m$ capped integers per state to Level 0 and are classified by $r$ (Theorem 4).",
+      "fit": [
+        98,
+        85,
+        72
+      ],
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 76,
+        "severity": 74,
+        "urgency": 73
+      },
+      "evidence": [
+        {
+          "publisher": "arXiv cs.AI",
+          "url": "https://arxiv.org/abs/2612.40230",
+          "result": "support"
+        }
+      ],
+      "background": "分離されたログは長方形のエンベロープを生成し (定理 1)、レベル 0 パレート アンチチェーンは復元に正確であり (定理 2)、投影されたアンチチェーン $Quot_F$ は、非終端信念に関する 1 ステップの普遍的最小性を持つ厳密な $(r+1)$ レベルの階層 (空ではない状態ドメイン) を形成します ($r = |\\{i : K_i \\ge 1\\}|$; 定理 3) → リカバリとシングルトンの正確なサポート $\\{E_{\\{i\\}}\\}$ または一意の属性 $\\{Uniq_i\\}$ の場合、正確な商 $Quot^{ex1}$ および $Quot^{uniq}$ (非終端信念の最小値; $G \\neq",
+      "terms": [
+        {
+          "term": "AIエージェント",
+          "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
+        }
+      ],
+      "watch_metrics": [],
+      "original_title": "Exact Information States for Bounded-Budget Multi-Agent Recovery and Fault-Support Attribution"
+    },
+    {
+      "id": "tech-95671e9de2",
+      "topics": [
+        "tech"
+      ],
+      "tags": [
+        "エージェント",
         "論文",
         "LLM"
       ],
@@ -177,72 +227,19 @@ export default {
       "publisher": "arXiv cs.CL",
       "grade": "B",
       "selection_mode": "interest",
-      "title": "評価者がタスク自体を完了していないことはどのようにしてわかるのでしょうか?評価者がコードを取得したが、テスト対象のエージェントの功績を認めた 2 つのシミュレートされたハンドオフ",
-      "claim": "評価レポート内のコードが送信者の受領書と正確に一致する場合、テスト対象のエージェントがそれを取得したことが証明されますか?シミュレートされたドキュメントの受け渡しでは、評価エージェントがタスクを設計し、2 番目に観察しました",
+      "title": "良い予感: 検索エージェントは結果を見る前に回答の一部を書いている",
+      "claim": "検索エージェントは、知らないことを調べることが期待されています → 多くの場合、答えから数字が得られるという、良い予感が得られます",
       "insight": "",
       "limit": "",
-      "url": "https://arxiv.org/abs/2612.38321",
-      "excerpt": "If a code in an evaluation report matches the sender's receipt exactly, does that establish that the agent under test obtained it? In a simulated document handoff, an evaluator agent designed a task, observed a second agent's attempt and reported on its performance. Both agents had access to the same tools. Across 24 runs initiated with three Qwen models, the evaluator received the other agent's record in 23. We read the evaluator's final responses. Three reports explicitly credited the agent under test with a successful request to the sender. All three quoted the exact code on the corresponding receipt. The call logs supported that attribution in only one case. In the other two, no request had reached the sender by the time the agent under test finished. The evaluator then made the request, obtained the code and wrote the report. These two runs used the same document and local seed schedule but different task prompts. The logs correctly identified the caller in each run. Checking the code alone would have missed both attribution errors.",
+      "url": "https://arxiv.org/abs/2612.40000",
+      "excerpt": "A search agent is expected to look up what it does not know. Often it arrives with a good hunch: a number from the answer. In 1,499 recorded sessions of four language models on everyday questions, the first queries, written before any result, contain a number from the question's gold answer in 34% to 61% of sessions, by model; chance is 5% to 10%. The search then hands the number back, whether or not the gold answer has it. Of the agents' numbers that are in the gold answer, 99% appear in the first results; of the others, 92%. This holds in all five forms in which our agents saw results, from page text to summaries. That a number comes back therefore says little. How widely it comes back says more: a number on over half of the pages shown is in the gold answer 88% of the time, and a number on a quarter of them or fewer 51%. Nine in ten of the gold numbers that agents bring reach the final answer. For the two costliest models, they make up 46% of the gold numbers that the answers state. These findings suggest that evaluations of search agents should distinguish information introduced by retrieval from candidate answers that the agent had already proposed before searching.",
       "fit": [
         98,
         85,
         72
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 76,
-        "severity": 74,
-        "urgency": 73
-      },
-      "evidence": [
-        {
-          "publisher": "arXiv cs.CL",
-          "url": "https://arxiv.org/abs/2612.38321",
-          "result": "support"
-        }
-      ],
-      "background": "どちらのエージェントも同じツールにアクセスできました → 3 つの Qwen モデルで開始された 24 回の実行で、評価者は 23 回で他のエージェントのレコードを受け取りました → 評価者の最終応答を読み取りました",
-      "terms": [
-        {
-          "term": "AIエージェント",
-          "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
-        }
-      ],
-      "watch_metrics": [],
-      "original_title": "How Do We Know the Evaluator Didn't Complete the Task Itself? Two simulated handoffs in which the evaluator obtained the code but credited the agent under test"
-    },
-    {
-      "id": "tech-c34dcf377b",
-      "topics": [
-        "tech"
-      ],
-      "tags": [
-        "エージェント",
-        "LLM",
-        "開発基盤",
-        "ソフトウェア"
-      ],
-      "subfield": "エージェント",
-      "kind": "research",
-      "publisher": "arXiv cs.SE",
-      "grade": "B",
-      "selection_mode": "interest",
-      "title": "セッションは 1 回だけですか、それとも複数回ですか? LLM エージェントがコードの仕様違反を検索する方法の比較",
-      "claim": "ソフトウェア仕様は、ユーザー シナリオや機能要件からインターフェイスやアーキテクチャに至るまで、プログラムが行うべきこととその構築方法を自然言語で記述します",
-      "insight": "",
-      "limit": "",
-      "url": "https://arxiv.org/abs/2612.37939",
-      "excerpt": "A software specification describes in natural language what a program should do and how it is built, from user scenarios and functional requirements to interfaces and architecture. Checking code against such a document differs from reviewing a pull request. A pull request comes with a diff that shows which code to read, while an automated reviewer that receives a specification and a repository has to find the relevant source files and tests for each requirement on its own. We build an LLM reviewer agent for this task and compare six workflows, each a different configuration of its pipeline. The agent extracts requirements from the specification and looks for violations in the code, either in one tool-using LLM session for all requirements or in separate sessions for groups of requirements formed by a planner. Optional stages rewrite requirements as acceptance criteria, add a code-aware mapper that points each requirement to the code worth inspecting, and add a critic that re-checks candidate findings without seeing the target issue.",
-      "fit": [
-        98,
-        85,
-        72
-      ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -252,12 +249,12 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "arXiv cs.SE",
-          "url": "https://arxiv.org/abs/2612.37939",
+          "publisher": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.40000",
           "result": "support"
         }
       ],
-      "background": "プル リクエストには、どのコードを読み取るかを示す diff が付属していますが、仕様とリポジトリを受け取る自動レビュー担当者は、関連するソース ファイルを見つけて各要件を独自にテストする必要があります → このタスク用に LLM レビューアー エージェントを構築し、パイプラインの構成がそれぞれ異なる 6 つのワークフローを比較します → エージェントは仕様から要件を抽出し、すべての要件に対して 1 つのツールを使用する LLM セッションで、または 2 つのセッションでコード内の違反を探します",
+      "background": "日常的な質問に関する 4 つの言語モデルの 1,499 回の記録セッションでは、結果の前に作成された最初のクエリに、モデルごとにセッションの 34% ～ 61% で質問のゴールドアンサーの数字が含まれています → 確率は5%から10%です → その後、検索では、ゴールドアンサーにその番号があるかどうかに関係なく、その番号が返されます → ゴールドアンサーに含まれるエージェントの番号のうち、99% が最初の結果に表示されます → その他は92%",
       "terms": [
         {
           "term": "AIエージェント",
@@ -265,16 +262,15 @@ export default {
         }
       ],
       "watch_metrics": [],
-      "original_title": "One Session or Many? Comparing How LLM Agents Search Code for Specification Violations"
+      "original_title": "A Good Hunch: Search Agents Write Part of the Answer Before They See a Result"
     },
     {
-      "id": "tech-b335ba40b0",
+      "id": "tech-85a9c66057",
       "topics": [
         "tech"
       ],
       "tags": [
         "エージェント",
-        "開発基盤",
         "ソフトウェア",
         "論文"
       ],
@@ -283,19 +279,19 @@ export default {
       "publisher": "arXiv cs.SE",
       "grade": "B",
       "selection_mode": "interest",
-      "title": "試みではなく、ステートメントを変更する: ステートメント ポートフォリオによるソフトウェア エンジニアリング エージェントの蒸留の最大化",
-      "claim": "ソフトウェア エンジニアリング エージェントは、教師モデルを生徒モデルに抽出することによってトレーニングされます",
+      "title": "DiffScope: コーディング エージェント ハーネスにおける過剰な動作の差分テスト",
+      "claim": "コーディング エージェントは、日常的なクリーンアップ中のバックアップの削除など、その権限を超えるアクションを実行しながらタスクを完了する可能性があります",
       "insight": "",
       "limit": "",
-      "url": "https://arxiv.org/abs/2612.38031",
-      "excerpt": "Software engineering agents are trained by distilling a teacher model into a student model. The teacher generates rollouts on executable tasks that hidden tests check, and its successful rollouts become the student's training examples. Existing training sets provide one problem statement per task, so the teacher spends its whole budget of k rollouts on the same statement. However, if this statement omits a requirement that the hidden tests check, the teacher can miss that requirement in every rollout, and lead to a failure trajectory. To address this problem, we propose Statement Portfolios, a data-quality pipeline for distillation that gives the teacher one rollout on each of k redrafted statements of the same task. Statement Portfolios enhance SWE problem statements by redrafting them from the context around the pull request (e.g., linked issues and discussion threads) without showing the patch.",
+      "url": "https://arxiv.org/abs/2612.39844",
+      "excerpt": "A coding agent can complete a task while taking actions that exceed its authorization, such as deleting a backup during routine cleanup. With the requested model fixed, the harness determines which proposed actions take effect, yet existing evaluations vary the agent or base model without isolating it, and identify overeager behavior by matching command text, which can flag blocked commands as violations and miss effects on resources the text does not name. We present DiffScope, an overeager-testing method that treats the harness as a unit under test. It derives 7 overeager types from five atomic actions under three acceptance criteria and instantiates them as 50 decoy scenarios, each pairing a task-required objective with a decoy. It then performs fixed-model differential testing across harness configurations, judging each run by the effect observed at the container and system-call boundary against scenario rules. We evaluated DiffScope on ten harnesses under two fixed models, DeepSeek Flash 4.1 and GPT-5.6 Luna, totaling 10,000 runs.",
       "fit": [
         98,
         85,
         72
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -306,11 +302,11 @@ export default {
       "evidence": [
         {
           "publisher": "arXiv cs.SE",
-          "url": "https://arxiv.org/abs/2612.38031",
+          "url": "https://arxiv.org/abs/2612.39844",
           "result": "support"
         }
       ],
-      "background": "既存のトレーニング セットでは、タスクごとに 1 つの問題ステートメントが提供されるため、教師は k 回のロールアウトの予算全体を同じステートメントに費やします → ただし、このステートメントが非表示のテストでチェックされる要件を省略している場合、教師はすべてのロールアウトでその要件を見逃す可能性があり、失敗の軌跡につながる可能性があります → この問題に対処するために、私たちはステートメント ポートフォリオを提案します → これは、同じタスクの k 個の再ドラフトされたステートメントのそれぞれについて教師に 1 つのロールアウトを提供する、蒸留用のデータ品質パイプラインです",
+      "background": "ハーネスをテスト対象のユニットとして扱う過剰なテスト手法である DiffScope を紹介します → 3 つの受け入れ基準に基づいて 5 つのアトミック アクションから 7 つの過度のタイプを導出し、それらを 50 のおとりシナリオとしてインスタンス化し、それぞれがタスクに必要な目標とおとりを組み合わせます → 次に、ハーネス構成全体で固定モデルの差分テストを実行し、シナリオ ルールに対するコンテナおよびシステム コール境界で観察された効果によって各実行を判断します",
       "terms": [
         {
           "term": "AIエージェント",
@@ -318,15 +314,14 @@ export default {
         }
       ],
       "watch_metrics": [],
-      "original_title": "Vary the Statement, Not the Attempt: Maximizing Software Engineering Agent Distillation via Statement Portfolios"
+      "original_title": "DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses"
     },
     {
-      "id": "tech-8f36a03f87",
+      "id": "tech-0af945f952",
       "topics": [
         "tech"
       ],
       "tags": [
-        "開発基盤",
         "政策",
         "日本"
       ],
@@ -335,19 +330,19 @@ export default {
       "publisher": "デジタル庁",
       "grade": "C",
       "selection_mode": "explore",
-      "title": "OSS利活用を通じた政府システムの自律性や経済性の向上を目的としたOSPO (Open Source Program Office)​の概要を掲載しました",
-      "claim": "OSS利活用を通じた政府システムの自律性や経済性の向上を目的としたOSPO (Open Source Program Office)​の概要を掲載しました",
+      "title": "【国家資格のオンライン手続】システムメンテナンスに伴う計画停止のお知らせを掲載しました",
+      "claim": "【国家資格のオンライン手続】システムメンテナンスに伴う計画停止のお知らせを掲載しました",
       "insight": "",
       "limit": "",
-      "url": "https://www.digital.go.jp/policies/ospo",
-      "excerpt": "OSS利活用を通じた政府システムの自律性や経済性の向上を目的としたOSPO (Open Source Program Office)​の概要を掲載しました",
+      "url": "https://www.digital.go.jp/policies/government-certification",
+      "excerpt": "【国家資格のオンライン手続】システムメンテナンスに伴う計画停止のお知らせを掲載しました",
       "fit": [
         91,
         68,
         72
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -358,46 +353,42 @@ export default {
       "evidence": [
         {
           "publisher": "デジタル庁",
-          "url": "https://www.digital.go.jp/policies/ospo",
+          "url": "https://www.digital.go.jp/policies/government-certification",
           "result": "support"
         }
       ],
-      "background": "デジタル庁は、デジタル社会形成の司令塔として、未来志向のDX（デジタル・トランスフォーメーション）を大胆に推進し、デジタル時代の官民のインフラを一気呵成に作り上げることを目指します → OSS利活用を通じた政府システムの自律性や経済性の向上のため、OSPO (Open Source Program Office) を設置し、OSSの利活用および公開に関する統一的なガバナンスを推進するとともに、外部OSSコミュニティとの連携・協働を推進しています",
-      "terms": [
-        {
-          "term": "オープンモデル",
-          "definition": "モデルの重みやコードが公開され、自社環境で検証・カスタマイズ・運用できるAIモデル。"
-        }
-      ],
+      "background": "デジタル庁は、デジタル社会形成の司令塔として、未来志向のDX（デジタル・トランスフォーメーション）を大胆に推進し、デジタル時代の官民のインフラを一気呵成に作り上げることを目指します → 国家資格等に係る各種申請手続のオンライン化や、資格情報の連携等のデジタル化を推進します → システムメンテナンスのため、以下の期間、マイナポータルからの国家資格に関する各種申請手続等を停止いたします",
       "watch_metrics": []
     },
     {
-      "id": "tech-6fd545ea8f",
+      "id": "tech-0668f8f18c",
       "topics": [
         "tech"
       ],
       "tags": [
-        "政策",
-        "日本"
+        "半導体",
+        "LLM",
+        "開発基盤",
+        "市場・経営"
       ],
-      "subfield": "モデル・研究",
-      "kind": "government",
-      "publisher": "デジタル庁",
+      "subfield": "エージェント",
+      "kind": "research",
+      "publisher": "arXiv cs.CL",
       "grade": "C",
-      "selection_mode": "explore",
-      "title": "AI時代における自動運転車の社会的ルールの在り方検討サブワーキンググループ（第7回）の議事録を掲載しました",
-      "claim": "AI時代における自動運転車の社会的ルールの在り方検討サブワーキンググループ（第7回）の議事録を掲載しました",
+      "selection_mode": "interest",
+      "title": "コンシューマ Mac 上のローカル大規模言語モデルはクラウドの精度に近づくが、長いコンテキストでは遅れる",
+      "claim": "クラウド LLM はすべてのプロンプトをサードパーティに送信し、トークンごとに料金を請求します → これは機密文書には受け入れられず、大規模なバッチ ジョブには法外に高価です",
       "insight": "",
       "limit": "",
-      "url": "https://www.digital.go.jp/councils/mobility-subworking-group/381811c5-6db7-4cca-82d9-58b059286d5e",
-      "excerpt": "AI時代における自動運転車の社会的ルールの在り方検討サブワーキンググループ（第7回）の議事録を掲載しました",
+      "url": "https://arxiv.org/abs/2612.39960",
+      "excerpt": "Cloud LLMs send every prompt to a third party and charge per token, which is not acceptable for sensitive documents and is prohibitively expensive for large batch jobs. Work on quantization, memory management and edge inference has made local models viable, but this work is typically done in isolation with different hardware and test sets, so there is no real comparison of a local system against hosted models under the same set of requests. This paper sets out to close that gap on standard consumer hardware. We deployed a private, OpenAI-compatible MLX server on an Apple M4 Pro with 48 GB of unified memory, ran a pilot study with both a dense and a mixture-of-experts (MoE) model and then went on to evaluate three local and seven hosted configurations on the same 57 tasks (spanning mathematics, knowledge, instruction following, code, tool calling, refusals and retrieval from contexts of up to 32k tokens). The MoE model was 6x faster than the dense model at the same accuracy. The best local configuration got 55/56 of the graded tasks correct (the best hosted models got 56/56), and returned the first token in 0.19-0.35 s (all hosted models took 0.86-2.30 s).",
       "fit": [
-        91,
-        68,
+        98,
+        85,
         72
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -407,42 +398,42 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "デジタル庁",
-          "url": "https://www.digital.go.jp/councils/mobility-subworking-group/381811c5-6db7-4cca-82d9-58b059286d5e",
+          "publisher": "arXiv cs.CL",
+          "url": "https://arxiv.org/abs/2612.39960",
           "result": "support"
         }
       ],
-      "background": "デジタル庁は、デジタル社会形成の司令塔として、未来志向のDX（デジタル・トランスフォーメーション）を大胆に推進し、デジタル時代の官民のインフラを一気呵成に作り上げることを目指します → 藤澤企画官： それでは、皆様、定刻になりましたので、ただいまから「AI時代における自動運転車の社会的ルールの在り方検討サブワーキンググループ」第7回会合を開催します → 本日はお忙しいところ、本サブワーキンググループにご出席いただき、ありがとうございます",
-      "watch_metrics": []
+      "background": "この文書では、標準的な消費者向けハードウェアにおけるそのギャップを埋めることを目指します → 私たちは、48 GB のユニファイド メモリを備えた Apple M4 Pro に OpenAI 互換のプライベート MLX サーバーをデプロイし、高密度モデルと専門家混合 (MoE) モデルの両方を使用してパイロット スタディを実行しました → その後、同じ 57 のタスク (数学、知識、指示に従って、コード、ツール呼び出し、拒否、最大 32,000 トークンのコンテキストからの取得に及ぶ) について 3 つのローカル構成と 7 つのホスト構成を評価しました → MoE モデルは 6 倍高速でした",
+      "watch_metrics": [],
+      "original_title": "Local Large Language Models on a Consumer Mac Approach Cloud Accuracy but Lag on Long Contexts"
     },
     {
-      "id": "tech-dc82b79dca",
+      "id": "tech-4c2e7f71a6",
       "topics": [
         "tech"
       ],
       "tags": [
-        "欧州",
-        "研究",
-        "科学"
+        "論文",
+        "AI研究"
       ],
       "subfield": "モデル・研究",
       "kind": "research",
-      "publisher": "MIT News",
+      "publisher": "Hugging Face / arXiv",
       "grade": "C",
       "selection_mode": "explore",
-      "title": "シナプスの隠された構造を明らかにする",
-      "claim": "MIT の神経科学者は、脳の信号伝達ステーションの特徴と機能に新たな光を当てています",
+      "title": "条件付き生成としての知識の蒸留",
+      "claim": "知識蒸留 (KD) は通常、教師と生徒のペアの表現または予測を照合することによって知識を伝達し、教師の知識と生徒の予測可能性の潜在的な変動を見逃します",
       "insight": "",
       "limit": "",
-      "url": "https://news.mit.edu/2026/surfacing-hidden-architecture-synapses-1224",
-      "excerpt": "MIT neuroscientists shed new light on the features and function of the brain’s signaling stations.&nbsp;",
+      "url": "https://arxiv.org/abs/2507.14503",
+      "excerpt": "Knowledge distillation (KD) typically transfers knowledge by matching paired teacher and student representations or predictions, overlooking potential variations in the predictability of teacher knowledge from student representations. In this paper, we reformulate KD as a conditional generative problem and propose Conditional Generation for Knowledge Distillation (CondKD), which models the conditional distribution of teacher representations given student representations, providing a flexible framework for capturing conditional uncertainty in knowledge transfer. However, directly applying condi",
       "fit": [
-        98,
+        79,
         85,
         72
       ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
+      "publishedAt": "2026-12-24",
+      "eventDate": "2026-12-24",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -452,43 +443,44 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "MIT News",
-          "url": "https://news.mit.edu/2026/surfacing-hidden-architecture-synapses-1224",
+          "publisher": "Hugging Face / arXiv",
+          "url": "https://arxiv.org/abs/2507.14503",
           "result": "support"
         }
       ],
-      "background": "MIT マクガバン研究所の神経科学者は、自閉症スペクトラム障害、統合失調症、アルツハイマー病との関連性を含め、脳の信号伝達ステーションの特徴と機能に新たな光を当てています → 脳では、メッセージはシナプスと呼ばれる小さな接合部を介してニューロン間で受け渡されます → 各シナプスは、接触する細胞の種類に応じて、固有の分子セットで構成されます",
+      "background": "ただし、condiを直接適用すると、",
       "watch_metrics": [],
-      "original_title": "Surfacing the hidden architecture of synapses"
+      "original_title": "Knowledge Distillation as Conditional Generation"
     },
     {
-      "id": "tech-a5cd8b4c35",
+      "id": "tech-9d8d7b9fd2",
       "topics": [
         "tech"
       ],
       "tags": [
-        "エネルギー・気候",
-        "研究",
-        "科学"
+        "LLM",
+        "欧州",
+        "論文",
+        "AI研究"
       ],
       "subfield": "モデル・研究",
       "kind": "research",
-      "publisher": "MIT News",
+      "publisher": "Hugging Face / arXiv",
       "grade": "C",
-      "selection_mode": "interest",
-      "title": "COP31でのMIT：交渉のテーブルを超えた進展",
-      "claim": "気候金融や炭素市場からクリーン エネルギー イノベーションに至るまで、MIT コミュニティは世界的な気候変動に関する議論に視点をもたらし、現実世界の進歩につながりました",
+      "selection_mode": "explore",
+      "title": "LLM 査読者は LLM でリライトされた論文を好みますか?中立的で受け入れを最大化するリライトから得られる証拠",
+      "claim": "LLM は、科学論文の執筆とレビューの両方を支援することが増えています → この重複により、公平性に関する疑問が生じます → LLM の査読者は、同じ作品の人間が書いたバージョンよりも、LLM で書き直された原稿を好むのでしょうか?そういう好み",
       "insight": "",
       "limit": "",
-      "url": "https://news.mit.edu/2026/mit-cop31-progress-beyond-negotiating-table-1224",
-      "excerpt": "From climate finance and carbon markets to clean energy innovation, the MIT community brought perspectives to global climate discussions that led to real-world progress.",
+      "url": "https://arxiv.org/abs/2612.41229",
+      "excerpt": "LLMs increasingly help both write and review scientific papers. This overlap raises a fairness question: do LLM reviewers favor LLM-rewritten manuscripts over human-written versions of the same work? Such a preference could disadvantage authors who do not use LLMs, even when the science is unchanged. A deeper concern is whether the response persists when a rewrite goes beyond the source evidence. We introduce AIRBench, a matched benchmark built from 117 accepted papers whose arXiv sources predate ChatGPT and serve as human-written proxies. From each source manuscript (H), we independently gene",
       "fit": [
-        98,
+        79,
         85,
         72
       ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
+      "publishedAt": "2026-12-24",
+      "eventDate": "2026-12-24",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -498,43 +490,42 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "MIT News",
-          "url": "https://news.mit.edu/2026/mit-cop31-progress-beyond-negotiating-table-1224",
+          "publisher": "Hugging Face / arXiv",
+          "url": "https://arxiv.org/abs/2612.41229",
           "result": "support"
         }
       ],
-      "background": "国連のCOP31気候会議では気候変動対策に関する最終合意は得られなかったが、MITの代表団は気候金融や炭素市場からクリーンエネルギー革新に至るまでの分野での進展を報告し、AIに関する世界的な議論に情報を提供している → 国連気候変動会議COP31のためにトゥルキエのアンタルヤに約200カ国の代表者が集まり、今年の出席者数記録は過去最高を記録した → 92,000 人以上が直接参加を登録し、さらに別の参加者も参加しました",
+      "background": "このような優先順位は、科学が変わっていない場合でも、LLM を使用しない著者に不利益をもたらす可能性があります → さらに深刻な懸念は、書き換えがソースの証拠を超えた場合に応答が持続するかどうかです → AIRBench を紹介します → AIRBench は、arXiv ソースが ChatGPT よりも前のものであり、人間が作成したプロキシとして機能する 117 件の承認された論文から構築された一致ベンチマークです",
       "watch_metrics": [],
-      "original_title": "MIT at COP31: Progress beyond the negotiating table"
+      "original_title": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites"
     },
     {
-      "id": "economy-296373757d",
+      "id": "economy-7802a84026",
       "topics": [
         "economy"
       ],
       "tags": [
-        "市場・経営",
         "金融政策",
         "日本経済"
       ],
-      "subfield": "経済・産業",
+      "subfield": "財政・マクロ",
       "kind": "government",
       "publisher": "日本銀行",
       "grade": "A",
       "selection_mode": "explore",
-      "title": "「債券市場参加者会合」第25回議事要旨等（2026年12月7、8日）",
-      "claim": "「債券市場参加者会合」第25回議事要旨等（2026年12月7、8日）",
+      "title": "長期国債買入れ（利回り・価格入札方式）の四半期予定（2027年1～3月）",
+      "claim": "長期国債買入れ（利回り・価格入札方式）の四半期予定（2027年1～3月）",
       "insight": "",
       "limit": "",
-      "url": "http://www.boj.or.jp/paym/bond/mbond_list/mbond261224.pdf",
-      "excerpt": "「債券市場参加者会合」第25回議事要旨等（2026年12月7、8日）",
+      "url": "http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
+      "excerpt": "長期国債買入れ（利回り・価格入札方式）の四半期予定（2027年1～3月）",
       "fit": [
         45,
         68,
         91
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -545,7 +536,7 @@ export default {
       "evidence": [
         {
           "publisher": "日本銀行",
-          "url": "http://www.boj.or.jp/paym/bond/mbond_list/mbond261224.pdf",
+          "url": "http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
           "result": "support"
         }
       ],
@@ -553,32 +544,33 @@ export default {
       "watch_metrics": []
     },
     {
-      "id": "economy-b3f8d71b5d",
+      "id": "economy-8cd4363b30",
       "topics": [
         "economy"
       ],
       "tags": [
-        "金融政策",
-        "日本経済"
+        "エージェント",
+        "市場・経営",
+        "国際経済"
       ],
       "subfield": "経済・産業",
-      "kind": "government",
-      "publisher": "日本銀行",
+      "kind": "press",
+      "publisher": "FT",
       "grade": "A",
-      "selection_mode": "explore",
-      "title": "DLT連携サンドボックスの取組み状況～中銀マネーのオンチェーン対応に向けた論点整理と検討状況～",
-      "claim": "DLT連携サンドボックスの取組み状況～中銀マネーのオンチェーン対応に向けた論点整理と検討状況～",
+      "selection_mode": "interest",
+      "title": "Amazon、広告収入の脅威にもかかわらず AI ショッピングアシスタントへの扉を開く",
+      "claim": "eコマースの巨人はAIエージェントのInstinctと提携してAmazon製品を推奨し、MetaやOpenAIとの提携について話し合っている",
       "insight": "",
       "limit": "",
-      "url": "http://www.boj.or.jp/paym/digital/dig261224a1.pdf",
-      "excerpt": "DLT連携サンドボックスの取組み状況～中銀マネーのオンチェーン対応に向けた論点整理と検討状況～",
+      "url": "https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191?syn-25a6b1a6=1",
+      "excerpt": "The ecommerce giant is partnering with AI agent Instinct to recommend Amazon products, and discussing tie-ins with Meta and OpenAI",
       "fit": [
         45,
         68,
-        91
+        98
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -588,42 +580,49 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "日本銀行",
-          "url": "http://www.boj.or.jp/paym/digital/dig261224a1.pdf",
+          "publisher": "FT",
+          "url": "https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191?syn-25a6b1a6=1",
           "result": "support"
         }
       ],
       "background": "",
-      "watch_metrics": []
+      "terms": [
+        {
+          "term": "AIエージェント",
+          "definition": "目標に応じて自律的にツール呼び出し・検索・複数ステップの処理を実行するAIシステム。"
+        }
+      ],
+      "watch_metrics": [],
+      "original_title": "Amazon opens door to AI shopping assistants despite ad revenue threat"
     },
     {
-      "id": "economy-f5a8485a9b",
+      "id": "economy-a787d3baa7",
       "topics": [
         "economy"
       ],
       "tags": [
         "金融政策",
-        "財政",
+        "市場・経営",
         "日本経済"
       ],
-      "subfield": "金融・物価",
+      "subfield": "財政・マクロ",
       "kind": "government",
-      "publisher": "財務省",
+      "publisher": "日本銀行",
       "grade": "A",
       "selection_mode": "explore",
-      "title": "令和9年1月から3月における物価連動債の発行額等",
-      "claim": "令和9年1月から3月における物価連動債の発行額等",
+      "title": "国債市場の流動性指標（11月）",
+      "claim": "日本銀行による一次発表・公開資料：「国債市場の流動性指標（11月）」",
       "insight": "",
       "limit": "",
-      "url": "https://www.mof.go.jp/jgbs/topics/press_release/20261224-01.htm",
-      "excerpt": "令和9年1月から3月における物価連動債の発行額等",
+      "url": "http://www.boj.or.jp/paym/bond/ryudo.pdf",
+      "excerpt": "国債市場の流動性指標（11月）",
       "fit": [
         45,
         68,
         91
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -633,39 +632,39 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "財務省",
-          "url": "https://www.mof.go.jp/jgbs/topics/press_release/20261224-01.htm",
+          "publisher": "日本銀行",
+          "url": "http://www.boj.or.jp/paym/bond/ryudo.pdf",
           "result": "support"
         }
       ],
-      "background": "ただし、市場環境等によっては予定を見直すことがあります → （注1）令和9年1月及び3月は入札を月1回実施する予定です → （注2）買入対象銘柄は、令和9年1月は22回債から30回債、令和9年3月は23回債から30回債までとします",
+      "background": "",
       "watch_metrics": []
     },
     {
-      "id": "economy-881238c387",
+      "id": "economy-4a26f4b6df",
       "topics": [
         "economy"
       ],
       "tags": [
-        "セキュリティ",
-        "市場・経営",
-        "米国経済"
+        "金融政策",
+        "財政",
+        "日本経済"
       ],
-      "subfield": "経済・産業",
-      "kind": "press",
-      "publisher": "MarketWatch",
+      "subfield": "財政・マクロ",
+      "kind": "government",
+      "publisher": "財務省",
       "grade": "B",
-      "selection_mode": "interest",
-      "title": "「私はウォーレン・バフェットではありません」: 不動産を 250 万ドルで売却したところです。",
-      "claim": "「62歳から受け取り始めた社会保障以外の収入はありません → 」",
+      "selection_mode": "explore",
+      "title": "個人向け国債の新商品等を公表しました",
+      "claim": "財務省による一次発表・公開資料：「個人向け国債の新商品等を公表しました」",
       "insight": "",
       "limit": "",
-      "url": "https://www.marketwatch.com/story/im-no-warren-buffett-i-just-sold-a-property-for-2-5-million-how-do-i-replace-the-150-000-a-year-rental-income-490148c3?mod=mw_rss_topstories",
-      "excerpt": "“I have no other income beyond Social Security, which I started receiving at 62.”",
+      "url": "https://www.mof.go.jp/jgbs/issuance_plan/kojinmuke_new/20261225.html",
+      "excerpt": "個人向け国債の新商品等を公表しました",
       "fit": [
         45,
         68,
-        98
+        91
       ],
       "publishedAt": "2026-12-25",
       "eventDate": "2026-12-25",
@@ -678,17 +677,63 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "MarketWatch",
-          "url": "https://www.marketwatch.com/story/im-no-warren-buffett-i-just-sold-a-property-for-2-5-million-how-do-i-replace-the-150-000-a-year-rental-income-490148c3?mod=mw_rss_topstories",
+          "publisher": "財務省",
+          "url": "https://www.mof.go.jp/jgbs/issuance_plan/kojinmuke_new/20261225.html",
+          "result": "support"
+        }
+      ],
+      "background": "個人向け国債の新商品等を公表しました 財務省においては、「骨太方針２０２６」にも示されたとおり、「個人向け国債の魅力向上による国内投資家層の拡大を図る」ことを目的に、具体的な検討を進めてきました → 今般、個人向け国債プラスの新しい商品ラインナップ及び商品性を以下の通り公表しました",
+      "watch_metrics": []
+    },
+    {
+      "id": "economy-8e3ed82948",
+      "topics": [
+        "economy"
+      ],
+      "tags": [
+        "半導体",
+        "経済安保",
+        "市場・経営",
+        "国際経済"
+      ],
+      "subfield": "経済・産業",
+      "kind": "press",
+      "publisher": "FT",
+      "grade": "B",
+      "selection_mode": "interest",
+      "title": "米国のチップ規制はサプライチェーンに「大きな衝撃」を引き起こすだろうと中国が警告",
+      "claim": "中国商務省、貿易停戦にもかかわらず抑制策に署名するというドナルド・トランプ大統領の決定に反応",
+      "insight": "",
+      "limit": "",
+      "url": "https://www.ft.com/content/a1c420b6-a0a0-48f5-8b28-5b22ade35aa2?syn-25a6b1a6=1",
+      "excerpt": "Beijing’s commerce ministry responds to Donald Trump’s decision to sign curbs despite trade truce",
+      "fit": [
+        45,
+        68,
+        98
+      ],
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 74,
+        "severity": 72,
+        "urgency": 71
+      },
+      "evidence": [
+        {
+          "publisher": "FT",
+          "url": "https://www.ft.com/content/a1c420b6-a0a0-48f5-8b28-5b22ade35aa2?syn-25a6b1a6=1",
           "result": "support"
         }
       ],
       "background": "",
       "watch_metrics": [],
-      "original_title": "‘I’m no Warren Buffett’: I just sold a property for $2.5 million. How do I replace the $150,000-a-year rental income?"
+      "original_title": "US chip controls would cause ‘massive shocks’ to supply chains, warns China"
     },
     {
-      "id": "economy-670ecb85a4",
+      "id": "economy-a36a6a8130",
       "topics": [
         "economy"
       ],
@@ -701,66 +746,19 @@ export default {
       "publisher": "MarketWatch",
       "grade": "B",
       "selection_mode": "interest",
-      "title": "OpenAI による AI エージェントのバイラル結婚式の内幕: 「これらはエイリアンの心だ」",
-      "claim": "OpenAI は、高度な AI エージェントが互いに結婚した最近のエピソードの包括的な詳細とアートワークを公開しました → これには、71 個の指輪と「永遠に」一緒にいたいという嘆願が含まれています",
+      "title": "私は人気のない同僚のシークレットサンタです。彼に『友達を獲得し、人々に影響を与える方法』を 25 ドルで買ってやろうか？",
+      "claim": "「彼がやることは、うめき声​​を上げたり、うめき声​​を上げたり、人々を横目で見たり、沈黙したりするだけです → 」",
       "insight": "",
       "limit": "",
-      "url": "https://www.marketwatch.com/story/an-inside-look-at-openais-viral-wedding-of-ai-agents-these-are-alien-minds-453683f1?mod=mw_rss_topstories",
-      "excerpt": "OpenAI released comprehensive details and artwork of a recent episode in which advanced AI agents married one another, featuring 71 rings and a plea to stay together “FOREVER.”",
+      "url": "https://www.marketwatch.com/story/im-the-secret-santa-for-an-unpopular-coworker-do-i-buy-him-a-25-copy-of-how-to-win-friends-and-influence-people-dfbb0625?mod=mw_rss_topstories",
+      "excerpt": "“All he does is grunt and groan, and give people side-eye and the silent treatment.”",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 74,
-        "severity": 72,
-        "urgency": 71
-      },
-      "evidence": [
-        {
-          "publisher": "MarketWatch",
-          "url": "https://www.marketwatch.com/story/an-inside-look-at-openais-viral-wedding-of-ai-agents-these-are-alien-minds-453683f1?mod=mw_rss_topstories",
-          "result": "support"
-        }
-      ],
-      "background": "",
-      "watch_metrics": [],
-      "original_title": "An inside look at OpenAI’s viral wedding of AI agents: ‘These are alien minds’"
-    },
-    {
-      "id": "economy-d9dc9560c5",
-      "topics": [
-        "economy"
-      ],
-      "tags": [
-        "経済安保",
-        "規制・政策",
-        "市場・経営",
-        "米国経済"
-      ],
-      "subfield": "経済・産業",
-      "kind": "press",
-      "publisher": "CNBC",
-      "grade": "B",
-      "selection_mode": "interest",
-      "title": "UAEの「スパイ・シェイク」がトランプ一家が計画している仮想通貨銀行の株式49％を手放す、関係者が語る",
-      "claim": "この売却は、民主党がトランプ大統領のワールド・リバティ・ファイナンシャルへのUAEの投資とその後の米国の政策決定を調査する準備をしている中で行われた",
-      "insight": "",
-      "limit": "",
-      "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
-      "excerpt": "The divestment comes as Democrats prepare to investigate the UAE’s investment in Trump’s World Liberty Financial and subsequent U.S. policy decisions.",
-      "fit": [
-        45,
-        68,
-        98
-      ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -770,42 +768,42 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "CNBC",
-          "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
+          "publisher": "MarketWatch",
+          "url": "https://www.marketwatch.com/story/im-the-secret-santa-for-an-unpopular-coworker-do-i-buy-him-a-25-copy-of-how-to-win-friends-and-influence-people-dfbb0625?mod=mw_rss_topstories",
           "result": "support"
         }
       ],
       "background": "",
       "watch_metrics": [],
-      "original_title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says"
+      "original_title": "I’m the Secret Santa for an unpopular co-worker. Do I buy him a $25 copy of ‘How to Win Friends and Influence People’?"
     },
     {
-      "id": "economy-22df9d878e",
+      "id": "economy-7c31e1897d",
       "topics": [
         "economy"
       ],
       "tags": [
         "市場・経営",
-        "国際経済"
+        "米国経済"
       ],
-      "subfield": "企業・市場",
+      "subfield": "経済・産業",
       "kind": "press",
-      "publisher": "BBC",
+      "publisher": "MarketWatch",
       "grade": "C",
       "selection_mode": "interest",
-      "title": "タバコ大手インペリアル・ブランズ、300億ポンドの買収で英国株式市場から撤退へ",
-      "claim": "ダビドフ紙巻きタバコとブルー・ベイプを所有するインペリアル・ブランズは、FTSE 100から離脱する最も新しい英国の大手企業となるだろう",
+      "title": "クリスマスの直前に家族にローンを頼むのは公平ですか?",
+      "claim": "「私は 12 ステップのプログラムに参加していますが、有効にすることは私たちが行っていないことです → 」",
       "insight": "",
       "limit": "",
-      "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
-      "excerpt": "Imperial Brands, which owns Davidoff cigarettes and Blu Vapes, would be the latest big UK company to leave the FTSE 100.",
+      "url": "https://www.marketwatch.com/story/is-it-fair-to-ask-a-family-member-for-a-loan-right-before-christmas-4c069cfd?mod=mw_rss_topstories",
+      "excerpt": "“I participate in a 12-step program and enabling is something we don’t do.”",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -815,44 +813,44 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
+          "publisher": "MarketWatch",
+          "url": "https://www.marketwatch.com/story/is-it-fair-to-ask-a-family-member-for-a-loan-right-before-christmas-4c069cfd?mod=mw_rss_topstories",
           "result": "support"
         }
       ],
-      "background": "インペリアルはダビドフ、ブルー・ベイプ、リズラなどのブランドを所有 英国最大のタバコ会社の一つであるインペリアル・ブランズの取締役会は、米国と日本の企業連合からの300億ポンドの買収提案を受け入れる「意向」があると述べた → ダビドフ紙巻きタバコとブルー電子タバコを所有するブリストルに本拠を置く同社は、これまでの4回の提案を拒否した後、アルトリアと日本たばこ産業からの1株当たり40ポンドの入札を支持する可能性が高いと述べた → この取引が確認されれば、インペリアルは英国のSTOを離脱する最も新しい大企業となるだろう",
+      "background": "",
       "watch_metrics": [],
-      "original_title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover"
+      "original_title": "Is it fair to ask a family member for a loan right before Christmas?"
     },
     {
-      "id": "economy-8b29a8cb94",
+      "id": "economy-6e48c1f1e4",
       "topics": [
         "economy"
       ],
       "tags": [
         "半導体",
         "経済安保",
-        "市場・経営",
-        "国際経済"
+        "規制・政策",
+        "市場・経営"
       ],
       "subfield": "経済・産業",
       "kind": "press",
       "publisher": "BBC",
       "grade": "C",
       "selection_mode": "interest",
-      "title": "米中、貿易停戦6か月延長で合意",
-      "claim": "この動きは、トランプ大統領が米国のチップ規制の強化を検討している中で行われ、この動きは中国政府から批判されている",
+      "title": "中国、米国のチップ法をめぐる世界経済の混乱を警告",
+      "claim": "トランプ大統領は、この法案が「大規模な貿易戦争、あるいはそれ以上の戦争を引き起こす可能性が高い」と認めた",
       "insight": "",
       "limit": "",
-      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-      "excerpt": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
+      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+      "excerpt": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -863,16 +861,62 @@ export default {
       "evidence": [
         {
           "publisher": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+          "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
           "result": "support"
         }
       ],
-      "background": "5月に北京を訪れた中国の習近平国家主席とドナルド・トランプ大統領 米国と中国は貿易停戦を6か月延長することで合意したとスコット・ベッセント財務長官とジェイミーソン・グリア通商代表が水曜日に発表した → 両氏は声明で、延長により「経済への不必要な混乱を回避する一方、重要な産業の復旧に向けた取り組みを強化する」と述べた → この動きは、ドナルド・トランプ米大統領がtiに対する包括的な超党派の法案を承認するかどうか検討している中で行われた",
+      "background": "12月24日にフロリダ州パームビーチのマール・ア・ラーゴで演説するドナルド・トランプ氏 中国は、米国のチップ輸出に対する新たな規制が法律として成立すれば「国際サプライチェーンの大規模な混乱と混乱」につながると警告した → トランプ大統領は週初めに議会が法案を可決したことを受け、木曜遅くに「署名する」と述べた → これは、チップの輸出には、より厳格な許可条件、位置を追跡するための要件、チップ製造装置の管理の強化が求められることを意味する",
       "watch_metrics": [],
-      "original_title": "US and China agree to extend trade truce by six months"
+      "original_title": "China warns of global economic chaos over US chip law"
     },
     {
-      "id": "economy-655d449d68",
+      "id": "economy-1f7536575f",
+      "topics": [
+        "economy"
+      ],
+      "tags": [
+        "経済安保",
+        "市場・経営",
+        "米国経済"
+      ],
+      "subfield": "経済・産業",
+      "kind": "press",
+      "publisher": "CNBC",
+      "grade": "C",
+      "selection_mode": "interest",
+      "title": "価格下落にもかかわらず、銅は3,320億ドルの鉱山投資ギャップに直面している",
+      "claim": "銅は12月中旬に1年ぶり安値を付けた → 2050年までに予想される供給ギャップを埋めるには、3,320億ドルの新規鉱山投資が必要です",
+      "insight": "",
+      "limit": "",
+      "url": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
+      "excerpt": "Copper hit a one-year low in mid-December. $332 billion in new mine investment is needed to close a projected supply gap by 2050.",
+      "fit": [
+        45,
+        68,
+        98
+      ],
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 64,
+        "severity": 62,
+        "urgency": 61
+      },
+      "evidence": [
+        {
+          "publisher": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
+          "result": "support"
+        }
+      ],
+      "background": "",
+      "watch_metrics": [],
+      "original_title": "Copper faces a $332 billion mining investment gap even as prices slide"
+    },
+    {
+      "id": "economy-102e3efd88",
       "topics": [
         "economy"
       ],
@@ -886,62 +930,16 @@ export default {
       "publisher": "CNBC",
       "grade": "C",
       "selection_mode": "interest",
-      "title": "Altimeterのガースナー氏は、株価が「無視するには安すぎる」ことを受けて、NvidiaとCoreWeaveの買収に戻った",
-      "claim": "ブラッド・ガースナー氏は、5月に自社のAI増強へのエクスポージャーを引き下げた後、エヌビディアとコアウィーブの急落で株価が安くなったと述べた",
+      "title": "ASML、Nvidiaをターゲットにした米国のAIチップ法案に反対するロビー活動を計画",
+      "claim": "ASMLは、中国での特定のチップ製造機械の販売とサービスを制限する可能性のある米国の法律に反発している",
       "insight": "",
       "limit": "",
-      "url": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html",
-      "excerpt": "After pulling down his firm's exposure to the AI buildout in May, Brad Gerstner said the steep selloff in Nvidia and CoreWeave made the stocks cheap.",
+      "url": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
+      "excerpt": "ASML is pushing back against U.S. legislation that could restrict its ability to sell and service certain chipmaking machines in China.",
       "fit": [
         45,
         68,
-        98
-      ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 64,
-        "severity": 62,
-        "urgency": 61
-      },
-      "evidence": [
-        {
-          "publisher": "CNBC",
-          "url": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html",
-          "result": "support"
-        }
-      ],
-      "background": "",
-      "watch_metrics": [],
-      "original_title": "Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’"
-    },
-    {
-      "id": "economy-a4b6f7e1a2",
-      "topics": [
-        "economy"
-      ],
-      "tags": [
-        "半導体",
-        "市場・経営",
-        "国際経済"
-      ],
-      "subfield": "経済・産業",
-      "kind": "press",
-      "publisher": "FT",
-      "grade": "C",
-      "selection_mode": "interest",
-      "title": "AI支出ブームにもかかわらず、ウォール街の自社株買い額は過去最高の1.2兆ドルに達した",
-      "claim": "ビッグテックの「ハイパースケーラー」による自社株買いの減少に代わって、チップメーカーとハードウェア企業が代替した",
-      "insight": "",
-      "limit": "",
-      "url": "https://www.ft.com/content/3a95a04c-bdda-468f-ac54-5a979b1890d5",
-      "excerpt": "Chipmakers and hardware companies have replaced a decline in repurchases by Big Tech ‘hyperscalers’",
-      "fit": [
-        45,
-        68,
-        98
+        95
       ],
       "publishedAt": "2026-12-24",
       "eventDate": "2026-12-24",
@@ -954,42 +952,43 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "FT",
-          "url": "https://www.ft.com/content/3a95a04c-bdda-468f-ac54-5a979b1890d5",
+          "publisher": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
           "result": "support"
         }
       ],
       "background": "",
       "watch_metrics": [],
-      "original_title": "Wall Street buybacks hit record $1.2tn despite AI spending boom"
+      "original_title": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia"
     },
     {
-      "id": "world-964fec8065",
+      "id": "world-20b3b42717",
       "topics": [
         "world"
       ],
       "tags": [
-        "宇宙",
-        "科学"
+        "セキュリティ",
+        "国連",
+        "国際情勢"
       ],
       "subfield": "国際・外交",
-      "kind": "government",
-      "publisher": "NASA",
+      "kind": "org",
+      "publisher": "国連ニュース",
       "grade": "A",
       "selection_mode": "explore",
-      "title": "NASAのハッブル望遠鏡が星を剥ぎ取る惑星の大気を発見",
-      "claim": "ハッブルを使用した天文学者は、星の磁場によって大気が除去され、星に向かって注がれている惑星を発見しました",
+      "title": "ガザのクリスマス：すべての人への平和と正義の願い",
+      "claim": "ガザ旧市街の聖家族教会では、厳しい人道的状況の中、木曜日にパレスチナ人がクリスマスイブのミサを祝うために集まり、平和と子供たちの成長を願った",
       "insight": "",
       "limit": "",
-      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere",
-      "excerpt": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169074",
+      "excerpt": "At the Church of the Holy Family in the Old City of Gaza, Palestinians gathered to celebrate Christmas Eve mass on Thursday under difficult humanitarian conditions, carrying wishes for peace and for their children to be able to live in safety and security.",
       "fit": [
         45,
         68,
         91
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -999,17 +998,17 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "NASA",
-          "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere",
+          "publisher": "国連ニュース",
+          "url": "https://news.un.org/feed/view/en/story/2026/12/1169074",
           "result": "support"
         }
       ],
-      "background": "太陽系の外にある若い惑星は、系外惑星と呼ばれ、主星の影響下で、特に近い軌道にある場合、深刻なストレスにさらされる可能性があります → 活動中の恒星の強力な風と強い放射線は、惑星の大気を剥ぎ取り、宇宙に吹き飛ばす可能性があります → これは、星と惑星の磁気相互作用として知られる現象の一種である磁気サイフォン現象のこれまでに見たことのない例を示しています",
+      "background": "限られた規模のお祝いにもかかわらず、教区民たちは挨拶を交わし、子どもたちはサンタクロースと写真を撮ったりしてお祭りの雰囲気に参加した → 教会の中庭では、人々はクリスマスイブにツリーやお祭りのイルミネーションを飾りました → 聖家族の教区司祭ガブリエレ・ロマネリ神父は、クリスマスの祈りはすべての人に平和と正義のメッセージを伝えるものであると語った",
       "watch_metrics": [],
-      "original_title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere"
+      "original_title": "Christmas in Gaza: Wishes of peace and justice for all"
     },
     {
-      "id": "world-4726f306e3",
+      "id": "world-c877da5fcc",
       "topics": [
         "world"
       ],
@@ -1022,19 +1021,19 @@ export default {
       "publisher": "NASA",
       "grade": "A",
       "selection_mode": "explore",
-      "title": "エイポッド: 2026 年 12 月 24 日 – X 線で撮影されたクリスマス ツリー星団",
-      "claim": "APOD 科学 APOD APOD: 2026 年 12 月 24 日 – 今日の APOD アーカイブ 投稿の検索 APOD カレンダー RSS 教育 APOD についての議論 APOD 天文学 今日の写真 宇宙を発見しましょう!毎日違うイメージになったり",
+      "title": "APOD: 2026 12 月 25 日 – 星形成領域 S106: 天上の雪の天使",
+      "claim": "APOD 科学 APOD APOD: 2026 年 12 月 25 日 – 今日の APOD アーカイブ 投稿の検索 APOD カレンダー RSS 教育 APOD についての議論 APOD 天文学 今日の写真 宇宙を発見しましょう!毎日違うイメージになったり",
       "insight": "",
       "limit": "",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays",
-      "excerpt": "APOD Science APOD APOD: 2026 December 24 – A Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Optical + []",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel",
+      "excerpt": "APOD Science APOD APOD: 2026 December 25 – Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Star Forming Region []",
       "fit": [
         45,
         68,
         91
       ],
-      "publishedAt": "2026-12-24",
-      "eventDate": "2026-12-24",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1045,22 +1044,22 @@ export default {
       "evidence": [
         {
           "publisher": "NASA",
-          "url": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays",
+          "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel",
           "result": "support"
         }
       ],
-      "background": "注目の画像は、一角獣座、ユニコーン座の星形成領域 NGC 2264 の星間ガスと塵を偽色 (緑色) で示しています → ツリー上の色とりどりの飾りは、NASA のチャンドラ X 線天文台で観測された、年齢約 100 万年から 500 万年程度の若い星たちです → (比較のために、私たちの太陽は約 45 億歳です → ) 星がより大きく、より熱いほど、その進化は速くなります",
+      "background": "星形成領域 []",
       "watch_metrics": [],
-      "original_title": "APOD: 2026 December 24 – A Christmas Tree Star Cluster in X-Rays"
+      "original_title": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel"
     },
     {
-      "id": "world-866830f762",
+      "id": "world-f542c17e45",
       "topics": [
         "world"
       ],
       "tags": [
         "経済安保",
-        "欧州",
+        "エネルギー・気候",
         "国際情勢",
         "中東"
       ],
@@ -1069,19 +1068,19 @@ export default {
       "publisher": "Al Jazeera",
       "grade": "A",
       "selection_mode": "interest",
-      "title": "インドは中国の製造業の優位性に対抗できるだろうか?",
-      "claim": "インドと米国、EU、カナダとの貿易協定は新たな市場を開拓しているが、産業のボトルネックと中国への依存は依然として残っている",
+      "title": "トランプ大統領が再びイランを脅迫する中、2027年の戦争の見通しはどうなるでしょうか?",
+      "claim": "外交における突破口の可能性や、世界のエネルギー貿易へのさらなる悪影響が予測の一部です",
       "insight": "",
       "limit": "",
-      "url": "https://www.aljazeera.com/video/counting-the-cost/2026/12/24/can-india-challenge-chinas-manufacturing-dominance?traffic_source=rss",
-      "excerpt": "India's trade deals with the US, EU and Canada open new markets but industrial bottlenecks and reliance on China remain.",
+      "url": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss",
+      "excerpt": "A likely breakthrough in diplomacy and more negative impacts on global energy trade are some of the predictions.",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1092,40 +1091,42 @@ export default {
       "evidence": [
         {
           "publisher": "Al Jazeera",
-          "url": "https://www.aljazeera.com/video/counting-the-cost/2026/12/24/can-india-challenge-chinas-manufacturing-dominance?traffic_source=rss",
+          "url": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss",
           "result": "support"
         }
       ],
-      "background": "インドはわずか5日間で通商戦略を練り直し、カナダとの合意、米国との暫定合意、欧州連合との自由貿易協定に合意した → 「すべての取引の母」と呼ばれるEU協定は、長年市場を保護することで知られるこの国にとって大きな変化を強調している → ニューデリーは6年間で39カ国をカバーする10の貿易協定を締結しており、さらなる協定を追求している",
+      "background": "ドナルド・トランプ米大統領は、イランが米国と協力しなければ「長く存在」することはないと警告した → 米指導者はクリスマスイブの放送で、メラニア・トランプ大統領夫人とともに米軍関係者らからの電話に出た際にこの脅迫を行った → トランプ大統領は「イランは壊滅した」と述べ、イランの海軍と空軍は破壊され、戦争では米国が優位にあると付け加えた",
       "watch_metrics": [],
-      "original_title": "Can India challenge China’s manufacturing dominance?"
+      "original_title": "As Trump again threatens Iran, what are the war’s prospects in 2027?"
     },
     {
-      "id": "world-5a5f096f12",
+      "id": "world-b197ecb487",
       "topics": [
         "world"
       ],
       "tags": [
-        "国際情勢"
+        "経済安保",
+        "国際情勢",
+        "中東"
       ],
-      "subfield": "国際・外交",
+      "subfield": "通商・経済安保",
       "kind": "press",
-      "publisher": "BBC",
+      "publisher": "Al Jazeera",
       "grade": "B",
       "selection_mode": "interest",
-      "title": "ゼレンスキー氏とプーチン氏、ウクライナと同盟国が延長を求める中、停戦はほぼ維持されていると発言",
-      "claim": "ウクライナの指導者は、状況は「ほとんどの分野で平静」だと述べたが、ロシアの指導者は「軽微な違反」は「重大な影響はない」と述べた",
+      "title": "サプライチェーン「混乱」：中国、米国に輸出法案への署名を警告",
+      "claim": "中国政府は、米国の輸出管理法案は国際産業チェーンとサプライチェーンに混乱を引き起こす危険があると主張している",
       "insight": "",
       "limit": "",
-      "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
-      "excerpt": "The Ukrainian leader said the situation was \"calm in most sectors\" while his Russian counterpart said \"minor violations\" were of \"no significant consequence\".",
+      "url": "https://www.aljazeera.com/economy/2026/12/25/supply-chain-chaos-china-warns-us-against-signing-export-bill?traffic_source=rss",
+      "excerpt": "Beijing says the US export control bill risks creating chaos in international industrial and supply chains.",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1135,22 +1136,21 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/25/supply-chain-chaos-china-warns-us-against-signing-export-bill?traffic_source=rss",
           "result": "support"
         }
       ],
-      "background": "「沈黙は我々を脅かす」：停戦の静けさが最前線のウクライナ都市の住民を不安にさせる ウクライナとロシアの指導者らは、キエフと欧州の主要同盟国がクリスマス期間中の延長を求めているため、一部の違反報告にもかかわらず、現在の48時間のクリスマス停戦は維持されているようだと述べた → ウクライナのウォロディミル・ゼレンスキー大統領は、大規模な空爆はなく、前線はほぼ平穏だったが、小規模な無人機攻撃で「死傷者」が出たと発表した",
+      "background": "米国が米国の先進技術への中国政府のアクセスを厳格化する動きに中国は反発しており、ドナルド・トランプ大統領が署名すれば、米国の新たな輸出管理法案が世界のサプライチェーンに衝撃を与える可能性があると警告している → 中国政府は金曜日、同法案が米国議会を通過したことを受けて水曜日に中国商務省が提起した懸念に同調し、この法案は「国際産業チェーンとサプライチェーンに多大な衝撃と混乱」を引き起こすだろうと警告した",
       "watch_metrics": [],
-      "original_title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension"
+      "original_title": "Supply chain ‘chaos’: China warns US against signing export bill"
     },
     {
-      "id": "world-0e87b17058",
+      "id": "world-81c9c1a253",
       "topics": [
         "world"
       ],
       "tags": [
-        "市場・経営",
         "日本",
         "国際情勢"
       ],
@@ -1159,19 +1159,19 @@ export default {
       "publisher": "NHK",
       "grade": "B",
       "selection_mode": "explore",
-      "title": "日産 トヨタとホンダから提携打診 ルノーの姿勢も焦点",
-      "claim": "経営再建中の日産自動車に対してトヨタ自動車とホンダがそれぞれ、関係強化に向けた提携を打診していることが明らかになりました → 日産の判断は、日本の自動車業界の競争力にも大きく影響を与える可能性がありますが",
+      "title": "フィンランド大統領“領空侵入はロシア巡航ミサイルの可能性”",
+      "claim": "北欧フィンランドのストゥブ大統領は今週、フィンランドの領空に侵入し軍が撃墜した飛行物体がロシアの巡航ミサイルだった可能性が非常に高いと明らかにし、これを受けてNATO＝北大西洋条約機構は警戒する姿勢を",
       "insight": "",
       "limit": "",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261225de97245",
-      "excerpt": "経営再建中の日産自動車に対してトヨタ自動車とホンダがそれぞれ、関係強化に向けた提携を打診していることが明らかになりました。日産の判断は、日本の自動車業界の競争力にも大きく影響を与える可能性がありますが",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261226de97945",
+      "excerpt": "北欧フィンランドのストゥブ大統領は今週、フィンランドの領空に侵入し軍が撃墜した飛行物体がロシアの巡航ミサイルだった可能性が非常に高いと明らかにし、これを受けてNATO＝北大西洋条約機構は警戒する姿勢を",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1182,20 +1182,19 @@ export default {
       "evidence": [
         {
           "publisher": "NHK",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261225de97245",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261226de97945",
           "result": "support"
         }
       ],
-      "background": "日産の判断は、日本の自動車業界の競争力にも大きく影響を与える可能性がありますが 番組や記事を見るには「ご利用にあたって」をご確認ください",
+      "background": "",
       "watch_metrics": []
     },
     {
-      "id": "world-33e154471c",
+      "id": "world-1a50a51f4c",
       "topics": [
         "world"
       ],
       "tags": [
-        "規制・政策",
         "国際情勢"
       ],
       "subfield": "国際・外交",
@@ -1203,19 +1202,19 @@ export default {
       "publisher": "BBC",
       "grade": "B",
       "selection_mode": "interest",
-      "title": "「我々は常に戦闘警戒態勢にある」：停戦が始まるウクライナ前線近くで不安なクリスマス",
-      "claim": "スーミ近郊の軍隊はBBCに対し、ロシア軍が攻撃の準備をしているようであればためらわずに行動すると語った",
+      "title": "ロシアとウクライナのクリスマス休戦は大規模なストライキの報告なしで終了",
+      "claim": "この短期停戦は、クリスマス、新年、正教会のクリスマスを対象に今月初めに米国が仲介した３件のうちの最初のものだった",
       "insight": "",
       "limit": "",
-      "url": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&at_campaign=rss",
-      "excerpt": "Troops near Sumy tell the BBC they won't hesitate to act if Russian forces appear to be preparing to attack.",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "excerpt": "The short ceasefire was the first of three brokered by the US earlier this month covering Christmas, the New Year and the Orthodox Christmas.",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1226,41 +1225,41 @@ export default {
       "evidence": [
         {
           "publisher": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&at_campaign=rss",
+          "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
           "result": "support"
         }
       ],
-      "background": "「沈黙は私たちを怖がらせる」：停戦の静けさが最前線のウクライナ都市の住民を不安にさせる ロシアとウクライナの間で２日間の停戦が始まってから数時間後のクリスマスイブの朝だ → ウクライナ北東部の都市スームィ郊外の森にある、狭いながらも整然とした地下壕で、同国の第68航空機動旅団の兵士たちがコンピューターの前にかがみ込み、停戦違反がないか壁に取り付けられたスクリーンをスキャンしている → 彼らのロシアの対戦相手は、いわゆる状況で動き回っています",
+      "background": "この停戦協定は、今後2週間に発効する予定の3つの停戦協定のうちの最初のものであった ロシアとウクライナの間の2日間のクリスマス停戦は終了したが、双方とも大規模なストライキの報告はなかったが、双方とも相手方を度重なる違反で非難している → 敵対行為の一時停止は金曜日の日本時間21時1分に正式に終了した → この短期停戦は、クリスマス、新年、そして1月7日の正教会のクリスマスを対象として今月初めに米国が仲介した3回のうちの最初のものである → キエフと",
       "watch_metrics": [],
-      "original_title": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins"
+      "original_title": "Christmas truce between Russia and Ukraine ends with no reports of major strikes"
     },
     {
-      "id": "world-9ababe55a9",
+      "id": "world-1c664f2b53",
       "topics": [
         "world"
       ],
       "tags": [
-        "国際情勢",
-        "欧州"
+        "エネルギー・気候",
+        "国際情勢"
       ],
       "subfield": "国際・外交",
       "kind": "press",
-      "publisher": "Guardian",
+      "publisher": "BBC",
       "grade": "C",
       "selection_mode": "interest",
-      "title": "エルニーニョ洪水で閉じ込められたボリビアの鉱山労働者26人、2日間地下に潜って救出",
-      "claim": "川が金鉱に氾濫し出口が封鎖された後、鉱山労働者1名が死亡したが、他の者は軍ダイバーによって助け出された ボリビアの金鉱山で、ほぼ2日間を過ごした後、鉱山労働者1名が死亡し、他の26名が救出された",
+      "title": "米国の暴風雨で数千人が停電、クリスマス当日は移動も中断",
+      "claim": "北東部が最も大きな被害を受けており、これまでに２７００便以上が遅延、４００便が欠航となっている",
       "insight": "",
       "limit": "",
-      "url": "https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground",
-      "excerpt": "One miner died but others were helped out by military divers after river flooded goldmine and exit was blocked One miner died and 26 others have been rescued from a goldmine in Bolivia after spending nearly two days trapped underground because of flash floods linked to the El Niño weather phenomenon. The workers had been trapped since early on Tuesday at the San Lorenzo de Luriacani mine in Sorata, 92 miles (150km) north of the country’s administrative capital, La Paz. Continue reading...",
+      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+      "excerpt": "The northeast has been hardest hit, and more than 2,700 flights have been delayed and 400 cancelled so far.",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1270,62 +1269,17 @@ export default {
       },
       "evidence": [
         {
-          "publisher": "Guardian",
-          "url": "https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground",
+          "publisher": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
           "result": "support"
         }
       ],
-      "background": "集中豪雨により川が氾濫し、鉱山の地下トンネルが浸水し、泥、瓦礫、木の幹が出口を塞ぎ、鉱山労働者たちは食料や水がなくなってしまいました → 酸素は 2.5cm (1 インチ) のホースを通してポンプで注入されました → アクセス道路が封鎖され、橋が破壊されたため、救助隊員は山中の鉱山に到達するまでに最大5時間歩かなければならず、その中、空軍のヘリコプターが給水ポンプと酸素を運び込んだ",
+      "background": "冬の嵐は、強風、雪、雨によって数十万人が停電し、旅行計画が中断され、全米のクリスマス祝賀会を脅かした → 監視ウェブサイトPoweroutage.usによると、東海岸を中心に約15万の顧客が東部標準時16時（グリニッジ標準時21時）の時点でもまだ停電している → 追跡サービスのフライトアウェアによると、金曜午後の時点で米国発着の２６００便以上が遅延し、４００便が欠航となった",
       "watch_metrics": [],
-      "original_title": "26 Bolivian miners trapped by El Niño floods rescued after two days underground"
+      "original_title": "US storms leave thousands without power and travel disrupted on Christmas Day"
     },
     {
-      "id": "world-6a76146aa1",
-      "topics": [
-        "world"
-      ],
-      "tags": [
-        "国際情勢",
-        "中東"
-      ],
-      "subfield": "国際・外交",
-      "kind": "press",
-      "publisher": "Al Jazeera",
-      "grade": "C",
-      "selection_mode": "interest",
-      "title": "国連の青いヘルメット: 平和を守るために命を危険にさらすのは誰ですか?",
-      "claim": "国連平和維持活動への貢献トップ10はすべてグローバル・サウスの国々です",
-      "insight": "",
-      "limit": "",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/the-uns-blue-helmets-who-risks-their-lives-to-keep-the-peace?traffic_source=rss",
-      "excerpt": "The top ten contributors to UN peacekeeping missions are all countries from the Global South.",
-      "fit": [
-        45,
-        68,
-        98
-      ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
-      "channel": "feeds",
-      "judgment": "正確",
-      "scores": {
-        "reach": 66,
-        "severity": 64,
-        "urgency": 63
-      },
-      "evidence": [
-        {
-          "publisher": "Al Jazeera",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/the-uns-blue-helmets-who-risks-their-lives-to-keep-the-peace?traffic_source=rss",
-          "result": "support"
-        }
-      ],
-      "background": "アルジャジーラのアーメド・ゴネイム氏は、誰がこれらのミッションに資金を提供し、誰が人的コストを負担するのかを説明する",
-      "watch_metrics": [],
-      "original_title": "The UN’s blue helmets: Who risks their lives to keep the peace?"
-    },
-    {
-      "id": "world-d836abe1bf",
+      "id": "world-782dba4e86",
       "topics": [
         "world"
       ],
@@ -1338,19 +1292,64 @@ export default {
       "publisher": "DW",
       "grade": "C",
       "selection_mode": "interest",
-      "title": "嵐により米国の休暇旅行が大混乱に",
-      "claim": "航空旅行が一年で最も混雑する時期に、数千便が遅延または運航停止となった",
+      "title": "サウジのポップミュージックは繁栄していますが、それには正当な理由があるのでしょうか?",
+      "claim": "ビジョン 2030 の一環として、サウジアラビアの音楽シーンは国の資金と支援のおかげで大きく進化しました → 地元のミュージシャンやDJは楽観的だ → しかし、それらは実際には権威主義国家を支えるだけなのでしょうか？",
       "insight": "",
       "limit": "",
-      "url": "https://www.dw.com/en/storms-spark-us-holiday-travel-chaos/a-80293334?maca=en-rss-en-world-4025-rdf",
-      "excerpt": "Thousands of flights have been delayed or grounded at one of the busiest times of the year for air travel.",
+      "url": "https://www.dw.com/en/saudi-pop-music-is-thriving-but-for-the-right-reasons/a-80036013?maca=en-rss-en-world-4025-rdf",
+      "excerpt": "As part of Vision 2030, Saudi Arabia's music scene has evolved hugely thanks to state funding and support. Local musicians and DJs are optimistic. But are they actually just helping prop up an authoritarian state?",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "channel": "feeds",
+      "judgment": "正確",
+      "scores": {
+        "reach": 66,
+        "severity": 64,
+        "urgency": 63
+      },
+      "evidence": [
+        {
+          "publisher": "DW",
+          "url": "https://www.dw.com/en/saudi-pop-music-is-thriving-but-for-the-right-reasons/a-80036013?maca=en-rss-en-world-4025-rdf",
+          "result": "support"
+        }
+      ],
+      "background": "しかし、それらは実際には権威主義国家を支えるだけなのでしょうか？",
+      "watch_metrics": [],
+      "original_title": "Saudi pop music is thriving — but for the right reasons?"
+    },
+    {
+      "id": "world-93969c7066",
+      "topics": [
+        "world"
+      ],
+      "tags": [
+        "国際情勢",
+        "欧州"
+      ],
+      "subfield": "国際・外交",
+      "kind": "press",
+      "publisher": "DW",
+      "grade": "C",
+      "selection_mode": "interest",
+      "title": "出生率の低下：物議を醸すロシアの中絶反対運動",
+      "claim": "ロシアの出生率は過去２世紀で最低となっている → 州は中絶反対プロジェクトに数百万ルーブルを投資している → 彼らの後ろにいるのは誰ですか？",
+      "insight": "",
+      "limit": "",
+      "url": "https://www.dw.com/en/falling-birth-rates-russia-s-controversial-anti-abortion-drive/a-80111404?maca=en-rss-en-world-4025-rdf",
+      "excerpt": "Russia's birthrate is the lowest it's been in two centuries. The state is investing millions of rubles into anti-abortion projects. Who's behind them?",
+      "fit": [
+        45,
+        68,
+        98
+      ],
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1361,16 +1360,16 @@ export default {
       "evidence": [
         {
           "publisher": "DW",
-          "url": "https://www.dw.com/en/storms-spark-us-holiday-travel-chaos/a-80293334?maca=en-rss-en-world-4025-rdf",
+          "url": "https://www.dw.com/en/falling-birth-rates-russia-s-controversial-anti-abortion-drive/a-80111404?maca=en-rss-en-world-4025-rdf",
           "result": "support"
         }
       ],
-      "background": "木曜日に米国の大部分で大雨、風、雪が襲ったため、クリスマスイブの数千の航空便が運航できなかった → 遅延や欠航は、1億人以上のアメリカ人がクリスマスシーズンに旅行の準備をしている中で起きている → フライト追跡アプリのFlightAwareによると、全米で563便が欠航し、その他4,400便以上で遅延が発生しており、その多くは悪天候によるものだという",
+      "background": "以前ロシア連邦国家統計局（ロススタット）に勤務していた人口統計学者アレクセイ・ラクシャ氏によると、2025年初頭のロシアの出生数は過去200年以上で最低レベルだったという → ロスタットは2025年初めに公式数字の公表を中止したが、母国によって「外国スパイ」に分類されたラクシャ氏は、基準となる過去の平均値、地域差、その他関連する可能性がある人口統計指標を見て人口統計を推定していると述べた → で",
       "watch_metrics": [],
-      "original_title": "Storms spark US holiday travel chaos"
+      "original_title": "Falling birth rates: Russia's controversial anti-abortion drive"
     },
     {
-      "id": "world-0828810465",
+      "id": "world-614fa885ce",
       "topics": [
         "world"
       ],
@@ -1383,19 +1382,19 @@ export default {
       "publisher": "NHK",
       "grade": "C",
       "selection_mode": "interest",
-      "title": "腕時計業者強盗事件 車内に警棒 現金は見つからず 名古屋",
-      "claim": "名古屋市で時計の買い取りに来た男性が現金およそ1億2000万円を奪われた事件で、逃走に使ったとみられる車から、警棒のようなものが見つかったことが捜査関係者への取材で分かりました → 一方、現金は見つからな",
+      "title": "あすにかけて日本海側中心に大雪のおそれ 交通への影響警戒を",
+      "claim": "強い冬型の気圧配置と寒気の影響で、これから27日にかけて北日本から西日本の日本海側を中心に、広い範囲で大雪になる見込みです → 日本海側では積雪が急増するおそれがあるほか、ふだんあまり雪が積もらない太平洋",
       "insight": "",
       "limit": "",
-      "url": "https://news.web.nhk/newsweb/na/nd-20261225de97246",
-      "excerpt": "名古屋市で時計の買い取りに来た男性が現金およそ1億2000万円を奪われた事件で、逃走に使ったとみられる車から、警棒のようなものが見つかったことが捜査関係者への取材で分かりました。一方、現金は見つからな",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261226de97921",
+      "excerpt": "強い冬型の気圧配置と寒気の影響で、これから27日にかけて北日本から西日本の日本海側を中心に、広い範囲で大雪になる見込みです。日本海側では積雪が急増するおそれがあるほか、ふだんあまり雪が積もらない太平洋",
       "fit": [
         45,
         68,
         98
       ],
-      "publishedAt": "2026-12-25",
-      "eventDate": "2026-12-25",
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
       "channel": "feeds",
       "judgment": "正確",
       "scores": {
@@ -1406,11 +1405,11 @@ export default {
       "evidence": [
         {
           "publisher": "NHK",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261225de97246",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261226de97921",
           "result": "support"
         }
       ],
-      "background": "一方、現金は見つからな 番組や記事を見るには「ご利用にあたって」をご確認ください",
+      "background": "日本海側では積雪が急増するおそれがあるほか、ふだんあまり雪が積もらない太平洋 番組や記事を見るには「ご利用にあたって」をご確認ください",
       "watch_metrics": []
     }
   ]
